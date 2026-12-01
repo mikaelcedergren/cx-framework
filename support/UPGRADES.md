@@ -1,5 +1,51 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.4
+
+Add `cx-cookie-notice` to a site footer and supply its cookie-policy URL and purposes.
+The notice inherits the site theme and page language. English, Swedish, German, French,
+Spanish, Italian and Polish copy ships with the framework. Unmatched and absent site
+languages use English. Regional variants such as French Canadian use their base language. Set
+`statisticsProvider` to the actual provider name and `enquiries` to false for sites
+that measure visits alone. Configure tracking to start **off** and respond to every
+`consentChange`, including initial preferences, withdrawals and changes in another tab.
+
+```html
+<cx-cookie-notice purposes="both" [policyHref]="cookiesUrl" [policy]="cookiePolicy"
+  statisticsProvider="Google Analytics" (consentChange)="applyTracking($event)" />
+```
+
+For one optional purpose, **Accept** allows it and **Reject** turns it off in one click.
+For both purposes, visitors tick the categories they want before choosing **Accept**.
+Set `[expiryDays]="180"` to remember each new decision for 180 days, including refusals.
+Without a lifetime, choices stay saved until changed or cleared. Revisiting a page never
+renews the expiry. The site's tracking integration still owns the lifetime of its analytics cookies.
+
+A policy-page button can reopen the same mounted notice using a template reference:
+
+```html
+<cx-button text="Change cookie settings" (click)="notice.openSettings($event)" />
+<cx-cookie-notice #notice purposes="statistics" [policyHref]="cookiesUrl"
+  [policy]="cookiePolicy" [expiryDays]="180" (consentChange)="applyTracking($event)" />
+```
+
+When replacing an existing site notice, migrate valid earlier decisions and their original
+deadlines before mounting the component, including refusals. Use the root export
+`cxImportCookiePreferences(storage, { statistics, marketing, expiresAt })`. Supply only
+known boolean decisions and each original absolute expiry in milliseconds. Existing
+framework records take precedence. Remove the site's legacy keys after a successful call.
+When browser storage is unavailable, catch the storage error and keep tracking off. Do not treat the initial
+`consentChange` event as a new decision or restart a site's existing retention period.
+
+Derive `cookiePolicy` from the hosting provider's trusted region using
+`cxCookiePolicyForRegion(region)`. It defaults to opt-in for the EEA and UK.
+Other or missing regions stay quiet with optional tracking off unless a visitor explicitly
+opts in. A site can supply its own `{ optIn, optOut }` lists of uppercase country or
+subdivision codes to reflect its practices. An opt-out region permits the configured
+purposes by default and always honours a saved refusal. Handle any applicable browser
+opt-out signal in the site's tracking integration before loading services. The pattern
+never requests location or loads tracking services. Preferences are stored per origin.
+
 ## 0.18.3
 
 Cards and other content regions now render during server-side generation without starting

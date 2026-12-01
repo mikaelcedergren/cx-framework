@@ -9,6 +9,7 @@ export * from './patterns/cx-account-control';
 export * from './patterns/cx-action-bar';
 export * from './patterns/cx-chat-message';
 export * from './patterns/cx-chat-thread';
+export * from './patterns/cx-cookie-notice';
 export * from './patterns/cx-detail-panel';
 export * from './patterns/cx-dynamic-fields';
 export * from './patterns/cx-explorer';

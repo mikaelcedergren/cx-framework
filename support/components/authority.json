@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "entrypoint": "@mikaelcedergren/cx-framework",
-  "componentCount": 141,
-  "catalogSha256": "16165a9bd3c22fe426818c6708972c14863a2a9ccf7504e81c1ee7738559e365",
+  "componentCount": 142,
+  "catalogSha256": "c9a8b3eada68b160096473649f6afa5ae4ce28c3d2bc5e4f9895c634168c23cb",
   "components": [
     {
       "name": "cx-account-control",
@@ -2739,6 +2739,108 @@
             "ordinal": 1,
             "kind": "external",
             "sha256": "7be924abd41eaeaf9dd9baf697222aa50abb699657f5aea41d7066cba7488eef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cx-cookie-notice",
+      "area": "pattern",
+      "category": "cx-cookie-notice",
+      "kind": "component",
+      "selectors": [
+        "cx-cookie-notice"
+      ],
+      "publicApi": {
+        "symbol": "CxCookieNoticeComponent",
+        "inputs": [
+          {
+            "binding": "enquiries",
+            "member": "enquiries",
+            "type": "boolean",
+            "required": false,
+            "transform": null,
+            "defaultValue": "true",
+            "source": "signal"
+          },
+          {
+            "binding": "expiryDays",
+            "member": "expiryDays",
+            "type": "number",
+            "required": false,
+            "transform": null,
+            "defaultValue": null,
+            "source": "signal"
+          },
+          {
+            "binding": "language",
+            "member": "language",
+            "type": "string",
+            "required": false,
+            "transform": null,
+            "defaultValue": null,
+            "source": "signal"
+          },
+          {
+            "binding": "policy",
+            "member": "policy",
+            "type": "CxCookiePolicy",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"unknown\"",
+            "source": "signal"
+          },
+          {
+            "binding": "policyHref",
+            "member": "policyHref",
+            "type": "string",
+            "required": true,
+            "transform": null,
+            "defaultValue": null,
+            "source": "signal"
+          },
+          {
+            "binding": "purposes",
+            "member": "purposes",
+            "type": "CxCookiePurposes",
+            "required": true,
+            "transform": null,
+            "defaultValue": null,
+            "source": "signal"
+          },
+          {
+            "binding": "statisticsProvider",
+            "member": "statisticsProvider",
+            "type": "string",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"\"",
+            "source": "signal"
+          }
+        ],
+        "outputs": [
+          {
+            "binding": "consentChange",
+            "member": "consentChange",
+            "type": "CxCookieChoice",
+            "source": "signal"
+          }
+        ]
+      },
+      "contentProjection": [],
+      "evidence": {
+        "source": {
+          "sha256": "9cc716d945527a71c5229da960c832586703d1a9c2db5e2db65cb70866e3c0e6"
+        },
+        "template": {
+          "kind": "external",
+          "sha256": "08643c00e1956d2bc41f4240b0e274e9d48f7cc3f7be03f63398a907b649f241"
+        },
+        "styles": [
+          {
+            "ordinal": 1,
+            "kind": "external",
+            "sha256": "84b6cf6b3d2a0d41ae13b5dc46e007cf8ab00e838bf221e713555dc0c3d8c15d"
           }
         ]
       }

@@ -1,0 +1,51 @@
+@if (purposes() !== "essential") {
+  <a [href]="policyHref()" (click)="openSettings($event)">{{
+    text().settings
+  }}</a>
+  <cx-popover
+    [open]="open()"
+    [showBackdrop]="false"
+    [owner]="opener()"
+    role="region"
+    [ariaLabel]="text().settings"
+    [left]="dock().gap"
+    [width]="dock().width"
+    [bottom]="atTop() ? undefined : dock().gap"
+    [top]="atTop() ? dock().gap : undefined"
+    (backdropPressed)="dismiss()"
+  >
+    <cx-stack class="cx-p-md" gap="md">
+      <h2>{{ text().title }}</h2>
+      <p>{{ body() }}</p>
+      @if (purposes() === "both") {
+        <cx-checkbox
+          [text]="text().statistics"
+          [hint]="
+            statisticsProvider().trim() ? format(text().statisticsHint) : ''
+          "
+          [selected]="selection().statistics"
+          (selectedChange)="toggle('statistics', $event)"
+        />
+
+        <cx-checkbox
+          [text]="text().marketing"
+          [hint]="format(text().marketingHint)"
+          [selected]="selection().marketing"
+          (selectedChange)="toggle('marketing', $event)"
+        />
+      }
+      @if (opened() && purposes() !== "both") {
+        <p>{{ singlePurposeAllowed() ? text().enabled : text().disabled }}</p>
+      }
+      <a [href]="policyHref()">{{ text().details }}</a>
+      <cx-inline gap="sm" [wrap]="true">
+        <cx-button [text]="text().decline" (pressed)="choose(false)" />
+        <cx-button
+          [text]="text().allow"
+          mood="primary"
+          (pressed)="choose(true)"
+        />
+      </cx-inline>
+    </cx-stack>
+  </cx-popover>
+}

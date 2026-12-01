@@ -29,6 +29,13 @@
       "path": "tooling/cx-slot-marker/cx-slot-marker.component.ts"
     },
     {
+      "name": "cx-cookie-notice",
+      "selectors": ["cx-cookie-notice"],
+      "area": "pattern",
+      "category": "cx-cookie-notice",
+      "path": "patterns/cx-cookie-notice/cx-cookie-notice.component.ts"
+    },
+    {
       "name": "cx-chat-message",
       "selectors": ["cx-chat-message"],
       "area": "pattern",
