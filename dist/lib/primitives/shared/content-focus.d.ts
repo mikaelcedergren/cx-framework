@@ -1,4 +1,4 @@
-import { InteractivityChecker } from "@angular/cdk/a11y";
+import type { InteractivityChecker } from "@angular/cdk/a11y";
 /** Internal ownership of a content region's earned Tab stop. */
 export declare class ContentFocusObserver {
     private readonly element;

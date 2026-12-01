@@ -13,6 +13,9 @@ export class ContentFocusObserver {
         this.checker = checker;
         this.scrollLabel = scrollLabel;
         this.keyboardManaged = keyboardManaged;
+        // Focus and layout observation belong to the browser, never SSR or prerendering.
+        if (typeof window === "undefined")
+            return;
         this.resize = new ResizeObserver(() => this.schedule());
         this.mutations = new MutationObserver((records) => {
             if (records.some((record) => record.type === "childList"))
@@ -41,6 +44,8 @@ export class ContentFocusObserver {
         this.refresh();
     }
     refresh() {
+        if (!this.resize)
+            return;
         const element = this.element;
         const tabPanel = element.getAttribute("role") === "tabpanel";
         const style = getComputedStyle(element);
@@ -114,8 +119,10 @@ export class ContentFocusObserver {
         }
     }
     disconnect() {
+        if (!this.resize)
+            return;
         this.resize.disconnect();
-        this.mutations.disconnect();
+        this.mutations?.disconnect();
         if (this.frame !== undefined)
             cancelAnimationFrame(this.frame);
         this.element.removeAttribute("tabindex");
@@ -125,6 +132,8 @@ export class ContentFocusObserver {
         }
     }
     observeSizes() {
+        if (!this.resize)
+            return;
         this.resize.disconnect();
         this.resize.observe(this.element);
         for (const child of this.element.children)

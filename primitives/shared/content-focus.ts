@@ -1,9 +1,9 @@
-import { InteractivityChecker } from "@angular/cdk/a11y";
+import type { InteractivityChecker } from "@angular/cdk/a11y";
 
 /** Internal ownership of a content region's earned Tab stop. */
 export class ContentFocusObserver {
-  private readonly resize: ResizeObserver;
-  private readonly mutations: MutationObserver;
+  private readonly resize: ResizeObserver | undefined;
+  private readonly mutations: MutationObserver | undefined;
   private frame: number | undefined;
   private ownsRegion = false;
 
@@ -13,6 +13,8 @@ export class ContentFocusObserver {
     private readonly scrollLabel?: () => string,
     private readonly keyboardManaged: () => boolean = () => false,
   ) {
+    // Focus and layout observation belong to the browser, never SSR or prerendering.
+    if (typeof window === "undefined") return;
     this.resize = new ResizeObserver(() => this.schedule());
     this.mutations = new MutationObserver((records) => {
       if (records.some((record) => record.type === "childList"))
@@ -42,6 +44,7 @@ export class ContentFocusObserver {
   }
 
   refresh(): void {
+    if (!this.resize) return;
     const element = this.element;
     const tabPanel = element.getAttribute("role") === "tabpanel";
     const style = getComputedStyle(element);
@@ -125,8 +128,9 @@ export class ContentFocusObserver {
   }
 
   disconnect(): void {
+    if (!this.resize) return;
     this.resize.disconnect();
-    this.mutations.disconnect();
+    this.mutations?.disconnect();
     if (this.frame !== undefined) cancelAnimationFrame(this.frame);
     this.element.removeAttribute("tabindex");
     if (this.ownsRegion) {
@@ -136,6 +140,7 @@ export class ContentFocusObserver {
   }
 
   private observeSizes(): void {
+    if (!this.resize) return;
     this.resize.disconnect();
     this.resize.observe(this.element);
     for (const child of this.element.children) this.resize.observe(child);

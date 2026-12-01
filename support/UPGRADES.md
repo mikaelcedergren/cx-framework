@@ -1,5 +1,12 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.3
+
+Cards and other content regions now render during server-side generation without starting
+browser-only focus observers. This restores complete static page content for search engines
+and visitors without JavaScript. Browser keyboard behavior and public APIs are unchanged;
+consumers only need to update the package and rebuild.
+
 ## 0.18.2
 
 Use the dropdown footer when someone needs to create a missing item and select it immediately.
