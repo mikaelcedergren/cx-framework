@@ -1,5 +1,14 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.5
+
+The site gate accepts the password `dev` on a numeric loopback development listener when
+`NODE_ENV` and `CX_EXECUTION_SCOPE` both equal `development`, `HOST` equals `127.0.0.1`,
+and release validation is unset. Consumers select this password explicitly in their personal
+preview configuration. The signing secret still needs its full strength. Owner sign-ins can
+use `isLocalDevelopmentPassword(password, environment)` from `server/configuration` together
+with an exact `dev` username. Deployed services continue to use their configured credentials.
+
 ## 0.18.4
 
 Add `cx-cookie-notice` to a site footer and supply its cookie-policy URL and purposes.

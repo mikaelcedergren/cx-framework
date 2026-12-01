@@ -41,6 +41,14 @@ export function resolveExecutionPolicy(environment) {
     }
     return Object.freeze({ executionScope, dataMode, scheduleOwner });
 }
+/** The shared preview password is valid only on an explicitly local development listener. */
+export function isLocalDevelopmentPassword(value, environment) {
+    return (value === "dev" &&
+        environment["NODE_ENV"] === "development" &&
+        environment["CX_EXECUTION_SCOPE"] === "development" &&
+        environment["CX_RELEASE_VALIDATION"] === undefined &&
+        environment["HOST"] === "127.0.0.1");
+}
 /** Parse NODE_ENV without normalising mistakes into a different runtime policy. */
 export function nodeEnvironmentValue(environment) {
     const value = environment["NODE_ENV"];

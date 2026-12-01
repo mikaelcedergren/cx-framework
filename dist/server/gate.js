@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { isLocalDevelopmentPassword } from "./configuration.js";
 import { readCookie, serializeCookie, validateCookieName } from "./cookies.js";
 import { errorEnvelope, HttpError } from "./errors.js";
 import { createBoundedRateLimiter } from "./rate-limit.js";
@@ -1031,7 +1032,8 @@ function stripTrailingSlash(value) {
 function validatePassword(value) {
     const byteLength = Buffer.byteLength(value, "utf8");
     const characterCount = [...value].length;
-    if (characterCount < MIN_PASSWORD_CHARACTERS ||
+    if ((characterCount < MIN_PASSWORD_CHARACTERS &&
+        !isLocalDevelopmentPassword(value, process.env)) ||
         byteLength > MAX_PASSWORD_BYTES ||
         !isWellFormedUtf16(value)) {
         throw new Error(`A site gate password must contain at least ${MIN_PASSWORD_CHARACTERS} characters and at most ${MAX_PASSWORD_BYTES} UTF-8 bytes.`);

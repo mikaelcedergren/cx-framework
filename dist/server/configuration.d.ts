@@ -10,6 +10,8 @@ export interface ExecutionPolicy {
 }
 /** Trusted process configuration; never derive queue ownership from a request or NODE_ENV. */
 export declare function resolveExecutionPolicy(environment: Environment): ExecutionPolicy;
+/** The shared preview password is valid only on an explicitly local development listener. */
+export declare function isLocalDevelopmentPassword(value: string, environment: Environment): boolean;
 /** Parse NODE_ENV without normalising mistakes into a different runtime policy. */
 export declare function nodeEnvironmentValue(environment: Environment): NodeEnvironment;
 /** Parse the production-only release-validation switch while proving NODE_ENV exact. */

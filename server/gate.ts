@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 
+import { isLocalDevelopmentPassword } from "./configuration.js";
 import { readCookie, serializeCookie, validateCookieName } from "./cookies.js";
 import { errorEnvelope, HttpError } from "./errors.js";
 import type { HttpRequest, HttpResponse, Middleware } from "./http.js";
@@ -1530,7 +1531,8 @@ function validatePassword(value: string): void {
   const byteLength = Buffer.byteLength(value, "utf8");
   const characterCount = [...value].length;
   if (
-    characterCount < MIN_PASSWORD_CHARACTERS ||
+    (characterCount < MIN_PASSWORD_CHARACTERS &&
+      !isLocalDevelopmentPassword(value, process.env)) ||
     byteLength > MAX_PASSWORD_BYTES ||
     !isWellFormedUtf16(value)
   ) {
