@@ -82,6 +82,8 @@ export class CxChartComponent implements AfterViewInit, OnDestroy {
   private readonly chartState = signal<CxChart | undefined>(undefined);
   private chartInstance: AgChartInstance | undefined;
   private renderVersion = 0;
+  private readonly themeClass = signal('');
+  private themeObserver?: MutationObserver;
 
   @ViewChild('chartContainer', { read: ElementRef })
   private chartContainer: ElementRef<HTMLElement> | undefined;
@@ -118,13 +120,26 @@ export class CxChartComponent implements AfterViewInit, OnDestroy {
     const height = this.chart$().height;
     return height === undefined ? null : `${height}px`;
   });
-  protected readonly options$ = computed<AgChartOptions>(() => this.buildOptions(this.chart$()));
+  protected readonly options$ = computed<AgChartOptions>(() => {
+    // Canvas colours are snapshots of the theme tokens at render time.
+    this.themeClass();
+    return this.buildOptions(this.chart$());
+  });
 
   public ngAfterViewInit(): void {
+    if (typeof MutationObserver !== 'undefined') {
+      const root = this.host.nativeElement.ownerDocument.documentElement;
+      const syncTheme = () =>
+        this.themeClass.set(Array.from(root.classList).find((name) => name.startsWith('theme-')) ?? '');
+      syncTheme();
+      this.themeObserver = new MutationObserver(syncTheme);
+      this.themeObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
+    }
     this.chartReady$.set(true);
   }
 
   public ngOnDestroy(): void {
+    this.themeObserver?.disconnect();
     this.destroyChart();
   }
 

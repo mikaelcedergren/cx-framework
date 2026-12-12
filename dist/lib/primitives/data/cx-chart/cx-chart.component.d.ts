@@ -41,6 +41,8 @@ export declare class CxChartComponent implements AfterViewInit, OnDestroy {
     private readonly chartState;
     private chartInstance;
     private renderVersion;
+    private readonly themeClass;
+    private themeObserver?;
     private chartContainer;
     constructor();
     set chart(value: CxChart | null | undefined);

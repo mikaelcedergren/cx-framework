@@ -1,5 +1,10 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.7
+
+`cx-chart` now updates its axes, legends, tooltips and series colours when the
+document theme changes. No consumer changes are required.
+
 ## 0.18.6
 
 `cx-password-field` now accepts an optional `placeholder`. Existing forms need no

@@ -22,6 +22,9 @@ export class CxChartComponent {
     ...(ngDevMode ? [{ debugName: "chartState" }] : /* istanbul ignore next */ []));
     chartInstance;
     renderVersion = 0;
+    themeClass = signal('', /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "themeClass" }] : /* istanbul ignore next */ []));
+    themeObserver;
     chartContainer;
     constructor() {
         effect(() => {
@@ -56,12 +59,24 @@ export class CxChartComponent {
         return height === undefined ? null : `${height}px`;
     }, /* @ts-ignore */
     ...(ngDevMode ? [{ debugName: "heightStyle$" }] : /* istanbul ignore next */ []));
-    options$ = computed(() => this.buildOptions(this.chart$()), /* @ts-ignore */
+    options$ = computed(() => {
+        // Canvas colours are snapshots of the theme tokens at render time.
+        this.themeClass();
+        return this.buildOptions(this.chart$());
+    }, /* @ts-ignore */
     ...(ngDevMode ? [{ debugName: "options$" }] : /* istanbul ignore next */ []));
     ngAfterViewInit() {
+        if (typeof MutationObserver !== 'undefined') {
+            const root = this.host.nativeElement.ownerDocument.documentElement;
+            const syncTheme = () => this.themeClass.set(Array.from(root.classList).find((name) => name.startsWith('theme-')) ?? '');
+            syncTheme();
+            this.themeObserver = new MutationObserver(syncTheme);
+            this.themeObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
+        }
         this.chartReady$.set(true);
     }
     ngOnDestroy() {
+        this.themeObserver?.disconnect();
         this.destroyChart();
     }
     normalizeChart(chart) {
