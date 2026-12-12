@@ -1,5 +1,29 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.6
+
+`cx-password-field` now accepts an optional `placeholder`. Existing forms need no
+changes. For a compact sign-in, pair `label=""` with `ariaLabel="Password"` and
+`placeholder="Password"`. Large password fields now match large text field corners.
+
+The detail panel now closes from the X at the top right of its header. Remove
+any duplicate Close button from custom footers. An empty footer now collapses automatically
+and gives its space back to the panel body.
+
+Use `iconShape`, `iconMood` and `iconSize` on `cx-list-item` to style its leading
+icon. The defaults give you a plain, muted 16px icon.
+
+Filled accent buttons use `--on-accent` for their labels and icons. It defaults
+to the theme’s `--on-emphasis` color.
+
+Use `size="large"` on `cx-menu` for spacious actions with bold labels and
+24px leading icons. Set a menu item's `prependIconColor` to a named palette
+color for category identification. The same input is available on `cx-option`.
+
+In `cx-side-nav`, place account controls in `[account]`. Use `[footer]` for
+actions or other content above the account area. The sidebar draws the divider
+above the populated account area and hides empty slots.
+
 ## 0.18.5
 
 The site gate accepts the password `dev` on a numeric loopback development listener when

@@ -1,5 +1,7 @@
 import { AfterContentInit, EventEmitter, OnDestroy } from '@angular/core';
 import { type CxIconName } from '../../../icons/manifest';
+import type { CxColorPickerColor } from '../../inputs/cx-color-picker';
+import { type CxOptionSize } from '../cx-option';
 import * as i0 from "@angular/core";
 export type CxMenuLayout = 'inline' | 'fill';
 export type CxMenuSelection = 'single' | 'multiple';
@@ -33,6 +35,7 @@ export type CxMenuItem = {
     id: string;
     label: string;
     prependIcon?: CxIconName;
+    prependIconColor?: CxColorPickerColor;
     appendIcon?: CxIconName;
     description?: string;
     disabled?: boolean;
@@ -131,6 +134,7 @@ export declare class CxMenuComponent implements AfterContentInit, OnDestroy {
     get disabled(): boolean;
     set presentation(value: CxMenuPresentation);
     ariaLabel: string;
+    size: CxOptionSize;
     set heading(value: string | undefined);
     set items(value: readonly CxMenuItem[] | undefined);
     set groups(value: readonly CxMenuGroup[] | undefined);
@@ -217,7 +221,7 @@ export declare class CxMenuComponent implements AfterContentInit, OnDestroy {
     private rootItems;
     private findShortcutItem;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxMenuComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxMenuComponent, "cx-menu", never, { "disabled": { "alias": "disabled"; "required": false; }; "presentation": { "alias": "presentation"; "required": true; }; "ariaLabel": { "alias": "ariaLabel"; "required": false; }; "heading": { "alias": "heading"; "required": false; }; "items": { "alias": "items"; "required": false; }; "groups": { "alias": "groups"; "required": false; }; "currentId": { "alias": "currentId"; "required": false; }; "shortcutsEnabled": { "alias": "shortcutsEnabled"; "required": false; }; "open": { "alias": "open"; "required": false; }; "align": { "alias": "align"; "required": false; }; "placement": { "alias": "placement"; "required": false; }; "layout": { "alias": "layout"; "required": false; }; "width": { "alias": "width"; "required": false; }; }, { "openChange": "openChange"; "itemSelect": "itemSelect"; "currentIdChange": "currentIdChange"; }, ["triggerDirectives"], ["[cxMenuTrigger]", "[actions]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxMenuComponent, "cx-menu", never, { "disabled": { "alias": "disabled"; "required": false; }; "presentation": { "alias": "presentation"; "required": true; }; "ariaLabel": { "alias": "ariaLabel"; "required": false; }; "size": { "alias": "size"; "required": false; }; "heading": { "alias": "heading"; "required": false; }; "items": { "alias": "items"; "required": false; }; "groups": { "alias": "groups"; "required": false; }; "currentId": { "alias": "currentId"; "required": false; }; "shortcutsEnabled": { "alias": "shortcutsEnabled"; "required": false; }; "open": { "alias": "open"; "required": false; }; "align": { "alias": "align"; "required": false; }; "placement": { "alias": "placement"; "required": false; }; "layout": { "alias": "layout"; "required": false; }; "width": { "alias": "width"; "required": false; }; }, { "openChange": "openChange"; "itemSelect": "itemSelect"; "currentIdChange": "currentIdChange"; }, ["triggerDirectives"], ["[cxMenuTrigger]", "[actions]"], true, never>;
 }
 export {};
 //# sourceMappingURL=cx-menu.component.d.ts.map

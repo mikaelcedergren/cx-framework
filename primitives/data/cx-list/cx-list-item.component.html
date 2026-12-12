@@ -1,8 +1,9 @@
-<div class="cx-list-item" [class.cx-list-item--with-icon]="icon">
+<div class="cx-list-item">
   <div class="cx-list-item__row">
     <div class="cx-list-item__header">
       @if (icon) {
-        <cx-icon class="cx-list-item__icon" [icon]="icon" [size]="16" />
+        <cx-icon class="cx-list-item__icon" [class.cx-list-item__icon--muted]="iconMood === 'default'"
+          [icon]="icon" [shape]="iconShape" [mood]="iconMood" [size]="iconSize" />
       }
 
       @if (expandable || (interactive && !resolvedHref)) {
@@ -56,7 +57,8 @@
     </div>
 
     @if (description) {
-      <div class="cx-list-item__description" [id]="descriptionId">{{ description }}</div>
+      <div class="cx-list-item__description" [class.cx-list-item__description--indented]="icon"
+        [style.margin-inline-start.px]="icon ? iconSize : null" [id]="descriptionId">{{ description }}</div>
     }
   </div>
 

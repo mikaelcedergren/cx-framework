@@ -1,5 +1,5 @@
 <header class="cx-top-bar">
-  <div class="cx-top-bar__inner">
+  <div class="cx-top-bar__inner" [class.cx-top-bar__inner--breadcrumbs]="pageTitle.kind === 'breadcrumbs'">
     <div class="cx-top-bar__copy">
       @if (breadcrumbsTitle(); as crumbs) {
         <!--

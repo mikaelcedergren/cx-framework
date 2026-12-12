@@ -17,6 +17,7 @@ export declare class CxPasswordFieldComponent implements OnDestroy {
     private readonly fieldRef?;
     label: string;
     ariaLabel: string | undefined;
+    placeholder: string | undefined;
     name: string | undefined;
     autocomplete: string;
     hint: string | undefined;
@@ -62,6 +63,6 @@ export declare class CxPasswordFieldComponent implements OnDestroy {
     private setRevealStep;
     protected revealOffsetStyle(): string;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxPasswordFieldComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxPasswordFieldComponent, "cx-password-field", never, { "label": { "alias": "label"; "required": false; }; "ariaLabel": { "alias": "ariaLabel"; "required": false; }; "name": { "alias": "name"; "required": false; }; "autocomplete": { "alias": "autocomplete"; "required": false; }; "hint": { "alias": "hint"; "required": false; }; "optional": { "alias": "optional"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "clearable": { "alias": "clearable"; "required": false; }; "size": { "alias": "size"; "required": false; }; "revealSeconds": { "alias": "revealSeconds"; "required": false; }; "value": { "alias": "value"; "required": false; }; "validation": { "alias": "validation"; "required": false; }; }, { "valueChange": "valueChange"; "focusChange": "focusChange"; "revealedChange": "revealedChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxPasswordFieldComponent, "cx-password-field", never, { "label": { "alias": "label"; "required": false; }; "ariaLabel": { "alias": "ariaLabel"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; "name": { "alias": "name"; "required": false; }; "autocomplete": { "alias": "autocomplete"; "required": false; }; "hint": { "alias": "hint"; "required": false; }; "optional": { "alias": "optional"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "clearable": { "alias": "clearable"; "required": false; }; "size": { "alias": "size"; "required": false; }; "revealSeconds": { "alias": "revealSeconds"; "required": false; }; "value": { "alias": "value"; "required": false; }; "validation": { "alias": "validation"; "required": false; }; }, { "valueChange": "valueChange"; "focusChange": "focusChange"; "revealedChange": "revealedChange"; }, never, never, true, never>;
 }
 //# sourceMappingURL=cx-password-field.component.d.ts.map

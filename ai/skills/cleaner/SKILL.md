@@ -5,6 +5,8 @@ description: Use when invoked as Cleaner or asked to refactor, clean, optimize, 
 
 # Cleaner
 
+**Framework first.** Apply [Framework authority and evolution](../../design/02-design-system.md#framework-authority-and-evolution) to features, fixes, refactoring and cleanup. Check supported options and upgrades. Never introduce, move or disguise a workaround. Flag a gap and recommend its owner before proceeding with the affected work. Shared changes and bespoke designs require explicit approval.
+
 Run the complete lifecycle: discover, inspect, plan, fix, verify, and report. A refactor request means a conservative codebase audit with high-confidence fixes and deep functional verification, not a redesign or a mandate to change sound code. Do not present mode choices or stop after the plan.
 
 ## Required styling contract

@@ -584,7 +584,14 @@ export class CxFilterBarComponent implements AfterViewInit, OnDestroy {
     return `Switch and remove ${count} ${count === 1 ? 'condition' : 'conditions'}`;
   });
   protected readonly savedViews$ = this.savedViewsState.asReadonly();
-  protected readonly activeSavedViewId$ = this.activeSavedViewIdState.asReadonly();
+  protected readonly activeSavedViewId$ = computed(() => {
+    const choices = this.savedViewsState().filter(item => item.type !== 'action');
+    // Explicit choice selection lets the collection owner reflect external view edits.
+    if (choices.some(item => item.selected !== undefined)) {
+      return choices.find(item => item.selected)?.id;
+    }
+    return choices.find(item => item.id === this.activeSavedViewIdState())?.id;
+  });
   protected readonly displayMode$ = this.displayModeState.asReadonly();
   protected readonly groupByOptions$ = this.groupByOptionsState.asReadonly();
   protected readonly groupBy$ = this.groupByState.asReadonly();
@@ -701,7 +708,7 @@ export class CxFilterBarComponent implements AfterViewInit, OnDestroy {
     this.savedViewsState().map(item => {
       const type = item.type ?? 'choice';
       const selectable = type === 'choice';
-      const active = selectable && this.activeSavedViewIdState() === item.id;
+      const active = selectable && this.activeSavedViewId$() === item.id;
       return {
         ...item,
         type,
@@ -710,7 +717,7 @@ export class CxFilterBarComponent implements AfterViewInit, OnDestroy {
     }),
   );
   protected readonly savedViewIcon$ = computed<CxIconName>(() =>
-    this.activeSavedViewIdState() ? 'saved-view-on' : 'saved-view',
+    this.activeSavedViewId$() ? 'saved-view-on' : 'saved-view',
   );
   protected readonly displayOptions = DISPLAY_OPTIONS;
   ngAfterViewInit(): void {
@@ -1456,7 +1463,7 @@ export class CxFilterBarComponent implements AfterViewInit, OnDestroy {
   }
 
   public invalidateSavedViewSelection(): void {
-    if (!this.activeSavedViewIdState()) {
+    if (!this.activeSavedViewId$()) {
       return;
     }
     this.activeSavedViewIdState.set(undefined);

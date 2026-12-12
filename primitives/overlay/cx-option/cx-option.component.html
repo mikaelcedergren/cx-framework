@@ -103,8 +103,8 @@
   }
 
   @if (showPrependIcon(); as prependIconValue) {
-    <span class="cx-option__icon cx-option__icon--prepend" aria-hidden="true">
-      <cx-icon [icon]="prependIconValue" size="16" />
+    <span class="cx-option__icon cx-option__icon--prepend" [attr.data-color]="prependIconColor" aria-hidden="true">
+      <cx-icon [icon]="prependIconValue" [size]="size === 'large' ? 24 : 16" />
     </span>
   }
 

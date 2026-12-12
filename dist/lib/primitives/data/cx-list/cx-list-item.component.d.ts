@@ -1,5 +1,6 @@
 import { EventEmitter, type OnChanges, type SimpleChanges } from '@angular/core';
 import { type CxIconName } from '../../../icons/manifest';
+import { type CxIconMood, type CxIconShape, type CxIconSize } from '../../media/cx-icon';
 import * as i0 from "@angular/core";
 export type CxListItemPadding = 'default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 /**
@@ -29,6 +30,9 @@ export declare class CxListItemComponent implements OnChanges {
     /** Short trailing value such as a count, status word, or timestamp. */
     meta: string | undefined;
     icon: CxIconName | undefined;
+    iconShape: CxIconShape;
+    iconMood: CxIconMood;
+    iconSize: Exclude<CxIconSize, 'auto'>;
     /**
      * Turns the row body into a button that emits `pressed`. Ignored when the
      * row is `expandable`, because a row cannot both navigate away and open.
@@ -64,7 +68,7 @@ export declare class CxListItemComponent implements OnChanges {
     protected onLinkClick(event: MouseEvent): void;
     private warnInvalidCombinations;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxListItemComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxListItemComponent, "cx-list-item", never, { "itemId": { "alias": "itemId"; "required": false; }; "heading": { "alias": "heading"; "required": false; }; "padding": { "alias": "padding"; "required": false; }; "description": { "alias": "description"; "required": false; }; "meta": { "alias": "meta"; "required": false; }; "icon": { "alias": "icon"; "required": false; }; "interactive": { "alias": "interactive"; "required": false; }; "href": { "alias": "href"; "required": false; }; "target": { "alias": "target"; "required": false; }; "rel": { "alias": "rel"; "required": false; }; "expandable": { "alias": "expandable"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; }, { "pressed": "pressed"; "expandedChange": "expandedChange"; "expandToggle": "expandToggle"; }, never, ["[actions]", "*"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxListItemComponent, "cx-list-item", never, { "itemId": { "alias": "itemId"; "required": false; }; "heading": { "alias": "heading"; "required": false; }; "padding": { "alias": "padding"; "required": false; }; "description": { "alias": "description"; "required": false; }; "meta": { "alias": "meta"; "required": false; }; "icon": { "alias": "icon"; "required": false; }; "iconShape": { "alias": "iconShape"; "required": false; }; "iconMood": { "alias": "iconMood"; "required": false; }; "iconSize": { "alias": "iconSize"; "required": false; }; "interactive": { "alias": "interactive"; "required": false; }; "href": { "alias": "href"; "required": false; }; "target": { "alias": "target"; "required": false; }; "rel": { "alias": "rel"; "required": false; }; "expandable": { "alias": "expandable"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; }, { "pressed": "pressed"; "expandedChange": "expandedChange"; "expandToggle": "expandToggle"; }, never, ["[actions]", "*"], true, never>;
     static ngAcceptInputType_interactive: unknown;
     static ngAcceptInputType_expandable: unknown;
     static ngAcceptInputType_disabled: unknown;

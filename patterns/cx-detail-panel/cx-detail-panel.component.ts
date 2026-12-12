@@ -125,12 +125,9 @@ export class CxDetailPanelComponent implements AfterViewChecked, OnDestroy {
   @Input() minWidth: string | null = null;
   /** Lets the user drag the panel's start edge to change its width. */
   @Input({ transform: booleanAttribute }) resizable = true;
-  /**
-   * Renders the selected footer mode. When hidden, consumers must provide a
-   * visible close control elsewhere; Escape and enabled outside dismissal remain.
-   */
+  /** Allows a footer surface when an active slot has content. */
   @Input({ transform: booleanAttribute }) footer = true;
-  /** Default supplies the close arrow; custom uses both supplied action slots. */
+  /** Custom adds an end slot alongside the default start slot. */
   @Input() footerMode: CxDetailPanelFooterMode = "default";
   /**
    * Also dismiss on a click outside the panel after any owned overlay closes.

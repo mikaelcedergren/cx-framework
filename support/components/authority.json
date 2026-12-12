@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "entrypoint": "@mikaelcedergren/cx-framework",
   "componentCount": 142,
-  "catalogSha256": "c9a8b3eada68b160096473649f6afa5ae4ce28c3d2bc5e4f9895c634168c23cb",
+  "catalogSha256": "192807834703f1441ca878e67a1032ce0b3a99fb8e19c42f7dd1298fef1a1a22",
   "components": [
     {
       "name": "cx-account-control",
@@ -1408,7 +1408,7 @@
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "0c05d37ff7bd818c5f191bc7195b048d25da78313e19a367d058879515e26041"
+            "sha256": "2bbb55b91d094cc3f903a10cc7942834c797b28a7357f8bd41487ccb548c133c"
           }
         ]
       }
@@ -3593,17 +3593,17 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "b8574499931f4228fc9c04958e9a4d4a81a93b66990fedc2f868c85f6c10146a"
+          "sha256": "44c485ffee02d0425793ec0300eff4ac77060969e13ae2c5c3dba08ce71bbee1"
         },
         "template": {
           "kind": "external",
-          "sha256": "2d0119bed18303c06c2c241e915ea65114b8eb5e631ba58eabd47419216552dc"
+          "sha256": "7ce1b39c90f05ae62eae85e34a71cad19a4c1e51ab6a61bd661fcc76fed681c5"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "3dd417b40c6d6111ba06a4135d140727d19bfb40eba58af81ca43029259c8ea9"
+            "sha256": "304ef5c8fbe775d524abafdce762f037445f7eacb5f8c6d00d456bf2b3a9f940"
           }
         ]
       }
@@ -4357,7 +4357,7 @@
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "d84e0bdc45e5e362d08554eb0a9be1b7bcf73633b9644e42674330674d7a628f"
+            "sha256": "cad05afe9673fec1eaff57e7a9214782351dc3742d9a3b7511e21fe82baa1851"
           }
         ]
       }
@@ -5608,7 +5608,7 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "5bc931c4ce558233c21c9317ca33a61d38b71f9a7b48add20c93f99f13954df0"
+          "sha256": "054e660a62c8b1fcb83fe3a68bdbbb058fafd7ec443743926c7e06ba1a85f80d"
         },
         "template": {
           "kind": "external",
@@ -7302,6 +7302,33 @@
             "source": "decorator"
           },
           {
+            "binding": "iconMood",
+            "member": "iconMood",
+            "type": "CxIconMood",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'default'",
+            "source": "decorator"
+          },
+          {
+            "binding": "iconShape",
+            "member": "iconShape",
+            "type": "CxIconShape",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'none'",
+            "source": "decorator"
+          },
+          {
+            "binding": "iconSize",
+            "member": "iconSize",
+            "type": "Exclude<CxIconSize, 'auto'>",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'16'",
+            "source": "decorator"
+          },
+          {
             "binding": "interactive",
             "member": "interactive",
             "type": "boolean",
@@ -7389,17 +7416,17 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "deb92a7479eacc0f6023b4e8ba558c43d1e5623138bb65c9c033ee3e320925d2"
+          "sha256": "414b4ac4658eca82092f4334650b891acb7e35f8f9df52e3db1f34e82d3fbc6f"
         },
         "template": {
           "kind": "external",
-          "sha256": "7c32a8c265502759a802edc898af17a729da1e5bce01fea527445aeb08e4d6fc"
+          "sha256": "780c747afe179765c7a72c3b567350b27d24714f19baa8fb46e48669c0ba24fa"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "4dd032e4df55f16163c03a3530cdcd5a5055088dd78e88c18c3fd8122f09d218"
+            "sha256": "f913069a128e1598ab7a581a94742c08d34c14dd114215cbe62d763deae74585"
           }
         ]
       }
@@ -8081,6 +8108,15 @@
             "source": "decorator"
           },
           {
+            "binding": "size",
+            "member": "size",
+            "type": "CxOptionSize",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'default'",
+            "source": "decorator"
+          },
+          {
             "binding": "width",
             "member": "width",
             "type": "number",
@@ -8123,11 +8159,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "5e63d9eddb8fd9771431535567ecc55623763ded3b62646cf95ba3e3f2be7998"
+          "sha256": "de2de300d8b7ff8efd059a6732218cc59616fa0e1353280615a7838406cd6109"
         },
         "template": {
           "kind": "external",
-          "sha256": "64cb0a463cfe86681086aa0dc45181f6f5d95fcbe3159895f95b0a0af8713c44"
+          "sha256": "ea68122afe6841b6629a0fabeb82308006b997d8ece5ceaca1e126b7d6f6cdca"
         },
         "styles": [
           {
@@ -8777,6 +8813,15 @@
             "source": "decorator"
           },
           {
+            "binding": "prependIconColor",
+            "member": "prependIconColor",
+            "type": "CxColorPickerColor",
+            "required": false,
+            "transform": null,
+            "defaultValue": null,
+            "source": "decorator"
+          },
+          {
             "binding": "role",
             "member": "role",
             "type": "string",
@@ -8872,17 +8917,17 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "caa67c25801a92afd9150e5b57b3928a36a71b9eefb39c4f9513f0ab80ffa3a9"
+          "sha256": "7217e7d8e26bc66abc41f2dd1ed0b19cb7514d546fb9f18a40eb0ec177e4efe5"
         },
         "template": {
           "kind": "external",
-          "sha256": "b138bf83f186604e5c931a1a49f7cccd006e2b36a10a5f53477a33bddf1c909b"
+          "sha256": "388f4f35b578b274c22b2dc3afd441a7f3191ef15424bdf43f6e47d48586c0f5"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "69e2a07c33bef389e0cc6ad25de3a22dddb0148f1741eec4ea780f94a9842338"
+            "sha256": "6748a825d7e95b050df41df3a19aebc7af0bf311c08ca85c3568e05a6e885492"
           }
         ]
       }
@@ -9145,6 +9190,15 @@
             "source": "decorator"
           },
           {
+            "binding": "placeholder",
+            "member": "placeholder",
+            "type": "string | undefined",
+            "required": false,
+            "transform": null,
+            "defaultValue": null,
+            "source": "decorator"
+          },
+          {
             "binding": "revealSeconds",
             "member": "revealSeconds",
             "type": "number | undefined",
@@ -9205,17 +9259,17 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "f11b000751cd1421d0801b1daf193cb28c56515c0d4e1182459747d607f978bb"
+          "sha256": "29f1ef3320bf0bd5a03cac10d8184ed394de8a2495cfd84bc86d1687c5e8f482"
         },
         "template": {
           "kind": "external",
-          "sha256": "b393fee366632b822546ada62b7af1986f78ce20554a5ffa16e75b309f7300f7"
+          "sha256": "8d694aa1d3a3fc941063f9ede9c06c18cecb6e61230fc3663d5d401a05777f9d"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "1f58cf5f36074a5cfa8cba0b7bcedadaaf38c5957e66fa9d5aa9f0439715fe88"
+            "sha256": "c73c0ade46841ae4e106fcdd58d32d765451399381b78278aa83ea9f00cc0c14"
           }
         ]
       }
@@ -11170,6 +11224,10 @@
         {
           "ordinal": 2,
           "selector": "[footer]"
+        },
+        {
+          "ordinal": 3,
+          "selector": "[account]"
         }
       ],
       "evidence": {
@@ -11178,13 +11236,13 @@
         },
         "template": {
           "kind": "external",
-          "sha256": "aa00aff347148de0db22767cb26203f58384ea58456d7f31cfb76c074ae70aba"
+          "sha256": "1b5787d3130b01f138b1e85a5429eb2677bc8f799e15a2f08e9e3c6d0183f010"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "259d18b56bdb8f2ea1e8f1f0ff2a454058f1743cf2a47f45a9bdc6f4b752a5b3"
+            "sha256": "c6f63aa1b948a74d407d7393312ee169a7ae93bc1dc9b53999e8e215bccaf717"
           }
         ]
       }
@@ -15365,13 +15423,13 @@
         },
         "template": {
           "kind": "external",
-          "sha256": "75151faf8d8f476b2c05fcbca4bf0b8bfcaa722083478f401a90daea1fc27c15"
+          "sha256": "9b17f78b5ccc493d53c0abacbdb614fb9f65ee6092433ca70b1bc1e82b7bf605"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "1371a4df5724b544684dd31bf61e97d29378ffed4e167832ef5688a0b6f3d658"
+            "sha256": "623fe2c93f6e7ddf587a3a1e4fc3115217eb01c6c772fd4be0d29fa096e372ef"
           }
         ]
       }
@@ -15931,13 +15989,13 @@
         },
         "template": {
           "kind": "external",
-          "sha256": "678c495bf04a9476ce100c1d48672ed02b33dd1ad619243a7d4d764049607a37"
+          "sha256": "cacb1c8fb94091fc7d9ef5fc8e81f53f1bb06116ae342aac362483dc6c9dafa4"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "d2963e937b088865720bc09d20d24985175455ce6b5930526d186df7a7aa9586"
+            "sha256": "e9f2ea93f4e8b17882fe2dfa1f76227613d9ff4bf59330fe5203ffce28614b3f"
           }
         ]
       }

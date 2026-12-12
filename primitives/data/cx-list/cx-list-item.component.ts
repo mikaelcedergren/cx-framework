@@ -10,7 +10,7 @@ import {
   type SimpleChanges,
 } from '@angular/core';
 import { type CxIconName } from '../../../icons/manifest';
-import { CxIconComponent } from '../../media/cx-icon';
+import { CxIconComponent, type CxIconMood, type CxIconShape, type CxIconSize } from '../../media/cx-icon';
 import { CxTooltipDirective } from '../../overlay/cx-tooltip';
 
 export type CxListItemPadding = 'default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
@@ -65,6 +65,9 @@ export class CxListItemComponent implements OnChanges {
   /** Short trailing value such as a count, status word, or timestamp. */
   @Input() meta: string | undefined;
   @Input() icon: CxIconName | undefined;
+  @Input() iconShape: CxIconShape = 'none';
+  @Input() iconMood: CxIconMood = 'default';
+  @Input() iconSize: Exclude<CxIconSize, 'auto'> = '16';
   /**
    * Turns the row body into a button that emits `pressed`. Ignored when the
    * row is `expandable`, because a row cannot both navigate away and open.

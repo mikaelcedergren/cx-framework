@@ -41,6 +41,7 @@ export class CxPasswordFieldComponent implements OnDestroy {
 
   @Input() label = 'Password';
   @Input() ariaLabel: string | undefined;
+  @Input() placeholder: string | undefined;
   @Input() name: string | undefined;
   @Input() autocomplete = 'current-password';
   @Input() hint: string | undefined;

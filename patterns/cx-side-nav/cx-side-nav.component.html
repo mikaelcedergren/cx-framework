@@ -295,22 +295,27 @@
     }
 
     <div class="cx-side-nav__footer">
-      @if (accountName()) {
-        <button
-          class="cx-side-nav__account"
-          type="button"
-          [attr.aria-label]="'Account actions for ' + accountName()"
-          [cxTooltip]="accountName()"
-          [cxTooltipOverflow]="!collapsed"
-          [cxTooltipPosition]="collapsed ? 'right' : 'top'"
-          [cxTooltipDelay]="collapsed ? 'none' : 'default'"
-        >
-          <span class="cx-side-nav__account-avatar" aria-hidden="true">{{ accountInitials() }}</span>
-          <span class="cx-side-nav__account-name" data-cx-tooltip-overflow>{{ accountName() }}</span>
-          <cx-icon class="cx-side-nav__account-icon" icon="chevrons-vertical" [size]="16" />
-        </button>
-      }
-      <ng-content select="[footer]" />
+      <div class="cx-side-nav__footer-content">
+        <ng-content select="[footer]" />
+      </div>
+      <div class="cx-side-nav__account-slot">
+        @if (accountName()) {
+          <button
+            class="cx-side-nav__account"
+            type="button"
+            [attr.aria-label]="'Account actions for ' + accountName()"
+            [cxTooltip]="accountName()"
+            [cxTooltipOverflow]="!collapsed"
+            [cxTooltipPosition]="collapsed ? 'right' : 'top'"
+            [cxTooltipDelay]="collapsed ? 'none' : 'default'"
+          >
+            <span class="cx-side-nav__account-avatar" aria-hidden="true">{{ accountInitials() }}</span>
+            <span class="cx-side-nav__account-name" data-cx-tooltip-overflow>{{ accountName() }}</span>
+            <cx-icon class="cx-side-nav__account-icon" icon="chevrons-vertical" [size]="16" />
+          </button>
+        }
+        <ng-content select="[account]" />
+      </div>
     </div>
   </aside>
 }

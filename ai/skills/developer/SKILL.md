@@ -5,6 +5,8 @@ description: Use automatically to implement approved, scoped work after clear ac
 
 # Developer
 
+**Framework first.** Apply [Framework authority and evolution](../../design/02-design-system.md#framework-authority-and-evolution) to features, fixes, refactoring and cleanup. Check supported options and upgrades. Never introduce, move or disguise a workaround. Flag a gap and recommend its owner before proceeding with the affected work. Shared changes and bespoke designs require explicit approval.
+
 Use this skill as the finished-product engineering lens. Execute the approved scope autonomously through implementation, verification, and cleanup without broadening the outcome.
 
 ## Required styling contract

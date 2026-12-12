@@ -1,5 +1,6 @@
 import { type OnChanges, type SimpleChanges } from '@angular/core';
 import { type CxIconName } from '../../../icons/manifest';
+import type { CxColorPickerColor } from '../../inputs/cx-color-picker';
 import * as i0 from "@angular/core";
 export type CxOptionSize = 'small' | 'default' | 'large';
 export type CxOptionDescriptionAlign = 'start' | 'end';
@@ -12,6 +13,7 @@ export declare class CxOptionComponent implements OnChanges {
     size: CxOptionSize;
     tooltip?: string;
     prependIcon?: CxIconName;
+    prependIconColor?: CxColorPickerColor;
     appendIcon?: CxIconName;
     shortcutParts: readonly string[] | undefined;
     submenu: CxOptionSubmenu;
@@ -56,6 +58,6 @@ export declare class CxOptionComponent implements OnChanges {
     protected onPrimaryClick(event: MouseEvent): void;
     protected onPrimaryKeydown(event: KeyboardEvent): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxOptionComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxOptionComponent, "cx-option", never, { "label": { "alias": "label"; "required": false; }; "description": { "alias": "description"; "required": false; }; "descriptionAlign": { "alias": "descriptionAlign"; "required": false; }; "size": { "alias": "size"; "required": false; }; "tooltip": { "alias": "tooltip"; "required": false; }; "prependIcon": { "alias": "prependIcon"; "required": false; }; "appendIcon": { "alias": "appendIcon"; "required": false; }; "shortcutParts": { "alias": "shortcutParts"; "required": false; }; "submenu": { "alias": "submenu"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "active": { "alias": "active"; "required": false; }; "selected": { "alias": "selected"; "required": false; }; "selectedHighlight": { "alias": "selectedHighlight"; "required": false; }; "showCheckbox": { "alias": "showCheckbox"; "required": false; }; "clickable": { "alias": "clickable"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "role": { "alias": "role"; "required": false; }; "controlId": { "alias": "controlId"; "required": false; }; "tabIndex": { "alias": "tabIndex"; "required": false; }; "ariaPosInSet": { "alias": "ariaPosInSet"; "required": false; }; "ariaSetSize": { "alias": "ariaSetSize"; "required": false; }; }, {}, never, ["[control]", "[append]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxOptionComponent, "cx-option", never, { "label": { "alias": "label"; "required": false; }; "description": { "alias": "description"; "required": false; }; "descriptionAlign": { "alias": "descriptionAlign"; "required": false; }; "size": { "alias": "size"; "required": false; }; "tooltip": { "alias": "tooltip"; "required": false; }; "prependIcon": { "alias": "prependIcon"; "required": false; }; "prependIconColor": { "alias": "prependIconColor"; "required": false; }; "appendIcon": { "alias": "appendIcon"; "required": false; }; "shortcutParts": { "alias": "shortcutParts"; "required": false; }; "submenu": { "alias": "submenu"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "active": { "alias": "active"; "required": false; }; "selected": { "alias": "selected"; "required": false; }; "selectedHighlight": { "alias": "selectedHighlight"; "required": false; }; "showCheckbox": { "alias": "showCheckbox"; "required": false; }; "clickable": { "alias": "clickable"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "role": { "alias": "role"; "required": false; }; "controlId": { "alias": "controlId"; "required": false; }; "tabIndex": { "alias": "tabIndex"; "required": false; }; "ariaPosInSet": { "alias": "ariaPosInSet"; "required": false; }; "ariaSetSize": { "alias": "ariaSetSize"; "required": false; }; }, {}, never, ["[control]", "[append]"], true, never>;
 }
 //# sourceMappingURL=cx-option.component.d.ts.map

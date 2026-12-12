@@ -68,7 +68,7 @@
 
 .cx-button--accent {
   background: var(--accent);
-  color: var(--on-ink);
+  color: var(--on-accent);
 }
 
 .cx-button:is(:hover, .cx-button--hover).cx-button--accent:not(

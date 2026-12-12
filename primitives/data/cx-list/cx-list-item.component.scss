@@ -115,6 +115,10 @@
 .cx-list-item__icon,
 .cx-list-item__chevron {
   flex: 0 0 auto;
+}
+
+.cx-list-item__icon--muted,
+.cx-list-item__chevron {
   color: var(--opacity-high);
 }
 
@@ -132,8 +136,8 @@
   max-width: 100%;
 }
 
-.cx-list-item--with-icon .cx-list-item__description {
-  padding-inline-start: calc(16px + var(--space-sm));
+.cx-list-item__description--indented {
+  padding-inline-start: var(--space-sm);
 }
 
 .cx-list-item__chevron {

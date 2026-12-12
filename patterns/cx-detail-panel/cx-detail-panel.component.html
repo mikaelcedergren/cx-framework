@@ -75,6 +75,13 @@
           />
         </cx-menu>
       }
+      <cx-icon-button
+        icon="remove"
+        variant="transparent"
+        [ariaLabel]="resolvedCloseAriaLabel"
+        [cxTooltip]="resolvedCloseAriaLabel"
+        (pressed)="dismiss()"
+      />
     </div>
   </header>
 
@@ -118,14 +125,6 @@
         >
           <ng-content select="[detail-panel-footer-end]" />
         </div>
-      } @else {
-        <cx-icon-button
-          class="cx-detail-panel__footer-close"
-          icon="arrow-right"
-          [ariaLabel]="resolvedCloseAriaLabel"
-          mood="default"
-          (pressed)="dismiss()"
-        />
       }
     </footer>
   }

@@ -239,6 +239,7 @@ Notable overrides: Legacy sets `--radius-xs` and surface separation to 1px; Estu
 | [`--primary-opacity`](_core.scss) | `var(--blue-opacity)`    | Quiet translucent fill carrying primary meaning.                                 |
 | [`--primary-alt`](_core.scss)     | `var(--blue-alt)`        | Alternate primary shade, normally the matching palette alternate.                |
 | [`--accent`](_core.scss)          | `var(--cyan)`            | Rare supporting emphasis, subordinate to the primary action.                     |
+| [`--on-accent`](_core.scss)       | `var(--on-emphasis)`     | Text and icons on solid accent fills.                                           |
 | [`--accent-opacity`](_core.scss)  | `var(--cyan-opacity)`    | Quiet translucent fill carrying accent meaning.                                  |
 | [`--accent-alt`](_core.scss)      | `var(--cyan-alt)`        | Alternate accent shade, normally the matching palette alternate.                 |
 | [`--success`](_core.scss)         | `var(--green)`           | Completion or healthy status.                                                    |

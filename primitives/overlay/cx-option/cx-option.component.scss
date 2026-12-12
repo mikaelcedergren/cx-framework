@@ -286,6 +286,12 @@
   color: inherit;
 }
 
+@each $color in "blue", "cyan", "lime", "green", "yellow", "orange", "tangerine", "red", "pink", "purple", "violet" {
+  .cx-option__icon--prepend[data-color="#{$color}"] {
+    color: var(--#{$color});
+  }
+}
+
 .cx-option__text {
   display: inline-flex;
   min-width: 0;
@@ -384,6 +390,11 @@
 .cx-option__row--large .cx-option {
   min-height: 48px;
   padding: var(--space-sm);
+  gap: var(--space-sm);
+}
+
+.cx-option__row--large .cx-option__label {
+  font-weight: var(--font-weight-bold);
 }
 
 .cx-option__row--description-end .cx-option__description {

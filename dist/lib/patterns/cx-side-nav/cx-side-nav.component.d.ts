@@ -142,6 +142,6 @@ export declare class CxSideNavComponent {
     private destinationTree;
     private firstInitial;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxSideNavComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxSideNavComponent, "cx-side-nav", never, { "items": { "alias": "items"; "required": false; }; "groups": { "alias": "groups"; "required": false; }; "name": { "alias": "name"; "required": false; }; "initials": { "alias": "initials"; "required": false; }; "navbarVisible": { "alias": "navbarVisible"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "collapsible": { "alias": "collapsible"; "required": false; }; "collapsed": { "alias": "collapsed"; "required": false; }; }, { "itemSelect": "itemSelect"; "collapsedChange": "collapsedChange"; }, never, ["[header]", "[footer]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxSideNavComponent, "cx-side-nav", never, { "items": { "alias": "items"; "required": false; }; "groups": { "alias": "groups"; "required": false; }; "name": { "alias": "name"; "required": false; }; "initials": { "alias": "initials"; "required": false; }; "navbarVisible": { "alias": "navbarVisible"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "collapsible": { "alias": "collapsible"; "required": false; }; "collapsed": { "alias": "collapsed"; "required": false; }; }, { "itemSelect": "itemSelect"; "collapsedChange": "collapsedChange"; }, never, ["[header]", "[footer]", "[account]"], true, never>;
 }
 //# sourceMappingURL=cx-side-nav.component.d.ts.map

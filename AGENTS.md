@@ -1,5 +1,13 @@
 # cx-framework — packaged output, do not author here
 
+**Framework first is a hard rule for features, fixes, refactoring and cleanup.** Check
+supported components and available upgrades first. Never patch internals, copy a component,
+edit installed packages or simulate a missing option in a consumer, even temporarily.
+Flag gaps immediately and recommend the right owner. Get explicit approval for shared
+changes in Cortex or a genuinely bespoke product design. Preserve component boundaries
+in both cases. During cleanup, replace existing workarounds with supported options in
+scope and flag any remaining gaps. Verify changes in the consuming product.
+
 This repository is generated from the authoritative Markdown and framework source in Cortex by
 `pnpm framework:package`. It is consumed by other apps as
 `@mikaelcedergren/cx-framework` (`github:mikaelcedergren/cx-framework#main`).

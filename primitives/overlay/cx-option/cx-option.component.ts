@@ -12,6 +12,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { type CxIconName } from '../../../icons/manifest';
 import { CxShortcutKeyComponent } from '../../display/cx-shortcut-key';
 import { CxIconComponent } from '../../media/cx-icon';
+import type { CxColorPickerColor } from '../../inputs/cx-color-picker';
 import { CxTooltipDirective } from '../cx-tooltip';
 
 export type CxOptionSize = 'small' | 'default' | 'large';
@@ -34,6 +35,7 @@ export class CxOptionComponent implements OnChanges {
   @Input() size: CxOptionSize = 'default';
   @Input() tooltip?: string;
   @Input() prependIcon?: CxIconName;
+  @Input() prependIconColor?: CxColorPickerColor;
   @Input() appendIcon?: CxIconName;
   @Input() shortcutParts: readonly string[] | undefined;
   @Input() submenu: CxOptionSubmenu = 'none';

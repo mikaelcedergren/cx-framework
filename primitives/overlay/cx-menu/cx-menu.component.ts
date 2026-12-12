@@ -18,7 +18,8 @@ import {
 import { type Subscription } from 'rxjs';
 import { type CxIconName } from '../../../icons/manifest';
 import { eventMatchesShortcut, isTypingTarget } from '../../actions/shared/shortcuts';
-import { CxOptionComponent } from '../cx-option';
+import type { CxColorPickerColor } from '../../inputs/cx-color-picker';
+import { CxOptionComponent, type CxOptionSize } from '../cx-option';
 import { CxOptionGroupComponent } from '../cx-option-group';
 import { CxPopoverComponent } from '../cx-popover';
 import { CxIconButtonComponent } from '../../actions/cx-icon-button';
@@ -52,6 +53,7 @@ export type CxMenuItem = {
   id: string;
   label: string;
   prependIcon?: CxIconName;
+  prependIconColor?: CxColorPickerColor;
   appendIcon?: CxIconName;
   description?: string;
   disabled?: boolean;
@@ -409,6 +411,7 @@ export class CxMenuComponent implements AfterContentInit, OnDestroy {
     }
   }
   @Input() ariaLabel = 'Menu';
+  @Input() size: CxOptionSize = 'default';
 
   @Input()
   public set heading(value: string | undefined) {

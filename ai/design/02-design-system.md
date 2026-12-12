@@ -10,6 +10,8 @@ Platform-neutral contract for applying this design thinking through the design s
 
 ## Framework authority and evolution
 
+[MUST] Apply the same component rules to features, fixes, refactoring and cleanup. Check supported options and available upgrades first. Never simulate a missing capability with a consumer workaround, even temporarily. When a gap appears, pause the affected work, explain the gap and recommend either an improvement to the shared component or a genuinely product-specific design. Obtain explicit approval for that scope before proceeding. A custom design must respect shared component boundaries. During cleanup, replace existing workarounds with supported options where authorised, flag unresolved gaps and verify the result in the consuming product.
+
 [NOTE] A shared framework acts as the lead designer and lead developer for its consumers. It establishes how shared assets look, behave, and fit together so that current and future products inherit one coherent design and engineering philosophy. Its purpose is to make excellent products possible at scale, not to accumulate accommodations for individual sites.
 
 [MUST] Treat the framework's documented design and engineering contracts as the boundary of consumer freedom. Consumers choose content, domain behavior, workflows, and composition through supported assets, configuration, and extension points. Product ownership does not grant authority to fork those contracts, patch internals, or create a competing visual or structural system. This applies to the framework's own host product as well as external consumers.

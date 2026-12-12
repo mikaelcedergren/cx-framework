@@ -182,6 +182,10 @@
 
 .cx-dropdown__field--small .cx-dropdown__value {
   flex: none;
+}
+
+.cx-dropdown__field--small .cx-dropdown__value,
+.cx-dropdown__field--small .cx-dropdown__value-measure {
   font-size: var(--font-size-body-sm);
 }
 

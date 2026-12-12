@@ -67,6 +67,7 @@
   --primary-alt: var(--blue-alt); // Alternate primary shade, normally the matching palette alternate.
 
   --accent: var(--cyan); // Rare supporting emphasis, subordinate to the primary action.
+  --on-accent: var(--on-emphasis); // Text and icons on solid accent fills.
   --accent-opacity: var(--cyan-opacity); // Quiet translucent fill carrying accent meaning.
   --accent-alt: var(--cyan-alt); // Alternate accent shade, normally the matching palette alternate.
 
