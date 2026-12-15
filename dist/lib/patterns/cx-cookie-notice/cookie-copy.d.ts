@@ -1,5 +1,6 @@
 export declare const COOKIE_COPY: {
     readonly de: {
+        readonly back: "Zurück";
         readonly declineAll: "Alle ablehnen";
         readonly allowAll: "Alle akzeptieren";
         readonly customise: "Einstellungen";
@@ -21,6 +22,7 @@ export declare const COOKIE_COPY: {
         readonly details: "Über Cookies";
     };
     readonly en: {
+        readonly back: "Back";
         readonly declineAll: "Reject all";
         readonly allowAll: "Accept all";
         readonly customise: "Settings";
@@ -42,6 +44,7 @@ export declare const COOKIE_COPY: {
         readonly details: "About cookies";
     };
     readonly es: {
+        readonly back: "Volver";
         readonly declineAll: "Rechazar todo";
         readonly allowAll: "Aceptar todo";
         readonly customise: "Configurar";
@@ -63,6 +66,7 @@ export declare const COOKIE_COPY: {
         readonly details: "Acerca de las cookies";
     };
     readonly fr: {
+        readonly back: "Retour";
         readonly declineAll: "Tout refuser";
         readonly allowAll: "Tout accepter";
         readonly customise: "Paramètres";
@@ -84,6 +88,7 @@ export declare const COOKIE_COPY: {
         readonly details: "À propos des cookies";
     };
     readonly it: {
+        readonly back: "Indietro";
         readonly declineAll: "Rifiuta tutti";
         readonly allowAll: "Accetta tutti";
         readonly customise: "Impostazioni";
@@ -105,6 +110,7 @@ export declare const COOKIE_COPY: {
         readonly details: "Informazioni sui cookie";
     };
     readonly pl: {
+        readonly back: "Wstecz";
         readonly declineAll: "Odrzuć wszystkie";
         readonly allowAll: "Akceptuj wszystkie";
         readonly customise: "Ustawienia";
@@ -126,6 +132,7 @@ export declare const COOKIE_COPY: {
         readonly details: "O plikach cookie";
     };
     readonly sv: {
+        readonly back: "Tillbaka";
         readonly declineAll: "Avvisa alla";
         readonly allowAll: "Acceptera alla";
         readonly customise: "Inställningar";

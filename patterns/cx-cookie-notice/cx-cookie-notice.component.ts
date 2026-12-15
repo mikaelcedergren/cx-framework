@@ -16,6 +16,7 @@ import {
   viewChild,
 } from "@angular/core";
 import { CxButtonComponent } from "../../primitives/actions/cx-button";
+import { CxIconButtonComponent } from "../../primitives/actions/cx-icon-button";
 import { CxCheckboxComponent } from "../../primitives/inputs/cx-checkbox";
 import { CxInlineComponent } from "../../primitives/layout/cx-inline";
 import { CxStackComponent } from "../../primitives/layout/cx-stack";
@@ -34,6 +35,7 @@ import type {
   imports: [
     CxButtonComponent,
     CxCheckboxComponent,
+    CxIconButtonComponent,
     CxInlineComponent,
     CxPopoverComponent,
     CxStackComponent,
@@ -224,11 +226,20 @@ export class CxCookieNoticeComponent {
 
   protected showChoices(): void {
     this.opened.set(true);
+    this.focusAfterRender(this.purposes() === "both" ? "input" : "button");
+  }
+
+  protected back(): void {
+    this.close();
+    if (this.open()) this.focusAfterRender("button");
+  }
+
+  private focusAfterRender(selector: "input" | "button"): void {
     afterNextRender(
       () =>
         this.popover()
           ?.surfaceElement()
-          ?.querySelector<HTMLElement>("input, button")
+          ?.querySelector<HTMLElement>(selector)
           ?.focus({ preventScroll: true }),
       { injector: this.injector },
     );

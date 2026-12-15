@@ -17,6 +17,7 @@ export declare class CxCookieNoticeComponent {
     private readonly popover;
     private readonly pageLanguage;
     protected readonly text: import("@angular/core").Signal<{
+        readonly back: "Zurück";
         readonly declineAll: "Alle ablehnen";
         readonly allowAll: "Alle akzeptieren";
         readonly customise: "Einstellungen";
@@ -37,6 +38,7 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Sie können Ihre Auswahl jederzeit ändern.";
         readonly details: "Über Cookies";
     } | {
+        readonly back: "Back";
         readonly declineAll: "Reject all";
         readonly allowAll: "Accept all";
         readonly customise: "Settings";
@@ -57,6 +59,7 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Change your choices anytime.";
         readonly details: "About cookies";
     } | {
+        readonly back: "Volver";
         readonly declineAll: "Rechazar todo";
         readonly allowAll: "Aceptar todo";
         readonly customise: "Configurar";
@@ -77,6 +80,7 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Puedes cambiar tus opciones en cualquier momento.";
         readonly details: "Acerca de las cookies";
     } | {
+        readonly back: "Retour";
         readonly declineAll: "Tout refuser";
         readonly allowAll: "Tout accepter";
         readonly customise: "Paramètres";
@@ -97,6 +101,7 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Vous pouvez modifier vos choix à tout moment.";
         readonly details: "À propos des cookies";
     } | {
+        readonly back: "Indietro";
         readonly declineAll: "Rifiuta tutti";
         readonly allowAll: "Accetta tutti";
         readonly customise: "Impostazioni";
@@ -117,6 +122,7 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Puoi modificare le tue scelte in qualsiasi momento.";
         readonly details: "Informazioni sui cookie";
     } | {
+        readonly back: "Wstecz";
         readonly declineAll: "Odrzuć wszystkie";
         readonly allowAll: "Akceptuj wszystkie";
         readonly customise: "Ustawienia";
@@ -137,6 +143,7 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "W każdej chwili możesz zmienić wybór.";
         readonly details: "O plikach cookie";
     } | {
+        readonly back: "Tillbaka";
         readonly declineAll: "Avvisa alla";
         readonly allowAll: "Acceptera alla";
         readonly customise: "Inställningar";
@@ -182,6 +189,8 @@ export declare class CxCookieNoticeComponent {
     /** Opens this notice from another link or button and restores focus to that control. */
     openSettings(event?: Event): void;
     protected showChoices(): void;
+    protected back(): void;
+    private focusAfterRender;
     protected toggle(purpose: keyof CxCookieChoice, selected: boolean): void;
     protected choose(action: "allow" | "decline" | "save"): void;
     protected dismiss(): void;

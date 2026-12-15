@@ -1,5 +1,12 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.11
+
+The two-purpose cookie notice places **Accept all** at the right edge as the primary
+action. **Reject all** remains available alongside it. In Settings, the Back arrow discards
+unsaved edits and returns to the notice or the opening page without changing consent.
+No template changes are needed.
+
 ## 0.18.10
 
 With both purposes, the initial notice offers **Reject all**, **Accept all** and **Settings**.

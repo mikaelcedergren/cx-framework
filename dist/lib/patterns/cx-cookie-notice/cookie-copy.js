@@ -1,6 +1,7 @@
 // Bracketed phrases apply only to sites that measure enquiries.
 export const COOKIE_COPY = {
     de: {
+        back: "Zurück",
         declineAll: "Alle ablehnen",
         allowAll: "Alle akzeptieren",
         customise: "Einstellungen",
@@ -22,6 +23,7 @@ export const COOKIE_COPY = {
         details: "Über Cookies",
     },
     en: {
+        back: "Back",
         declineAll: "Reject all",
         allowAll: "Accept all",
         customise: "Settings",
@@ -43,6 +45,7 @@ export const COOKIE_COPY = {
         details: "About cookies",
     },
     es: {
+        back: "Volver",
         declineAll: "Rechazar todo",
         allowAll: "Aceptar todo",
         customise: "Configurar",
@@ -64,6 +67,7 @@ export const COOKIE_COPY = {
         details: "Acerca de las cookies",
     },
     fr: {
+        back: "Retour",
         declineAll: "Tout refuser",
         allowAll: "Tout accepter",
         customise: "Paramètres",
@@ -85,6 +89,7 @@ export const COOKIE_COPY = {
         details: "À propos des cookies",
     },
     it: {
+        back: "Indietro",
         declineAll: "Rifiuta tutti",
         allowAll: "Accetta tutti",
         customise: "Impostazioni",
@@ -106,6 +111,7 @@ export const COOKIE_COPY = {
         details: "Informazioni sui cookie",
     },
     pl: {
+        back: "Wstecz",
         declineAll: "Odrzuć wszystkie",
         allowAll: "Akceptuj wszystkie",
         customise: "Ustawienia",
@@ -127,6 +133,7 @@ export const COOKIE_COPY = {
         details: "O plikach cookie",
     },
     sv: {
+        back: "Tillbaka",
         declineAll: "Avvisa alla",
         allowAll: "Acceptera alla",
         customise: "Inställningar",

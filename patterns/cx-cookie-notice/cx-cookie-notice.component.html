@@ -15,7 +15,15 @@
     (backdropPressed)="dismiss()"
   >
     <cx-stack class="cx-p-md" gap="md">
-      <cx-inline justify="between" [wrap]="true">
+      <cx-inline [justify]="opened() ? 'start' : 'between'" [wrap]="true">
+        @if (purposes() === "both" && opened()) {
+          <cx-icon-button
+            icon="arrow-left"
+            variant="transparent"
+            [ariaLabel]="text().back"
+            (pressed)="back()"
+          />
+        }
         <h2>{{ text().title }}</h2>
         @if (purposes() === "both" && !opened()) {
           <cx-button
@@ -47,7 +55,11 @@
         <p>{{ singlePurposeAllowed() ? text().enabled : text().disabled }}</p>
       }
       <a [href]="policyHref()">{{ text().details }}</a>
-      <cx-inline gap="sm" [wrap]="true">
+      <cx-inline
+        gap="sm"
+        [justify]="purposes() === 'both' && !opened() ? 'between' : 'start'"
+        [wrap]="true"
+      >
         @if (purposes() === "both") {
           <cx-button [text]="text().declineAll" (pressed)="choose('decline')" />
           @if (opened()) {
@@ -57,7 +69,11 @@
               (pressed)="choose('save')"
             />
           } @else {
-            <cx-button [text]="text().allowAll" (pressed)="choose('allow')" />
+            <cx-button
+              [text]="text().allowAll"
+              mood="primary"
+              (pressed)="choose('allow')"
+            />
           }
         } @else {
           <cx-button [text]="text().decline" (pressed)="choose('decline')" />

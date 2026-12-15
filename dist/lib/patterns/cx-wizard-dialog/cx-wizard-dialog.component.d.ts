@@ -70,7 +70,7 @@ export declare class CxWizardDialogComponent implements AfterContentChecked, OnC
     protected readonly isLarge$: import("@angular/core").Signal<boolean>;
     protected readonly dismissible$: import("@angular/core").Signal<boolean>;
     protected readonly primaryLabel$: import("@angular/core").Signal<string>;
-    protected readonly secondaryLabel$: import("@angular/core").Signal<"Cancel" | "Back">;
+    protected readonly secondaryLabel$: import("@angular/core").Signal<"Back" | "Cancel">;
     protected readonly currentHeading$: import("@angular/core").Signal<string>;
     protected readonly currentInfoHeading$: import("@angular/core").Signal<string>;
     protected readonly currentInfoDescription$: import("@angular/core").Signal<string | undefined>;
