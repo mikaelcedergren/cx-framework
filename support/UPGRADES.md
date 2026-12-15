@@ -1,5 +1,11 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.13
+
+With Reduce Motion enabled, the masthead now measures the full brand before
+deciding whether to show the symbol alone. The name stays accessible and
+returns when space allows. No template changes are needed.
+
 ## 0.18.12
 
 Cookie notice places the primary action on the right, including **Save choices**.

@@ -143,7 +143,10 @@ cx-masthead.cx-masthead-host--sticky {
   white-space: nowrap;
 }
 
+// Read the intrinsic width synchronously. Even the reduced-motion duration
+// can leave flex-shrink at its previous value for the measurement frame.
 .cx-masthead__brand--measuring {
+  transition-property: none;
   flex: 0 0 auto;
   width: max-content;
 }
