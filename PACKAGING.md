@@ -20,15 +20,17 @@ consumer must migrate to the new selector, prop, token, default, or behavior. Ne
 compatibility shim, legacy alias, deprecated prop, fallback, or restored behavior to Cortex merely
 because a consumer still uses the old contract.
 
-## Work-Mac Foundry exception
+## Foundry development packages
 
-Foundry's editable work-Mac runtime is the only consumer that does not wait for the GitHub package.
-`dev:polish` builds the current Cortex framework into a complete, validated local package artifact
-under `~/Library/Application Support/Cortex/cx-framework-local/`. Foundry consumes that artifact
-through the normal `@mikaelcedergren/cx-framework` entrypoints and restarts when its identity
-changes. It never imports Cortex source, reads Cortex data, edits the generated `cx-framework`
-repository, or changes the GitHub dependency recorded for published builds. Every other consumer
-and every published release continues to use GitHub.
+The work Mac and the isolated Mac mini instance each consume a complete, validated package
+built on that computer. The work Mac uses `dev:polish` and the default `cx-framework-local`
+directory. The Mac mini service runs the same exporter with its own `cx-framework-mini`
+directory. Both live under `~/Library/Application Support/Cortex/`.
+
+Foundry uses the normal `@mikaelcedergren/cx-framework` entrypoints and restarts its local
+processes when the verified package identity changes. Only the package flows from Cortex to
+Foundry. No operational data or learning crosses between products or computers. The personal
+MacBook, other consumers and published releases retain the GitHub dependency.
 
 ## Source of truth
 

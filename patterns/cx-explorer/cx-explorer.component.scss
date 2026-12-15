@@ -102,11 +102,12 @@
   flex-direction: column;
   gap: var(--space-xs);
   padding: var(--space-xs) 0;
+  overflow: hidden;
 }
 
 .cx-explorer__skeleton-row {
   display: block;
-  height: calc(var(--controller-size-small) + var(--space-sm) * 2);
+  flex: 0 0 var(--controller-size);
   border-radius: var(--radius-sm);
   background: linear-gradient(
     90deg,
@@ -207,19 +208,23 @@
   background: var(--opacity-mid);
 }
 
+.cx-explorer__row-main,
+.cx-explorer__rename-input {
+  min-width: 0;
+  height: var(--controller-size);
+  flex: 1 1 auto;
+  padding: var(--space-2xs) var(--space-xs);
+  font: inherit;
+}
+
 .cx-explorer__row-main {
   display: flex;
-  min-width: 0;
-  min-height: calc(var(--controller-size-small) + var(--space-sm) * 2);
-  flex: 1 1 auto;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-xs);
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--opacity-high);
-  font: inherit;
   text-align: left;
   cursor: pointer;
 }
@@ -244,8 +249,6 @@
 }
 
 .cx-explorer__row--item .cx-explorer__row-main {
-  min-height: calc(var(--controller-size-small) + var(--space-xs) * 2);
-  padding-block: var(--space-xs);
   // Align the nested icon with the folder label while keeping full-width rows.
   padding-inline-start: var(--space-xl);
 }
@@ -365,16 +368,11 @@
 }
 
 .cx-explorer__rename-input {
-  min-width: 0;
-  min-height: calc(var(--controller-size-small) + var(--space-xs) * 2);
-  flex: 1 1 auto;
   margin: 0;
-  padding: var(--space-xs);
   border: var(--border-width) solid var(--primary);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
-  font: inherit;
   font-size: var(--font-size-body);
   line-height: 1.2;
 }

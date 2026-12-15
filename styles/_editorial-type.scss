@@ -99,19 +99,15 @@
     margin-bottom: var(--space-sm);
   }
 
-  li:last-child > p:last-child {
-    margin-bottom: 0;
-  }
-
-  li:last-child {
-    margin-bottom: 0;
-  }
-
   ul ul,
   ul ol,
   ol ul,
   ol ol {
-    margin-top: 0.4em;
+    margin-block: var(--space-sm);
+  }
+
+  li:last-child,
+  li:last-child > :is(p, ul, ol):last-child {
     margin-bottom: 0;
   }
 

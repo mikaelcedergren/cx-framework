@@ -1,5 +1,17 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.9
+
+Explorer rows are 32px tall with 2px of padding above and below their content.
+Pinned items, root items, folders and nested items share that height, including
+while renaming a folder. No consumer changes are required.
+
+## 0.18.8
+
+Nested bullet and numbered lists now have 8px of space above and below them in
+document editors and rendered editorial text. Spacing between items at the same
+level is unchanged. No consumer changes are required.
+
 ## 0.18.7
 
 `cx-chart` now updates its axes, legends, tooltips and series colours when the
