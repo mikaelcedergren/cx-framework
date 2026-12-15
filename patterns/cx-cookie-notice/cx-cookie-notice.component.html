@@ -55,11 +55,7 @@
         <p>{{ singlePurposeAllowed() ? text().enabled : text().disabled }}</p>
       }
       <a [href]="policyHref()">{{ text().details }}</a>
-      <cx-inline
-        gap="sm"
-        [justify]="purposes() === 'both' && !opened() ? 'between' : 'start'"
-        [wrap]="true"
-      >
+      <cx-inline gap="sm" justify="between" [wrap]="true">
         @if (purposes() === "both") {
           <cx-button [text]="text().declineAll" (pressed)="choose('decline')" />
           @if (opened()) {

@@ -6,6 +6,8 @@ export declare class CxCookieNoticeComponent {
     readonly policyHref: import("@angular/core").InputSignal<string>;
     readonly statisticsProvider: import("@angular/core").InputSignal<string>;
     readonly enquiries: import("@angular/core").InputSignal<boolean>;
+    /** Only affects unanswered boxes in the Settings draft. Never grants consent. */
+    readonly initiallyChecked: import("@angular/core").InputSignal<boolean>;
     readonly expiryDays: import("@angular/core").InputSignal<number | undefined>;
     readonly language: import("@angular/core").InputSignal<string | undefined>;
     readonly consentChange: import("@angular/core").OutputEmitterRef<CxCookieChoice>;
@@ -196,6 +198,6 @@ export declare class CxCookieNoticeComponent {
     protected dismiss(): void;
     private close;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxCookieNoticeComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxCookieNoticeComponent, "cx-cookie-notice", never, { "purposes": { "alias": "purposes"; "required": true; "isSignal": true; }; "policy": { "alias": "policy"; "required": false; "isSignal": true; }; "policyHref": { "alias": "policyHref"; "required": true; "isSignal": true; }; "statisticsProvider": { "alias": "statisticsProvider"; "required": false; "isSignal": true; }; "enquiries": { "alias": "enquiries"; "required": false; "isSignal": true; }; "expiryDays": { "alias": "expiryDays"; "required": false; "isSignal": true; }; "language": { "alias": "language"; "required": false; "isSignal": true; }; }, { "consentChange": "consentChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxCookieNoticeComponent, "cx-cookie-notice", never, { "purposes": { "alias": "purposes"; "required": true; "isSignal": true; }; "policy": { "alias": "policy"; "required": false; "isSignal": true; }; "policyHref": { "alias": "policyHref"; "required": true; "isSignal": true; }; "statisticsProvider": { "alias": "statisticsProvider"; "required": false; "isSignal": true; }; "enquiries": { "alias": "enquiries"; "required": false; "isSignal": true; }; "initiallyChecked": { "alias": "initiallyChecked"; "required": false; "isSignal": true; }; "expiryDays": { "alias": "expiryDays"; "required": false; "isSignal": true; }; "language": { "alias": "language"; "required": false; "isSignal": true; }; }, { "consentChange": "consentChange"; }, never, never, true, never>;
 }
 //# sourceMappingURL=cx-cookie-notice.component.d.ts.map

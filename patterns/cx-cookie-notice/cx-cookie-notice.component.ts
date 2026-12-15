@@ -50,6 +50,8 @@ export class CxCookieNoticeComponent {
   readonly policyHref = input.required<string>();
   readonly statisticsProvider = input("");
   readonly enquiries = input(true);
+  /** Only affects unanswered boxes in the Settings draft. Never grants consent. */
+  readonly initiallyChecked = input(false);
   readonly expiryDays = input<number>();
   readonly language = input<string>();
   readonly consentChange = output<CxCookieChoice>();
@@ -106,7 +108,9 @@ export class CxCookieNoticeComponent {
   );
   private readonly draft = signal<Partial<CxCookieChoice>>({});
   protected readonly selection = computed(() => ({
-    ...this.consent(),
+    ...(this.initiallyChecked()
+      ? { statistics: true, marketing: true, ...this.preferences.saved() }
+      : this.consent()),
     ...this.draft(),
   }));
   protected readonly visible = signal(false);

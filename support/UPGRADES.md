@@ -1,5 +1,12 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.12
+
+Cookie notice places the primary action on the right, including **Save choices**.
+The optional `initiallyChecked` input defaults to false. It affects only unanswered boxes
+in the Settings draft. Saved choices always take precedence. Opening Settings does not
+grant consent. Leave this option off where active opt-in is required. No migration needed.
+
 ## 0.18.11
 
 The two-purpose cookie notice places **Accept all** at the right edge as the primary
