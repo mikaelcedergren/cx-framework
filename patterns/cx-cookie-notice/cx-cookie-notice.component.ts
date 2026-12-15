@@ -219,6 +219,10 @@ export class CxCookieNoticeComponent {
     this.draft.set({});
     this.atTop.set(false);
     this.opener.set(owner instanceof HTMLElement ? owner : undefined);
+    this.showChoices();
+  }
+
+  protected showChoices(): void {
     this.opened.set(true);
     afterNextRender(
       () =>
@@ -234,13 +238,15 @@ export class CxCookieNoticeComponent {
     this.draft.update((value) => ({ ...value, [purpose]: selected }));
   }
 
-  protected choose(accept: boolean): void {
+  protected choose(action: "allow" | "decline" | "save"): void {
     const choice: Partial<CxCookieChoice> = {};
-    const single = this.purposes() !== "both";
+    const allow = action === "allow";
     if (this.statistics())
-      choice.statistics = accept && (single || this.selection().statistics);
+      choice.statistics =
+        allow || (action === "save" && this.selection().statistics);
     if (this.marketing())
-      choice.marketing = accept && (single || this.selection().marketing);
+      choice.marketing =
+        allow || (action === "save" && this.selection().marketing);
     this.preferences.save(choice, this.expiryDays());
     this.close();
   }

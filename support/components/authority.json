@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "entrypoint": "@mikaelcedergren/cx-framework",
   "componentCount": 142,
-  "catalogSha256": "b8f95a2484361bc2076895b1b67ce9e4a221c4c35383f8ba627770f94c2d4605",
+  "catalogSha256": "fa5b173538e4797ecdc87d5ab4bc0d1dc55759e70b12339cdf27bec16ff96dc3",
   "components": [
     {
       "name": "cx-account-control",
@@ -2830,11 +2830,11 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "9cc716d945527a71c5229da960c832586703d1a9c2db5e2db65cb70866e3c0e6"
+          "sha256": "a572b44698c7df4c51869a7a9ff982815fcf103f623d8db4eed6c1684fc853f6"
         },
         "template": {
           "kind": "external",
-          "sha256": "08643c00e1956d2bc41f4240b0e274e9d48f7cc3f7be03f63398a907b649f241"
+          "sha256": "325b33852db775441719bebf2245c40c796beed6fd4adcf10e535ec0e4b1382c"
         },
         "styles": [
           {

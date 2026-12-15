@@ -1,5 +1,14 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.10
+
+With both purposes, the initial notice offers **Reject all**, **Accept all** and **Settings**.
+Settings opens individual choices without changing consent. **Save choices** applies the
+selection. The footer and policy link reopen those choices directly.
+Single-purpose notices and existing preferences are unchanged. Keep your current
+`cx-cookie-notice` markup. Update tests for both purposes to use the new action
+labels and open Settings before interacting with the checkboxes.
+
 ## 0.18.9
 
 Explorer rows are 32px tall with 2px of padding above and below their content.

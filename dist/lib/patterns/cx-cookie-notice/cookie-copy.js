@@ -1,6 +1,10 @@
 // Bracketed phrases apply only to sites that measure enquiries.
 export const COOKIE_COPY = {
     de: {
+        declineAll: "Alle ablehnen",
+        allowAll: "Alle akzeptieren",
+        customise: "Einstellungen",
+        save: "Auswahl speichern",
         enabled: "Diese Cookies sind aktiviert.",
         disabled: "Diese Cookies sind deaktiviert.",
         settings: "Cookie-Einstellungen",
@@ -18,6 +22,10 @@ export const COOKIE_COPY = {
         details: "Über Cookies",
     },
     en: {
+        declineAll: "Reject all",
+        allowAll: "Accept all",
+        customise: "Settings",
+        save: "Save choices",
         enabled: "These cookies are on.",
         disabled: "These cookies are off.",
         settings: "Cookie settings",
@@ -35,6 +43,10 @@ export const COOKIE_COPY = {
         details: "About cookies",
     },
     es: {
+        declineAll: "Rechazar todo",
+        allowAll: "Aceptar todo",
+        customise: "Configurar",
+        save: "Guardar selección",
         enabled: "Estas cookies están activadas.",
         disabled: "Estas cookies están desactivadas.",
         settings: "Configuración de cookies",
@@ -52,6 +64,10 @@ export const COOKIE_COPY = {
         details: "Acerca de las cookies",
     },
     fr: {
+        declineAll: "Tout refuser",
+        allowAll: "Tout accepter",
+        customise: "Paramètres",
+        save: "Enregistrer mes choix",
         enabled: "Ces cookies sont activés.",
         disabled: "Ces cookies sont désactivés.",
         settings: "Paramètres des cookies",
@@ -69,6 +85,10 @@ export const COOKIE_COPY = {
         details: "À propos des cookies",
     },
     it: {
+        declineAll: "Rifiuta tutti",
+        allowAll: "Accetta tutti",
+        customise: "Impostazioni",
+        save: "Salva le scelte",
         enabled: "Questi cookie sono attivi.",
         disabled: "Questi cookie sono disattivati.",
         settings: "Impostazioni dei cookie",
@@ -86,6 +106,10 @@ export const COOKIE_COPY = {
         details: "Informazioni sui cookie",
     },
     pl: {
+        declineAll: "Odrzuć wszystkie",
+        allowAll: "Akceptuj wszystkie",
+        customise: "Ustawienia",
+        save: "Zapisz wybór",
         enabled: "Te pliki cookie są włączone.",
         disabled: "Te pliki cookie są wyłączone.",
         settings: "Ustawienia plików cookie",
@@ -103,6 +127,10 @@ export const COOKIE_COPY = {
         details: "O plikach cookie",
     },
     sv: {
+        declineAll: "Avvisa alla",
+        allowAll: "Acceptera alla",
+        customise: "Inställningar",
+        save: "Spara val",
         enabled: "De här kakorna är aktiverade.",
         disabled: "De här kakorna är avstängda.",
         settings: "Cookieinställningar",

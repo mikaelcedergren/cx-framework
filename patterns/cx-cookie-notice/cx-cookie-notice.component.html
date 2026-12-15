@@ -15,9 +15,18 @@
     (backdropPressed)="dismiss()"
   >
     <cx-stack class="cx-p-md" gap="md">
-      <h2>{{ text().title }}</h2>
+      <cx-inline justify="between" [wrap]="true">
+        <h2>{{ text().title }}</h2>
+        @if (purposes() === "both" && !opened()) {
+          <cx-button
+            [text]="text().customise"
+            [transparent]="true"
+            (pressed)="showChoices()"
+          />
+        }
+      </cx-inline>
       <p>{{ body() }}</p>
-      @if (purposes() === "both") {
+      @if (purposes() === "both" && opened()) {
         <cx-checkbox
           [text]="text().statistics"
           [hint]="
@@ -39,12 +48,25 @@
       }
       <a [href]="policyHref()">{{ text().details }}</a>
       <cx-inline gap="sm" [wrap]="true">
-        <cx-button [text]="text().decline" (pressed)="choose(false)" />
-        <cx-button
-          [text]="text().allow"
-          mood="primary"
-          (pressed)="choose(true)"
-        />
+        @if (purposes() === "both") {
+          <cx-button [text]="text().declineAll" (pressed)="choose('decline')" />
+          @if (opened()) {
+            <cx-button
+              [text]="text().save"
+              mood="primary"
+              (pressed)="choose('save')"
+            />
+          } @else {
+            <cx-button [text]="text().allowAll" (pressed)="choose('allow')" />
+          }
+        } @else {
+          <cx-button [text]="text().decline" (pressed)="choose('decline')" />
+          <cx-button
+            [text]="text().allow"
+            mood="primary"
+            (pressed)="choose('allow')"
+          />
+        }
       </cx-inline>
     </cx-stack>
   </cx-popover>

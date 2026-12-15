@@ -17,6 +17,10 @@ export declare class CxCookieNoticeComponent {
     private readonly popover;
     private readonly pageLanguage;
     protected readonly text: import("@angular/core").Signal<{
+        readonly declineAll: "Alle ablehnen";
+        readonly allowAll: "Alle akzeptieren";
+        readonly customise: "Einstellungen";
+        readonly save: "Auswahl speichern";
         readonly enabled: "Diese Cookies sind aktiviert.";
         readonly disabled: "Diese Cookies sind deaktiviert.";
         readonly settings: "Cookie-Einstellungen";
@@ -33,6 +37,10 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Sie können Ihre Auswahl jederzeit ändern.";
         readonly details: "Über Cookies";
     } | {
+        readonly declineAll: "Reject all";
+        readonly allowAll: "Accept all";
+        readonly customise: "Settings";
+        readonly save: "Save choices";
         readonly enabled: "These cookies are on.";
         readonly disabled: "These cookies are off.";
         readonly settings: "Cookie settings";
@@ -49,6 +57,10 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Change your choices anytime.";
         readonly details: "About cookies";
     } | {
+        readonly declineAll: "Rechazar todo";
+        readonly allowAll: "Aceptar todo";
+        readonly customise: "Configurar";
+        readonly save: "Guardar selección";
         readonly enabled: "Estas cookies están activadas.";
         readonly disabled: "Estas cookies están desactivadas.";
         readonly settings: "Configuración de cookies";
@@ -65,6 +77,10 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Puedes cambiar tus opciones en cualquier momento.";
         readonly details: "Acerca de las cookies";
     } | {
+        readonly declineAll: "Tout refuser";
+        readonly allowAll: "Tout accepter";
+        readonly customise: "Paramètres";
+        readonly save: "Enregistrer mes choix";
         readonly enabled: "Ces cookies sont activés.";
         readonly disabled: "Ces cookies sont désactivés.";
         readonly settings: "Paramètres des cookies";
@@ -81,6 +97,10 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Vous pouvez modifier vos choix à tout moment.";
         readonly details: "À propos des cookies";
     } | {
+        readonly declineAll: "Rifiuta tutti";
+        readonly allowAll: "Accetta tutti";
+        readonly customise: "Impostazioni";
+        readonly save: "Salva le scelte";
         readonly enabled: "Questi cookie sono attivi.";
         readonly disabled: "Questi cookie sono disattivati.";
         readonly settings: "Impostazioni dei cookie";
@@ -97,6 +117,10 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "Puoi modificare le tue scelte in qualsiasi momento.";
         readonly details: "Informazioni sui cookie";
     } | {
+        readonly declineAll: "Odrzuć wszystkie";
+        readonly allowAll: "Akceptuj wszystkie";
+        readonly customise: "Ustawienia";
+        readonly save: "Zapisz wybór";
         readonly enabled: "Te pliki cookie są włączone.";
         readonly disabled: "Te pliki cookie są wyłączone.";
         readonly settings: "Ustawienia plików cookie";
@@ -113,6 +137,10 @@ export declare class CxCookieNoticeComponent {
         readonly changeChoices: "W każdej chwili możesz zmienić wybór.";
         readonly details: "O plikach cookie";
     } | {
+        readonly declineAll: "Avvisa alla";
+        readonly allowAll: "Acceptera alla";
+        readonly customise: "Inställningar";
+        readonly save: "Spara val";
         readonly enabled: "De här kakorna är aktiverade.";
         readonly disabled: "De här kakorna är avstängda.";
         readonly settings: "Cookieinställningar";
@@ -153,8 +181,9 @@ export declare class CxCookieNoticeComponent {
     protected format(template: string): string;
     /** Opens this notice from another link or button and restores focus to that control. */
     openSettings(event?: Event): void;
+    protected showChoices(): void;
     protected toggle(purpose: keyof CxCookieChoice, selected: boolean): void;
-    protected choose(accept: boolean): void;
+    protected choose(action: "allow" | "decline" | "save"): void;
     protected dismiss(): void;
     private close;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxCookieNoticeComponent, never>;
