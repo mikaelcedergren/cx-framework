@@ -106,6 +106,13 @@
       "path": "patterns/cx-filter-bar/cx-filter-bar.component.ts"
     },
     {
+      "name": "cx-image-gallery",
+      "selectors": ["cx-image-gallery"],
+      "area": "pattern",
+      "category": "cx-image-gallery",
+      "path": "patterns/cx-image-gallery/cx-image-gallery.component.ts"
+    },
+    {
       "name": "cx-reveal",
       "selectors": ["[cxReveal]"],
       "area": "pattern",

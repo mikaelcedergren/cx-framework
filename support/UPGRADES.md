@@ -1,5 +1,14 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.17
+
+Use CxImageGalleryComponent to browse a group of images in a responsive grid
+or masonry layout. Supply images in reading order with unique full-size src
+and alt text. A preview, srcset, sizes, width and height let the browser load
+smaller images before enlargement. Use motion="settle" with editorial styles
+to opt into the gentle entrance. Each gallery owns its own lightbox. Pass
+translated image ariaLabel values and gallery navigation labels as needed.
+
 ## 0.18.16
 
 Mark a containing block with data-cx-reveal-section to replay cxReveal only

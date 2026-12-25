@@ -15,6 +15,7 @@ export * from './patterns/cx-dynamic-fields';
 export * from './patterns/cx-explorer';
 export * from './patterns/cx-filter-bar';
 export * from './patterns/cx-hero';
+export * from './patterns/cx-image-gallery';
 export * from './patterns/cx-index-nav';
 export * from './patterns/cx-item-card';
 export * from './patterns/cx-kpi';

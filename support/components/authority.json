@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "entrypoint": "@mikaelcedergren/cx-framework",
-  "componentCount": 143,
-  "catalogSha256": "936f23597e94356f34cbe2dbd24d635972c7849f7bbfe8003f1e354809c89b33",
+  "componentCount": 144,
+  "catalogSha256": "6b400165300577bd6838a022ef923a40bc4fcebd684bbac578192ed8128243f1",
   "components": [
     {
       "name": "cx-account-control",
@@ -6358,6 +6358,137 @@
             "ordinal": 1,
             "kind": "external",
             "sha256": "eee9f82b929580c63799f191d926657e70825f74c232ea0dcc898ca6e09472f0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cx-image-gallery",
+      "area": "pattern",
+      "category": "cx-image-gallery",
+      "kind": "component",
+      "selectors": [
+        "cx-image-gallery"
+      ],
+      "publicApi": {
+        "symbol": "CxImageGalleryComponent",
+        "inputs": [
+          {
+            "binding": "ariaLabel",
+            "member": "ariaLabel",
+            "type": "string",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"Image gallery\"",
+            "source": "signal"
+          },
+          {
+            "binding": "aspectRatio",
+            "member": "aspectRatio",
+            "type": "CxGalleryAspect",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"natural\"",
+            "source": "signal"
+          },
+          {
+            "binding": "aspectRatioMobile",
+            "member": "aspectRatioMobile",
+            "type": "CxGalleryAspect",
+            "required": false,
+            "transform": null,
+            "defaultValue": null,
+            "source": "signal"
+          },
+          {
+            "binding": "columns",
+            "member": "columns",
+            "type": "number",
+            "required": false,
+            "transform": null,
+            "defaultValue": "3",
+            "source": "signal"
+          },
+          {
+            "binding": "columnsMobile",
+            "member": "columnsMobile",
+            "type": "number",
+            "required": false,
+            "transform": null,
+            "defaultValue": "1",
+            "source": "signal"
+          },
+          {
+            "binding": "images",
+            "member": "images",
+            "type": "readonly CxGalleryImage[]",
+            "required": true,
+            "transform": null,
+            "defaultValue": null,
+            "source": "signal"
+          },
+          {
+            "binding": "layout",
+            "member": "layout",
+            "type": "\"grid\" | \"masonry\"",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"grid\"",
+            "source": "signal"
+          },
+          {
+            "binding": "motion",
+            "member": "motion",
+            "type": "\"none\" | \"settle\"",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"none\"",
+            "source": "signal"
+          },
+          {
+            "binding": "nextAriaLabel",
+            "member": "nextAriaLabel",
+            "type": "string",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"Next image\"",
+            "source": "signal"
+          },
+          {
+            "binding": "previousAriaLabel",
+            "member": "previousAriaLabel",
+            "type": "string",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"Previous image\"",
+            "source": "signal"
+          },
+          {
+            "binding": "radius",
+            "member": "radius",
+            "type": "\"default\" | \"large\"",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"default\"",
+            "source": "signal"
+          }
+        ],
+        "outputs": []
+      },
+      "contentProjection": [],
+      "evidence": {
+        "source": {
+          "sha256": "566c94d61eaf499f47c9a99a454e63e84477e48f0f9245b842990a4f60cf3a00"
+        },
+        "template": {
+          "kind": "external",
+          "sha256": "f831e2c37be8dc03ed675bed1b67d4812978151125155747996f3e607d7bc671"
+        },
+        "styles": [
+          {
+            "ordinal": 1,
+            "kind": "external",
+            "sha256": "d535558310ecd18116e7dde45d788942c71d0962e5c694ec9adaf34aa9deab3f"
           }
         ]
       }

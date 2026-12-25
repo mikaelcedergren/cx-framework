@@ -15,6 +15,7 @@ export * from './patterns/cx-dynamic-fields/index.js';
 export * from './patterns/cx-explorer/index.js';
 export * from './patterns/cx-filter-bar/index.js';
 export * from './patterns/cx-hero/index.js';
+export * from './patterns/cx-image-gallery/index.js';
 export * from './patterns/cx-index-nav/index.js';
 export * from './patterns/cx-item-card/index.js';
 export * from './patterns/cx-kpi/index.js';

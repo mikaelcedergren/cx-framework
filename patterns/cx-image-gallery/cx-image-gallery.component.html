@@ -1,0 +1,70 @@
+@if (images().length) {
+  @if (layout() === "masonry") {
+    <cx-masonry [columns]="count()" [columnsMobile]="mobileCount()" gap="lg">
+      <ng-container *ngTemplateOutlet="items" />
+    </cx-masonry>
+  } @else {
+    <cx-grid
+      [gapMobile]="mobileCount() > 1 ? 'md' : 'lg'"
+      [columns]="count()"
+      [columnsMobile]="mobileCount()"
+      gap="lg"
+    >
+      <ng-container *ngTemplateOutlet="items" />
+    </cx-grid>
+  }
+  <cx-lightbox
+    [files]="files()"
+    [index]="active() ?? 0"
+    [open]="active() !== null"
+    (indexChange)="active.set($event)"
+    (openChange)="!$event && active.set(null)"
+    [ariaLabel]="ariaLabel()"
+    [previousAriaLabel]="previousAriaLabel()"
+    [nextAriaLabel]="nextAriaLabel()"
+  />
+}
+
+<ng-template #items>
+  @for (image of images(); track image.src; let i = $index) {
+    <figure>
+      <a
+        [href]="image.src"
+        [attr.aria-label]="image.ariaLabel || image.alt"
+        [class.large]="radius() === 'large'"
+        (click)="open($event, i)"
+        [cxReveal]="motion()"
+        [cxRevealOrder]="order[i % order.length]!"
+      >
+        @if (preview(); as custom) {
+          <ng-container
+            *ngTemplateOutlet="custom; context: { $implicit: image }"
+          />
+        } @else {
+          <img
+            [attr.data-aspect]="aspectRatio()"
+            [attr.data-mobile-aspect]="aspectRatioMobile()"
+            [attr.width]="image.width"
+            [attr.height]="image.height"
+            [attr.loading]="image.loading ?? 'lazy'"
+            decoding="async"
+            [attr.sizes]="image.sizes"
+            [attr.srcset]="image.srcset"
+            [src]="image.preview || image.src"
+            [alt]="image.alt"
+          />
+        }
+      </a>
+      @if (image.caption || image.detail) {
+        <figcaption class="cx-text-muted">
+          @if (image.caption && image.detail) {
+            <strong>{{ image.caption }}</strong>
+          } @else {
+            {{ image.caption }}
+          }
+          {{ image.detail }}
+        </figcaption>
+      }
+    </figure>
+  }
+</ng-template>

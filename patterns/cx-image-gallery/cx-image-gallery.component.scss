@@ -1,0 +1,64 @@
+@use "../../tokens/breakpoints-scale" as bp;
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+:host:empty {
+  display: none;
+}
+figure {
+  margin: 0;
+  min-inline-size: 0;
+}
+a {
+  display: block;
+  overflow: clip;
+  border-radius: var(--radius-media-lg);
+  cursor: zoom-in;
+  &.large {
+    border-radius: var(--radius-xl);
+  }
+  &:focus-visible {
+    outline: var(--outline-tab);
+    outline-offset: var(--outline-tab-offset);
+  }
+}
+img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+  @each $name,
+    $value in (natural: auto, landscape: "5 / 4", wide: "3 / 2", square: 1)
+  {
+    &[data-aspect="#{$name}"] {
+      aspect-ratio: #{$value};
+    }
+  }
+  @media (max-width: bp.$mobile) {
+    @each $name,
+      $value in (natural: auto, landscape: "5 / 4", wide: "3 / 2", square: 1)
+    {
+      &[data-mobile-aspect="#{$name}"] {
+        aspect-ratio: #{$value};
+      }
+    }
+  }
+}
+figcaption {
+  margin-block-start: var(--space-sm);
+  font-size: var(--font-size-body-sm);
+  overflow-wrap: anywhere;
+  strong {
+    display: block;
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-medium);
+    color: var(--ink);
+    margin-block-end: var(--space-sm);
+  }
+  &:has(strong) {
+    margin-block-start: var(--space-md);
+    font-size: var(--font-size-body);
+  }
+}
