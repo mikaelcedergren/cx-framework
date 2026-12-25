@@ -1,5 +1,11 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.18
+
+Natural gallery previews retain the original width and height ratio during
+responsive lazy loading. Specify both dimensions when using automatic sizes.
+Explicit crops remain independent for desktop and phone.
+
 ## 0.18.17
 
 Use CxImageGalleryComponent to browse a group of images in a responsive grid

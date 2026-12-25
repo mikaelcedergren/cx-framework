@@ -29,18 +29,17 @@ img {
   inline-size: 100%;
   block-size: auto;
   object-fit: cover;
-  @each $name,
-    $value in (natural: auto, landscape: "5 / 4", wide: "3 / 2", square: 1)
-  {
-    &[data-aspect="#{$name}"] {
-      aspect-ratio: #{$value};
+  // Natural sizing must leave the width/height hint intact. An explicit
+  // aspect-ratio: auto loses it for lazy images with sizes="auto".
+  @each $name, $value in (landscape: "5 / 4", wide: "3 / 2", square: 1) {
+    @media (min-width: bp.$mobile) {
+      &[data-aspect="#{$name}"] {
+        aspect-ratio: #{$value};
+      }
     }
-  }
-  @media (max-width: bp.$mobile) {
-    @each $name,
-      $value in (natural: auto, landscape: "5 / 4", wide: "3 / 2", square: 1)
-    {
-      &[data-mobile-aspect="#{$name}"] {
+    @media (max-width: (bp.$mobile - 1px)) {
+      &[data-mobile-aspect="#{$name}"],
+      &[data-aspect="#{$name}"]:not([data-mobile-aspect]) {
         aspect-ratio: #{$value};
       }
     }
