@@ -64,6 +64,28 @@
     }
   }
 }
+// Timed entrances share the keyframes with scroll-linked editorial reveals.
+// The directive only arms items below the reader. Without script, in print or
+// with reduced motion, the natural layout remains fully visible.
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cx-entrance-pending:not(:focus-within, :target) {
+    opacity: 0;
+  }
+  .cx-entrance:not(:focus-within, :target) {
+    animation: cx-reveal calc(var(--motion-slower) + var(--motion-slow))
+      var(--ease-in-out) backwards;
+    &.cx-entrance-rise {
+      animation-name: cx-reveal-rise;
+    }
+    &.cx-entrance-follow {
+      animation-delay: var(--motion-fast);
+    }
+    &.cx-entrance-last {
+      animation-delay: var(--motion-slow);
+    }
+  }
+}
+
 @keyframes cx-reveal {
   from {
     opacity: 0;

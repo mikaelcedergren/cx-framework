@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "entrypoint": "@mikaelcedergren/cx-framework",
-  "componentCount": 142,
-  "catalogSha256": "570f606425c64fe7814c66cd17a66b76439cfaab9bb561e5d7ee33f39ecc27d1",
+  "componentCount": 143,
+  "catalogSha256": "903fa29ad44823ebd7866545cd25d531c547bd92e3e5d2cee5a4c68c328daa02",
   "components": [
     {
       "name": "cx-account-control",
@@ -10880,6 +10880,50 @@
             "sha256": "dfb53b354df5517b687b9b4bb2bf2efcd8c6b7ba9b7211228dbd599861ac7190"
           }
         ]
+      }
+    },
+    {
+      "name": "cx-reveal",
+      "area": "pattern",
+      "category": "cx-reveal",
+      "kind": "directive",
+      "selectors": [
+        "[cxReveal]"
+      ],
+      "publicApi": {
+        "symbol": "CxRevealDirective",
+        "inputs": [
+          {
+            "binding": "cxReveal",
+            "member": "cxReveal",
+            "type": "\"rise\" | \"fade\"",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"rise\"",
+            "source": "signal"
+          },
+          {
+            "binding": "cxRevealOrder",
+            "member": "cxRevealOrder",
+            "type": "\"lead\" | \"follow\" | \"last\"",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"lead\"",
+            "source": "signal"
+          }
+        ],
+        "outputs": []
+      },
+      "contentProjection": [],
+      "evidence": {
+        "source": {
+          "sha256": "d98a6cd2598da1c951c4bb943f1869a7c0817646872b840e9a1079ca61bef5d6"
+        },
+        "template": {
+          "kind": "none",
+          "sha256": null
+        },
+        "styles": []
       }
     },
     {

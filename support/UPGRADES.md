@@ -1,5 +1,14 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.15
+
+Use CxRevealDirective with the editorial stylesheet for a one-time entrance.
+Apply cxReveal="rise" to individual headings or paragraphs and cxReveal="fade"
+to each photograph’s stationary frame. Set cxRevealOrder to lead (default),
+follow or last to stagger nearby elements. These entrances finish even if
+scrolling stops. Keep the existing cx-reveal and cx-reveal-rise classes for
+continuous scroll-linked effects. Choose one behaviour per element.
+
 ## 0.18.14
 
 For an immersive cover, set `fullHeight` on a cover hero. Enable `parallax` and choose

@@ -106,6 +106,13 @@
       "path": "patterns/cx-filter-bar/cx-filter-bar.component.ts"
     },
     {
+      "name": "cx-reveal",
+      "selectors": ["[cxReveal]"],
+      "area": "pattern",
+      "category": "cx-reveal",
+      "path": "patterns/cx-reveal/cx-reveal.directive.ts"
+    },
+    {
       "name": "cx-parallax",
       "selectors": ["[cxParallax]"],
       "area": "pattern",

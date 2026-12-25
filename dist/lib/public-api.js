@@ -27,6 +27,7 @@ export * from './patterns/cx-process/index.js';
 export * from './patterns/cx-launcher/index.js';
 export * from './patterns/cx-utility-bar/index.js';
 export * from './patterns/cx-radio-reveal/index.js';
+export * from './patterns/cx-reveal/index.js';
 export * from './patterns/cx-side-nav/index.js';
 export * from './patterns/cx-sidebar-layout/index.js';
 export * from './patterns/cx-table-view/index.js';

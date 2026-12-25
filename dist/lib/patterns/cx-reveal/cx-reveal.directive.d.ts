@@ -1,0 +1,16 @@
+import * as i0 from "@angular/core";
+/** A single entrance for each editorial element. Scrolling starts the motion
+ * but never pauses it halfway through a sentence. */
+export declare class CxRevealDirective {
+    readonly cxReveal: import("@angular/core").InputSignal<"rise" | "fade">;
+    readonly cxRevealOrder: import("@angular/core").InputSignal<"last" | "lead" | "follow">;
+    protected readonly state: import("@angular/core").WritableSignal<"pending" | "visible" | "entering">;
+    private readonly element;
+    private observer?;
+    constructor();
+    protected finish(event: AnimationEvent): void;
+    protected show(): void;
+    static ɵfac: i0.ɵɵFactoryDeclaration<CxRevealDirective, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<CxRevealDirective, "[cxReveal]", never, { "cxReveal": { "alias": "cxReveal"; "required": false; "isSignal": true; }; "cxRevealOrder": { "alias": "cxRevealOrder"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+}
+//# sourceMappingURL=cx-reveal.directive.d.ts.map
