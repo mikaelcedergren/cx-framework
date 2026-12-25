@@ -65,24 +65,69 @@
   }
 }
 // Timed entrances share the keyframes with scroll-linked editorial reveals.
-// The directive only arms items below the reader. Without script, in print or
-// with reduced motion, the natural layout remains fully visible.
+// A photograph stays opaque inside a stationary frame, including while waiting.
+// Focus, print and reduced motion always expose the final composition.
+.cx-entrance-settle {
+  overflow: clip;
+}
 @media screen and (prefers-reduced-motion: no-preference) {
-  .cx-entrance-pending:not(:focus-within, :target) {
+  .cx-entrance-pending:not(:focus-within, :target, .cx-entrance-settle) {
     opacity: 0;
   }
-  .cx-entrance:not(:focus-within, :target) {
+  .cx-entrance:not(:focus-within, :target, .cx-entrance-settle) {
     animation: cx-reveal calc(var(--motion-slower) + var(--motion-slow))
       var(--ease-in-out) backwards;
     &.cx-entrance-rise {
       animation-name: cx-reveal-rise;
+      &.cx-entrance-return {
+        animation-name: cx-reveal-return;
+      }
     }
-    &.cx-entrance-follow {
-      animation-delay: var(--motion-fast);
+  }
+  .cx-entrance-settle:not(:focus-within, :target) {
+    &.cx-entrance-pending > img {
+      scale: 1.075;
     }
-    &.cx-entrance-last {
-      animation-delay: var(--motion-slow);
+    &.cx-entrance > img {
+      animation: cx-reveal-settle calc(var(--motion-slower) * 3) var(--ease-out)
+        backwards;
     }
+  }
+  .cx-entrance.cx-entrance-follow:not(
+      :focus-within,
+      :target,
+      .cx-entrance-settle
+    ),
+  .cx-entrance.cx-entrance-follow.cx-entrance-settle:not(:focus-within, :target)
+    > img {
+    animation-delay: var(--motion-fast);
+  }
+  .cx-entrance.cx-entrance-last:not(
+      :focus-within,
+      :target,
+      .cx-entrance-settle
+    ),
+  .cx-entrance.cx-entrance-last.cx-entrance-settle:not(:focus-within, :target)
+    > img {
+    animation-delay: var(--motion-slow);
+  }
+}
+@keyframes cx-reveal-settle {
+  from {
+    scale: 1.075;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes cx-reveal-return {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-lg));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 

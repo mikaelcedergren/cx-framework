@@ -1,5 +1,13 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.16
+
+Mark a containing block with data-cx-reveal-section to replay cxReveal only
+after the whole block leaves view. Text rises on the way down and drifts down
+on the way back. Unmarked content still plays once. Use cxReveal="settle" on
+a stationary frame around one direct image to ease its crop without fading.
+Keep captions outside that frame. Use none for static entries in a mixed gallery.
+
 ## 0.18.15
 
 Use CxRevealDirective with the editorial stylesheet for a one-time entrance.

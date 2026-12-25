@@ -1,12 +1,15 @@
 import * as i0 from "@angular/core";
-/** A single entrance for each editorial element. Scrolling starts the motion
+/** Editorial entrances replay only after the marked section fully exits. Scrolling starts the motion
  * but never pauses it halfway through a sentence. */
 export declare class CxRevealDirective {
-    readonly cxReveal: import("@angular/core").InputSignal<"rise" | "fade">;
+    readonly cxReveal: import("@angular/core").InputSignal<"none" | "rise" | "fade" | "settle">;
     readonly cxRevealOrder: import("@angular/core").InputSignal<"last" | "lead" | "follow">;
+    protected readonly returning: import("@angular/core").WritableSignal<boolean>;
     protected readonly state: import("@angular/core").WritableSignal<"pending" | "visible" | "entering">;
     private readonly element;
     private observer?;
+    private section;
+    private initialized;
     constructor();
     protected finish(event: AnimationEvent): void;
     protected show(): void;
