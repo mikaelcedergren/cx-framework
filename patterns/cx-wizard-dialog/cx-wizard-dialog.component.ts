@@ -111,9 +111,6 @@ export class CxWizardDialogComponent implements AfterContentChecked, OnChanges, 
   @ViewChild('processingContent', { read: ElementRef })
   private readonly processingContent?: ElementRef<HTMLElement>;
 
-  @ViewChild('feedbackContent', { read: ElementRef })
-  private readonly feedbackContent?: ElementRef<HTMLElement>;
-
   @ViewChild('dialogBackdrop', { read: ElementRef })
   private readonly dialogBackdrop?: ElementRef<HTMLElement>;
 

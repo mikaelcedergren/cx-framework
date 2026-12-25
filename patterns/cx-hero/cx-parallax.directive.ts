@@ -10,13 +10,30 @@ import {
   signal,
 } from "@angular/core";
 
-/** Gentle motion for a decorative media layer inside a stationary clipping parent.
- * The hero reserves a 1.14 scale in CSS to cover the full -6% to +6% travel.
- * Owns translation only, so initialization and pauses never change the crop.
- */
-@Directive({ selector: "[cxParallax]" })
+export const CX_PARALLAX_STRENGTHS = [
+  "subtle",
+  "default",
+  "strong",
+  "dramatic",
+] as const;
+export type CxParallaxStrength = (typeof CX_PARALLAX_STRENGTHS)[number];
+
+const TRAVEL = { subtle: 3, default: 6, strong: 10, dramatic: 14 } as const;
+
+/** A stationary clipped parent frames the media. Reserve the default 114% height
+ * in the layout. Stronger presets supply their own additional overscan. */
+@Directive({ selector: "[cxParallax]", host: { "[style.scale]": "crop()" } })
 export class CxParallaxDirective {
   readonly cxParallax = input(false, { transform: booleanAttribute });
+  readonly cxParallaxStrength = input<CxParallaxStrength>("default");
+  protected crop() {
+    if (!this.cxParallax()) return null;
+    const strength = this.cxParallaxStrength();
+    if (!CX_PARALLAX_STRENGTHS.includes(strength))
+      throw new Error("[cxParallax] Unknown strength.");
+    // Translate is relative to the original box. Keep the crop when motion stops.
+    return strength === "dramatic" ? 1.18 : strength === "strong" ? 1.1 : null;
+  }
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
   private readonly browserReady = signal(false);
@@ -25,6 +42,7 @@ export class CxParallaxDirective {
     afterNextRender(() => this.browserReady.set(true));
     effect((onCleanup) => {
       if (!this.browserReady() || !this.cxParallax()) return;
+      const distance = TRAVEL[this.cxParallaxStrength()];
       const layer = this.host.nativeElement;
       const frame = layer.parentElement!;
       const win = layer.ownerDocument.defaultView!;
@@ -74,7 +92,10 @@ export class CxParallaxDirective {
               });
               win.addEventListener("resize", schedule, { passive: true });
               motion = layer.animate(
-                [{ translate: "0 -6%" }, { translate: "0 6%" }],
+                [
+                  { translate: `0 -${distance}%` },
+                  { translate: `0 ${distance}%` },
+                ],
                 {
                   duration: 1000,
                   easing: "cubic-bezier(0.25, 0.2, 0.75, 0.8)",

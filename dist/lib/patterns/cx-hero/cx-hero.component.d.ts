@@ -1,4 +1,5 @@
 import { AfterContentInit } from "@angular/core";
+import { type CxParallaxStrength } from "./cx-parallax.directive";
 import * as i0 from "@angular/core";
 export type CxHeroLayout = "cover" | "split" | "stacked";
 export type CxHeroVariant = "default" | "flush";
@@ -48,6 +49,12 @@ export declare class CxHeroComponent implements AfterContentInit {
     fadeBottom: boolean;
     /** Gently moves cover media while foreground content stays still. */
     parallax: boolean;
+    private strength;
+    /** Named amount of motion for enabled cover parallax. */
+    set parallaxStrength(value: CxParallaxStrength);
+    get parallaxStrength(): CxParallaxStrength;
+    /** Let the cover fill at least the small viewport, growing with long copy. */
+    fullHeight: boolean;
     /** Reserves space for an overlapping masthead while media extends behind it. */
     underMasthead: boolean;
     ngAfterContentInit(): void;
@@ -55,9 +62,10 @@ export declare class CxHeroComponent implements AfterContentInit {
     private validateComposition;
     private hasProjectedMedia;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxHeroComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxHeroComponent, "cx-hero", never, { "heading": { "alias": "heading"; "required": true; }; "headingClass": { "alias": "headingClass"; "required": false; }; "layout": { "alias": "layout"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "mediaSide": { "alias": "mediaSide"; "required": false; }; "align": { "alias": "align"; "required": false; }; "mediaPosition": { "alias": "mediaPosition"; "required": false; }; "overlayOpacity": { "alias": "overlayOpacity"; "required": false; }; "fadeBottom": { "alias": "fadeBottom"; "required": false; }; "parallax": { "alias": "parallax"; "required": false; }; "underMasthead": { "alias": "underMasthead"; "required": false; }; }, {}, never, ["[context], [cxHeroContext]", "[body], [cxHeroBody]", "[actions], [cxHeroActions]", "[meta], [cxHeroMeta]", "[media], [cxHeroMedia]", "[caption], [cxHeroCaption]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxHeroComponent, "cx-hero", never, { "heading": { "alias": "heading"; "required": true; }; "headingClass": { "alias": "headingClass"; "required": false; }; "layout": { "alias": "layout"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "mediaSide": { "alias": "mediaSide"; "required": false; }; "align": { "alias": "align"; "required": false; }; "mediaPosition": { "alias": "mediaPosition"; "required": false; }; "overlayOpacity": { "alias": "overlayOpacity"; "required": false; }; "fadeBottom": { "alias": "fadeBottom"; "required": false; }; "parallax": { "alias": "parallax"; "required": false; }; "parallaxStrength": { "alias": "parallaxStrength"; "required": false; }; "fullHeight": { "alias": "fullHeight"; "required": false; }; "underMasthead": { "alias": "underMasthead"; "required": false; }; }, {}, never, ["[context], [cxHeroContext]", "[body], [cxHeroBody]", "[actions], [cxHeroActions]", "[meta], [cxHeroMeta]", "[media], [cxHeroMedia]", "[caption], [cxHeroCaption]"], true, never>;
     static ngAcceptInputType_fadeBottom: unknown;
     static ngAcceptInputType_parallax: unknown;
+    static ngAcceptInputType_fullHeight: unknown;
     static ngAcceptInputType_underMasthead: unknown;
 }
 //# sourceMappingURL=cx-hero.component.d.ts.map

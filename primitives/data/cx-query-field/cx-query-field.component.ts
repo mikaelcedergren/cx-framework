@@ -7,11 +7,14 @@ import {
   ElementRef,
   EventEmitter,
   HostListener,
+  Injector,
   Input,
   OnDestroy,
   Output,
   ViewChild,
+  afterNextRender,
   computed,
+  inject,
   signal,
 } from '@angular/core';
 import { CxIconButtonComponent } from '../../actions/cx-icon-button';
@@ -30,6 +33,7 @@ import {
   type CxFloatingSurfaceRequest,
   type CxFloatingSurfaceViewport,
 } from '../../overlay/floating-surface-controller';
+import { CxMenuComponent, type CxMenuItem, type CxMenuPresentation } from '../../overlay/cx-menu';
 import { CxOptionComponent } from '../../overlay/cx-option';
 import { CxOptionGroupComponent } from '../../overlay/cx-option-group';
 import { CxPopoverComponent } from '../../overlay/cx-popover';
@@ -87,6 +91,13 @@ export type CxQueryFieldValueDefinition =
 export interface CxQueryFieldDefinition extends CxQueryFieldOption {
   operators: readonly CxQueryFieldOperator[];
   value: CxQueryFieldValueDefinition;
+  /** Show the field's values in a shortcut menu, bypassing the operator step. */
+  quickFilter?: {
+    operatorId: string;
+    order: number;
+    /** Equivalent list selection that this shortcut can replace, such as "is any of". */
+    anyOfOperatorId?: string;
+  };
 }
 
 export interface CxQueryFieldCondition {
@@ -109,7 +120,7 @@ export interface CxQueryFieldValueRetryEvent {
 }
 
 type CxQueryFieldEditorStage = 'field' | 'operator' | 'value' | 'join';
-type CxQueryFieldSuggestionKind = 'field' | 'operator' | 'value' | 'join' | 'custom';
+type CxQueryFieldSuggestionKind = 'quick' | 'field' | 'operator' | 'value' | 'join' | 'custom';
 
 interface CxQueryFieldDraft {
   targetId?: string;
@@ -162,6 +173,7 @@ let cxQueryFieldId = 0;
     NgTemplateOutlet,
     CxIconButtonComponent,
     CxIconComponent,
+    CxMenuComponent,
     CxOptionComponent,
     CxOptionGroupComponent,
     CxPopoverComponent,
@@ -186,6 +198,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
   private readonly openState = signal(false);
   private readonly draftState = signal<CxQueryFieldDraft | undefined>(undefined);
   private readonly editorTextState = signal('');
+  private readonly injector = inject(Injector);
   private readonly activeSuggestionIndexState = signal(-1);
   private readonly navigationStatusState = signal('');
   private readonly structuredCaretState = signal(false);
@@ -329,9 +342,33 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
   protected readonly showHint$ = computed(
     () => Boolean(this.hintState()) && this.validationMessages$().length === 0,
   );
-  protected readonly suggestions$ = computed<readonly CxQueryFieldSuggestion[]>(() =>
-    this.buildSuggestions(),
-  );
+  protected readonly quickMenu = signal<{
+    presentation: CxMenuPresentation;
+    label: string;
+    fieldId: string;
+    operatorId: string;
+    items: CxMenuItem[];
+  } | undefined>(undefined);
+
+  protected readonly quickSuggestions = computed<CxQueryFieldSuggestion[]>(() => {
+    const draft = this.draftState();
+    if (!this.openState() || !draft || draft.targetId || draft.join ||
+        (draft.stage !== 'field' && draft.stage !== 'join') || this.editorTextState().trim()) {
+      return [];
+    }
+    return this.fieldsState().filter(field => {
+      const { quickFilter, value } = field;
+      if (!quickFilter || field.disabled || value.kind !== 'options' || value.filterMode === 'manual' ||
+          value.loading || value.error || !value.options.some(option => !option.disabled)) return false;
+      const operator = field.operators.find(item => item.id === quickFilter.operatorId);
+      return operator && !operator.disabled && this.valueModeForOperator(operator) === 'single';
+    }).sort((a, b) => a.quickFilter!.order - b.quickFilter!.order)
+      .map(field => ({ key: `quick:${field.id}`, kind: 'quick', id: field.id, label: field.label }));
+  });
+  protected readonly regularSuggestions = computed(() => this.buildSuggestions());
+  protected readonly suggestions$ = computed<readonly CxQueryFieldSuggestion[]>(() => [
+    ...this.quickSuggestions(), ...this.regularSuggestions(),
+  ]);
 
   public ngAfterViewInit(): void {
     const field = this.fieldContainerRef?.nativeElement;
@@ -719,6 +756,15 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       this.moveActiveSuggestion(event.key === 'ArrowDown' ? 1 : -1);
       return;
     }
+    if (event.key === 'ArrowRight' && this.openState()) {
+      const index = this.normalizedActiveSuggestionIndex();
+      if (this.suggestions$()[index]?.kind === 'quick') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.openQuickMenu(index);
+        return;
+      }
+    }
     if (event.key === 'Enter') {
       if (!this.openState()) {
         return;
@@ -851,11 +897,6 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
     }
   }
 
-  protected isDraftNew(): boolean {
-    const draft = this.draftState();
-    return Boolean(draft && !draft.targetId);
-  }
-
   protected fieldElementData(condition: CxQueryFieldCondition): CxQueryElementData {
     const presentation = this.presentationCondition(condition);
     const label =
@@ -872,6 +913,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
 
   protected operatorElementData(condition: CxQueryFieldCondition): CxQueryElementData {
     const presentation = this.presentationCondition(condition);
+    const fixed = this.fixedOperator(presentation);
     const label =
       this.operatorForCondition(presentation)?.label ??
       (presentation.operatorId || 'Unknown operator');
@@ -880,8 +922,8 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       label,
       grouped: true,
       tabIndex: this.showStructuredNavigationTarget(condition.id, 'operator') ? -1 : 0,
-      disabled: this.isLocked(),
-      ariaLabel: `Edit operator: ${label}`,
+      disabled: this.isLocked() || fixed,
+      ariaLabel: fixed ? label : `Edit operator: ${label}`,
     };
   }
 
@@ -913,14 +955,15 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
 
   protected draftOperatorElementData(): CxQueryElementData {
     const draft = this.draftState();
+    const fixed = !!this.onlyEnabledOperator(this.fieldForDraft(draft));
     const label = this.operatorForDraft(draft)?.label ?? draft?.operatorId ?? 'Unknown operator';
     return {
       kind: 'operator',
       label,
       grouped: true,
       tabIndex: 0,
-      disabled: this.isLocked(),
-      ariaLabel: `Edit operator: ${label}`,
+      disabled: this.isLocked() || fixed,
+      ariaLabel: fixed ? label : `Edit operator: ${label}`,
     };
   }
 
@@ -978,6 +1021,9 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       return;
     }
     switch (suggestion.kind) {
+      case 'quick':
+        this.openQuickMenu(index);
+        break;
       case 'field':
         this.selectField(suggestion.id);
         break;
@@ -1067,6 +1113,8 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
         this.focusEditor();
         return;
       }
+      // Resume native Tab order from the field, since the footer lives in a popover.
+      this.editorInputRef?.nativeElement.focus();
       this.scheduleTabClose();
     }
   }
@@ -1104,7 +1152,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
     }
     const field = this.fieldContainerRef?.nativeElement;
     const surface = this.popoverRef?.surfaceElement();
-    if (field?.contains(target) || surface?.contains(target)) {
+    if (this.quickMenu() || field?.contains(target) || surface?.contains(target)) {
       return;
     }
     this.closeEditor(false);
@@ -1121,7 +1169,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
     }
     const field = this.fieldContainerRef?.nativeElement;
     const surface = this.popoverRef?.surfaceElement();
-    if (!field?.contains(target) && !surface?.contains(target)) {
+    if (!this.quickMenu() && !field?.contains(target) && !surface?.contains(target)) {
       this.closeEditor(false);
     }
   }
@@ -1167,10 +1215,10 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       if (index > 0) {
         descriptors.push({ conditionId: condition.id, part: 'join' });
       }
-      descriptors.push(
-        { conditionId: condition.id, part: 'field' },
-        { conditionId: condition.id, part: 'operator' },
-      );
+      descriptors.push({ conditionId: condition.id, part: 'field' });
+      if (!this.fixedOperator(condition)) {
+        descriptors.push({ conditionId: condition.id, part: 'operator' });
+      }
       if (this.valueModeForCondition(condition) !== 'none') {
         descriptors.push({ conditionId: condition.id, part: 'value' });
       }
@@ -1262,7 +1310,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
     if (previous) {
       this.navigateToDescriptor({
         conditionId: previous.id,
-        part: this.valueModeForCondition(previous) === 'none' ? 'operator' : 'value',
+        part: this.lastEditablePart(previous),
       });
     } else if (next) {
       this.navigateToDescriptor({ conditionId: next.id, part: 'field' });
@@ -1305,6 +1353,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       return;
     }
     const sameField = draft.fieldId === fieldId;
+    const automatic = this.onlyEnabledOperator(field);
     const nextOperatorId =
       sameField && field.operators.some((operator) => operator.id === draft.operatorId)
         ? draft.operatorId
@@ -1316,6 +1365,10 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       operatorId: nextOperatorId,
       value: sameField ? this.cloneValue(draft.value) : undefined,
     });
+    if (automatic) {
+      this.selectOperator(automatic.id);
+      return;
+    }
     this.editorTextState.set('');
     this.transitionEditorStage();
   }
@@ -1413,6 +1466,76 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
     this.commitDraftCondition();
   }
 
+  private openQuickMenu(index: number): void {
+    this.setActiveSuggestion(index);
+    // A key press can arrive before the first list of shortcuts has rendered.
+    afterNextRender(() => {
+      const shortcut = this.quickSuggestions()[index];
+      if (!shortcut || !this.isSuggestionActive(index)) return;
+      const field = this.fieldsState().find(item => item.id === shortcut.id);
+      const owner = this.popoverRef
+        ?.surfaceElement()
+        ?.querySelector<HTMLElement>(`#${this.suggestionDomId(index)}`);
+      if (!owner || !field?.quickFilter || field.value.kind !== 'options') return;
+      const rect = owner.getBoundingClientRect();
+      this.quickMenu.set({
+        fieldId: field.id,
+        label: field.label,
+        operatorId: field.quickFilter.operatorId,
+        presentation: { kind: 'context', owner, left: rect.right, top: rect.top },
+        items: field.value.options.map(({ id, label, disabled }) => ({ id, label, disabled })),
+      });
+    }, { injector: this.injector });
+  }
+
+  @HostListener('document:keydown.arrowleft', ['$event'])
+  protected returnFromQuickMenu(event?: Event): void {
+    if (!this.quickMenu()) return;
+    event?.preventDefault();
+    this.quickMenu.set(undefined);
+    this.focusEditor();
+  }
+
+  protected applyQuickFilter(value: string): void {
+    const menu = this.quickMenu();
+    if (!menu) return;
+    const filter = { fieldId: menu.fieldId, operatorId: menu.operatorId, value };
+    // A shortcut narrows each OR branch. Only replace an existing choice when
+    // it has the same value throughout the query, preserving deliberate alternatives.
+    const groups: CxQueryFieldCondition[][] = [[]];
+    for (const condition of this.conditionsState()) {
+      if (condition.join === 'or') groups.push([]);
+      groups[groups.length - 1].push(condition);
+    }
+    const anyOf = this.fieldsState().find(field => field.id === filter.fieldId)?.quickFilter?.anyOfOperatorId;
+    const matches = groups.map(group => group.filter(condition =>
+      condition.fieldId === filter.fieldId &&
+      (condition.operatorId === filter.operatorId || condition.operatorId === anyOf),
+    ));
+    const first = matches[0][0];
+    const replace = first && matches.every(items =>
+      items.length === 1 && items[0].operatorId === first.operatorId &&
+      this.queryValuesEqual(items[0].value, first.value),
+    );
+    const next = groups.flatMap((group, index) => {
+      if (replace) {
+        return group.map(item => item === matches[index][0] ? { ...item, ...filter } : item);
+      }
+      if (matches[index].some(item => item.value === filter.value)) return group;
+      return [...group, {
+        ...filter,
+        id: this.newConditionId(),
+        join: group.length ? 'and' as const : undefined,
+      }];
+    });
+    this.emitValue(next);
+    this.closeEditor(true);
+  }
+
+  private newConditionId(): string {
+    return `query-condition-${this.instanceId}-${++this.nextConditionId}`;
+  }
+
   private commitDraftCondition(finishQuery = false): void {
     const draft = this.draftState();
     if (!draft?.fieldId || !draft.operatorId) {
@@ -1431,7 +1554,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       return;
     }
     const condition: CxQueryFieldCondition = {
-      id: draft.targetId ?? `query-condition-${this.instanceId}-${++this.nextConditionId}`,
+      id: draft.targetId ?? this.newConditionId(),
       fieldId: draft.fieldId,
       operatorId: draft.operatorId,
       value: mode === 'none' ? undefined : this.cloneValue(draft.value),
@@ -1467,6 +1590,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
   }
 
   private closeEditor(focus: boolean): void {
+    this.quickMenu.set(undefined);
     this.cancelScheduledTabClose();
     this.openState.set(false);
     this.draftState.set(undefined);
@@ -1510,6 +1634,8 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
     }
     this.editorFocusTimer = window.setTimeout(() => {
       this.editorFocusTimer = undefined;
+      // A quick keyboard open can move focus to the submenu before this runs.
+      if (this.quickMenu()) return;
       const input = this.editorInputRef?.nativeElement;
       input?.focus();
       queueMicrotask(() => {
@@ -1552,7 +1678,8 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       if (this.valueModeForDraft(draft) === 'multiple' && this.removeLastDraftValue(draft)) {
         return;
       }
-      this.draftState.set({ ...draft, stage: 'operator' });
+      const fixed = this.onlyEnabledOperator(this.fieldForDraft(draft));
+      this.draftState.set({ ...draft, stage: fixed ? 'field' : 'operator' });
       this.editorTextState.set('');
       this.transitionEditorStage();
       return;
@@ -1598,11 +1725,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
       return;
     }
     const condition = conditions[beforeIndex - 1];
-    this.openConditionPart(
-      condition,
-      this.conditionNeedsValue(condition) ? 'value' : 'operator',
-      true,
-    );
+    this.openConditionPart(condition, this.lastEditablePart(condition), true);
   }
 
   private buildSuggestions(): readonly CxQueryFieldSuggestion[] {
@@ -1816,6 +1939,20 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
 
   private fieldForCondition(condition: CxQueryFieldCondition): CxQueryFieldDefinition | undefined {
     return this.fieldsState().find((field) => field.id === condition.fieldId);
+  }
+
+  private onlyEnabledOperator(field: CxQueryFieldDefinition | undefined): CxQueryFieldOperator | undefined {
+    const enabled = field?.operators.filter(operator => !operator.disabled);
+    return enabled?.length === 1 ? enabled[0] : undefined;
+  }
+
+  private fixedOperator(condition: CxQueryFieldCondition): boolean {
+    return this.onlyEnabledOperator(this.fieldForCondition(condition))?.id === condition.operatorId;
+  }
+
+  private lastEditablePart(condition: CxQueryFieldCondition): 'field' | 'operator' | 'value' {
+    if (this.conditionNeedsValue(condition)) return 'value';
+    return this.fixedOperator(condition) ? 'field' : 'operator';
   }
 
   private operatorForCondition(condition: CxQueryFieldCondition): CxQueryFieldOperator | undefined {
@@ -2154,7 +2291,7 @@ export class CxQueryFieldComponent implements AfterViewInit, AfterViewChecked, O
         : 0;
     const footerHeight = this.hasFooterAction() ? CX_QUERY_FIELD_OPTION_HEIGHT : 0;
     const estimatedContentHeight = Math.min(
-      36 + this.suggestions$().length * CX_QUERY_FIELD_OPTION_HEIGHT + stateHeight + footerHeight,
+      (this.quickSuggestions().length ? 72 : 36) + this.suggestions$().length * CX_QUERY_FIELD_OPTION_HEIGHT + stateHeight + footerHeight,
       CX_QUERY_FIELD_POPOVER_MAX_HEIGHT,
     );
     const estimatedHeight = estimatedContentHeight + CX_QUERY_FIELD_POPOVER_FRAME_HEIGHT;

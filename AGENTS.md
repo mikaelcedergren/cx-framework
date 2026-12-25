@@ -75,6 +75,6 @@ Rules that still apply:
   `@mikaelcedergren/cx-framework/ai`. They inspect the consuming product's local components and
   public APIs instead of assuming this Angular library is installed or mapping semantic component
   roles to `cx-*` names.
-- Installed dependencies are not Codex skill-discovery roots. From a consuming repository root,
-  run `pnpm exec cx-framework-skills` to create non-copying `.agents/skills` bridges into this
-  package.
+- AI agents do not discover skills inside installed dependencies. From a consuming repository
+  root, run `pnpm exec cx-framework-skills` to link this package's skills into `.agents/skills`
+  for Codex and `.claude/skills` for Claude Code.

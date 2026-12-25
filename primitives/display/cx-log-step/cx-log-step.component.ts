@@ -1,10 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   Input,
-  ViewChild,
-  signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { type CxIconName } from '../../../icons/manifest';
@@ -87,9 +84,6 @@ const DEFAULT_STEP = CxLogStep.empty();
 })
 export class CxLogStepComponent {
   private stepState = DEFAULT_STEP;
-
-  @ViewChild('logContent', { read: ElementRef })
-  private logContentRef?: ElementRef<HTMLElement>;
 
   @Input()
   public set step(step: CxLogStep | undefined) {

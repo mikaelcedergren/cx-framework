@@ -161,11 +161,10 @@
         </div>
       }
 
-      @if (!draft$()) {
-        <ng-container [ngTemplateOutlet]="editorTemplate" />
-      } @else if (isDraftNew()) {
+      @if (!draft$()?.targetId) {
         <div class="cx-query-field__condition">
-          @if (draft$()?.stage === 'join') {
+          <!-- Keep the focused input in place when opening the suggestions. -->
+          @if (!draft$() || draft$()?.stage === 'join' || (draft$()?.stage === 'field' && !hasConditions$())) {
             <ng-container [ngTemplateOutlet]="editorTemplate" />
           } @else {
             @if (conditions$().length > 0) {
@@ -189,9 +188,7 @@
                   [data]="draftFieldElementData()"
                   (pressed)="openDraftPart('field')"
                 />
-                @if (draft$()?.stage === 'operator') {
-                  <ng-container [ngTemplateOutlet]="editorTemplate" />
-                } @else {
+                @if (draft$()?.stage === 'value') {
                   <cx-query-element
                     [size]="size"
                     [data]="draftOperatorElementData()"
@@ -205,8 +202,8 @@
                       >{{ draftValueSummary() }}</span
                     >
                   }
-                  <ng-container [ngTemplateOutlet]="editorTemplate" />
                 }
+                <ng-container [ngTemplateOutlet]="editorTemplate" />
               </div>
             }
           }
@@ -256,6 +253,7 @@
     #popover
     [open]="true"
     [showBackdrop]="false"
+    [surfaceVariant]="quickSuggestions().length ? 'grouped' : 'default'"
     [surfaceId]="popoverId"
     [minWidth]="overlay.minWidth$()"
     [width]="overlay.width$()"
@@ -267,8 +265,10 @@
     [placement]="overlay.placement$()"
     (backdropPressed)="cancelEditor()"
   >
-    <div class="cx-query-field__surface">
-      <cx-option-group [label]="stageHeading()" />
+    <div class="cx-query-field__surface" [class.cx-query-field__surface--grouped]="quickSuggestions().length > 0">
+      @if (!quickSuggestions().length) {
+        <cx-option-group [label]="stageHeading()" />
+      }
 
       @if (currentSuggestionsLoading()) {
         <div class="cx-query-field__state" role="status" aria-live="polite">
@@ -312,23 +312,49 @@
         data-cx-popover-scroll-container
       >
         @if (!currentSuggestionsLoading() && !currentSuggestionsError()) {
-          @for (suggestion of suggestions$(); track suggestion.key; let index = $index) {
-            <cx-option
-              [active]="isSuggestionActive(index)"
-              [controlId]="suggestionDomId(index)"
-              [role]="'option'"
-              [tabIndex]="-1"
-              [label]="suggestion.label"
-              [description]="suggestion.description"
-              [selected]="suggestion.selected ?? false"
-              [selectedHighlight]="!showSuggestionCheckbox(suggestion)"
-              [showCheckbox]="showSuggestionCheckbox(suggestion)"
-              [disabled]="suggestion.disabled ?? false"
-              (pointerenter)="setActiveSuggestion(index)"
-              (pointerdown)="onSuggestionPointerDown($event)"
-              (click)="selectSuggestion(index)"
-            />
+          @if (quickSuggestions().length) {
+            <div class="cx-query-field__group" role="group" aria-label="Quick filters">
+              <cx-option-group label="Quick filters" />
+              @for (shortcut of quickSuggestions(); track shortcut.key; let index = $index) {
+                <cx-option
+                  [role]="'option'"
+                  [tabIndex]="-1"
+                  [label]="shortcut.label"
+                  [active]="isSuggestionActive(index)"
+                  [controlId]="suggestionDomId(index)"
+                  [submenu]="quickMenu()?.fieldId === shortcut.id ? 'open' : 'closed'"
+                  (pointerenter)="setActiveSuggestion(index)"
+                  (pointerdown)="onSuggestionPointerDown($event)"
+                  (click)="selectSuggestion(index)"
+                />
+              }
+            </div>
           }
+          <div [class.cx-query-field__group]="quickSuggestions().length > 0"
+               [attr.role]="quickSuggestions().length ? 'group' : null"
+               [attr.aria-label]="quickSuggestions().length ? stageHeading() : null">
+            @if (quickSuggestions().length) {
+              <cx-option-group [label]="stageHeading()" />
+            }
+            @for (suggestion of regularSuggestions(); track suggestion.key) {
+              @let index = $index + quickSuggestions().length;
+              <cx-option
+                [active]="isSuggestionActive(index)"
+                [controlId]="suggestionDomId(index)"
+                [role]="'option'"
+                [tabIndex]="-1"
+                [label]="suggestion.label"
+                [description]="suggestion.description"
+                [selected]="suggestion.selected ?? false"
+                [selectedHighlight]="!showSuggestionCheckbox(suggestion)"
+                [showCheckbox]="showSuggestionCheckbox(suggestion)"
+                [disabled]="suggestion.disabled ?? false"
+                (pointerenter)="setActiveSuggestion(index)"
+                (pointerdown)="onSuggestionPointerDown($event)"
+                (click)="selectSuggestion(index)"
+              />
+            }
+          </div>
         }
       </div>
 
@@ -371,4 +397,15 @@
       }
     </div>
   </cx-popover>
+  @if (quickMenu(); as menu) {
+    <cx-menu
+      [presentation]="menu.presentation"
+      [ariaLabel]="menu.label"
+      [items]="menu.items"
+      placement="right"
+      [open]="true"
+      (itemSelect)="applyQuickFilter($event)"
+      (openChange)="!$event && returnFromQuickMenu()"
+    />
+  }
 }

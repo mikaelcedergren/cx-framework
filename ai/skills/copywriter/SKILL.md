@@ -17,6 +17,8 @@ Use this skill for product copy, persuasive prose, and UX writing. Make words cl
 
 ## AI design package
 
+Apply [Learning from design corrections](../../design/02-design-system.md#learning-from-design-corrections) using the product’s authorised adapter at this stage.
+
 Before writing or changing user-facing copy, read `00-start-here.md` for precedence and task-local retrieval. Read the relevant philosophy section only when judgment is needed, then search the smallest relevant rule file.
 
 From this skill, the package lives at `../../design/`:
@@ -32,15 +34,12 @@ From this skill, the package lives at `../../design/`:
 Useful searches:
 
 - `rg "TOPIC: copy" ../../design`
-- `rg "TOPIC: microcopy" ../../design`
 - `rg "TOPIC: errors|TOPIC: validation" ../../design`
 - `rg "COMPONENT: buttons|COMPONENT: dialogs|COMPONENT: tabs" ../../design/04-component-rules.md`
 
 Apply the normative levels and conflict handling defined in `00-start-here.md`; structured rules use `TYPE: MUST`, `TYPE: SHOULD`, or `TYPE: MAY`.
 
 Follow the authority order in `00-start-here.md`. If binding sources at the same authority still conflict, surface the conflict instead of silently choosing one.
-
-When tone or wording judgment is not settled by the copy rules, `../../profile/design-lead-profile.md` models the designer's voice and instincts; it is non-normative, carries the lowest authority, and never overrides a copy rule.
 
 ## Copy standard
 

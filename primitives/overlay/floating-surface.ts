@@ -61,3 +61,44 @@ function clamp(value: number, min: number, max: number): number {
   }
   return Math.min(Math.max(value, min), max);
 }
+
+export type CxFloatingSide = 'top' | 'right' | 'bottom' | 'left';
+
+/** A pointed surface prefers a centered edge. Shift along that edge only
+ * when no centered placement fits, keeping the pointer on its invoker. */
+export function measureCxPointedSurface(input: Omit<CxFloatingSurfaceInput, 'lockedPlacement' | 'align' | 'minWidth'> & {
+  preferred?: CxFloatingSide;
+}) {
+  const { triggerRect: rect, viewportWidth: vw, viewportHeight: vh } = input;
+  const pad = input.viewportPadding ?? 8;
+  const gap = input.gap ?? 8;
+  const width = Math.min(input.width, Math.max(0, vw - pad * 2));
+  const height = Math.min(input.estimatedHeight, Math.max(0, vh - pad * 2));
+  const cx = (Math.max(0, rect.left) + Math.min(vw, rect.right)) / 2;
+  const cy = (Math.max(0, rect.top) + Math.min(vh, rect.bottom)) / 2;
+  const x = cx - width / 2;
+  const y = cy - height / 2;
+  const positions = {
+    bottom: { left: x, top: rect.bottom + gap },
+    top: { left: x, top: rect.top - gap - height },
+    right: { left: rect.right + gap, top: y },
+    left: { left: rect.left - gap - width, top: y },
+  };
+  const order: CxFloatingSide[] = ['bottom', 'top', 'right', 'left'];
+  const sides = input.preferred ? [input.preferred, ...order.filter(side => side !== input.preferred)] : order;
+  const side = sides.find(key => {
+    const { left, top } = positions[key];
+    return left >= pad && top >= pad && left + width <= vw - pad && top + height <= vh - pad;
+  }) ?? sides.find(key => {
+    const { left, top } = positions[key];
+    return key === 'left' || key === 'right'
+      ? left >= pad && left + width <= vw - pad
+      : top >= pad && top + height <= vh - pad;
+  }) ?? (rect.top > vh - rect.bottom ? 'top' : 'bottom');
+  const horizontal = side === 'left' || side === 'right';
+  const left = clamp(positions[side].left, pad, vw - width - pad);
+  const top = clamp(positions[side].top, pad, vh - height - pad);
+  const offset = horizontal ? cy - top : cx - left;
+  const edge = horizontal ? height : width;
+  return { side, left, top, arrow: clamp(offset, gap * 2, edge - gap * 2) };
+}

@@ -85,7 +85,6 @@
   }
 
   <span
-    #controlSlot
     class="cx-option__control-slot"
     (click)="stopControlEvent($event)"
     (keydown)="stopControlEvent($event)"
@@ -109,7 +108,7 @@
   }
 
   <span class="cx-option__text">
-    <span #labelContent class="cx-option__content">
+    <span class="cx-option__content">
       <span class="cx-option__label" data-cx-tooltip-overflow>{{ label }}</span>
     </span>
 
@@ -119,7 +118,7 @@
   </span>
 
   <span class="cx-option__trailing">
-    <span #appendSlot class="cx-option__append-slot">
+    <span class="cx-option__append-slot">
       <ng-content select="[append]" />
     </span>
 

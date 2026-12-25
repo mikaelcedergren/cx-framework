@@ -4,7 +4,6 @@ import { type CxIconMood } from '../../media/cx-icon';
 import * as i0 from "@angular/core";
 export declare class CxBigCheckboxComponent {
     private readonly selectedState;
-    private choiceContentRef?;
     heading: string;
     description: string;
     icon: CxIconName | undefined;

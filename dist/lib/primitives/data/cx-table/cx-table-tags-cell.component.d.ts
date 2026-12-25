@@ -17,6 +17,8 @@ export declare class CxTableTagsCellComponent {
     protected readonly hiddenTagCount$: import("@angular/core").Signal<number>;
     protected readonly hiddenTagCounts$: import("@angular/core").Signal<number[]>;
     protected readonly ariaLabel$: import("@angular/core").Signal<string>;
+    protected readonly overflowLabel$: import("@angular/core").Signal<string>;
+    private tagLabels;
     constructor();
     private scheduleMeasurement;
     private measureVisibleTags;

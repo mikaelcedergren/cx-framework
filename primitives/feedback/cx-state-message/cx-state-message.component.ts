@@ -10,7 +10,6 @@ import {
   PLATFORM_ID,
   ViewChild,
   inject,
-  signal,
 } from '@angular/core';
 import { type CxIconName } from '../../../icons/manifest';
 import { CxButtonComponent, type CxButtonMood } from '../../actions/cx-button';

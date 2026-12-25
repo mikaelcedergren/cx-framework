@@ -14,7 +14,6 @@ export declare class CxPopoverComponent {
     private portaledSurface;
     private portaledBackdrop;
     private surfaceRef?;
-    private contentRef?;
     private backdropRef?;
     constructor();
     private releasePortaledNodes;

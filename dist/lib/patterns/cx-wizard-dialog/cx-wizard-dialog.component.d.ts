@@ -48,7 +48,6 @@ export declare class CxWizardDialogComponent implements AfterContentChecked, OnC
     private processingRun?;
     private processingTimer?;
     private readonly processingContent?;
-    private readonly feedbackContent?;
     private readonly dialogBackdrop?;
     private readonly stepContent?;
     private readonly stepInfoContent?;

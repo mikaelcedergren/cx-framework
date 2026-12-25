@@ -694,13 +694,6 @@ export class CxTagFieldComponent {
         this.statusState.set('');
         queueMicrotask(() => this.statusState.set(message));
     }
-    isPrintableKey(event) {
-        return event.key.length === 1
-            && event.key !== ' '
-            && !event.altKey
-            && !event.ctrlKey
-            && !event.metaKey;
-    }
     tagTarget(tagId) {
         return `tag:${tagId}`;
     }

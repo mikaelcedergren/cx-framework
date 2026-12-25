@@ -1142,8 +1142,3 @@ function isMissingPathError(error) {
 function isReleaseId(value) {
     return typeof value === "string" && RELEASE_ID_PATTERN.test(value);
 }
-function htmlAttributeValue(tag, name) {
-    const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const pattern = new RegExp(`\\b${escapedName}\\s*=\\s*(["'])(.*?)\\1`, "i");
-    return tag.match(pattern)?.[2];
-}

@@ -1,27 +1,33 @@
 <section
+  #surface
   class="cx-context-dialog"
-  [class.cx-context-dialog--top]="align === 'topLeft'"
-  [class.cx-context-dialog--bottom]="align === 'bottomLeft'"
+  [class.cx-context-dialog--anchored]="anchored"
+  [attr.data-placement]="resolvedSide"
   role="dialog"
   aria-modal="false"
+  [attr.aria-keyshortcuts]="shortcutAria"
   [attr.aria-labelledby]="hasHeading ? headingId : hasDescription ? descriptionId : null"
   [attr.aria-describedby]="hasHeading && hasDescription ? descriptionId : null"
   [attr.aria-label]="actionOnlyAccessibleName"
   tabindex="-1"
 >
-  @if (hasHeading) {
-    <div class="cx-context-dialog__heading" [id]="headingId">{{ heading }}</div>
-  }
-  @if (hasDescription) {
-    <p class="cx-context-dialog__message" [id]="descriptionId">{{ description }}</p>
-  }
+  <span #arrow class="cx-context-dialog__arrow" aria-hidden="true"></span>
+  <div class="cx-context-dialog__content">
+    @if (hasHeading) {
+      <div class="cx-context-dialog__heading" [id]="headingId">{{ heading }}</div>
+    }
+    @if (hasDescription) {
+      <p class="cx-context-dialog__message" [id]="descriptionId">{{ description }}</p>
+    }
+    <ng-content select="[body]" />
+  </div>
   @if (hasActions) {
     <footer class="cx-context-dialog__actions">
       @if (hasCancelAction) {
-        <cx-button [text]="cancelText" mood="default" (pressed)="onCancel()" />
+        <cx-button class="cx-context-dialog__cancel" [text]="cancelText" mood="default" (pressed)="onCancel()" />
       }
       @if (hasConfirmAction) {
-        <cx-button [text]="confirmText" [mood]="mood" (pressed)="onConfirm()" />
+        <cx-button [text]="confirmText" [mood]="mood" [disabled]="confirmDisabled" (pressed)="onConfirm()" />
       }
     </footer>
   }

@@ -948,14 +948,6 @@ export class CxExplorerComponent implements OnDestroy {
     this.itemCreate.emit(folder.id);
   }
 
-  private findItem(id: string): CxExplorerItem | undefined {
-    for (const folder of this.foldersState()) {
-      const item = folder.items.find((entry) => entry.id === id);
-      if (item) return item;
-    }
-    return undefined;
-  }
-
   private setExpandedFolder(id: string | null): void {
     this.expandedFolderId.set(id);
     writeExpandedFolderId(this.persistenceStorageKey, id);

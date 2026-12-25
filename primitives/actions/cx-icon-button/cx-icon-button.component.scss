@@ -158,6 +158,20 @@
   }
 }
 
+@each $mood in primary, accent, info, success, warning, danger {
+  .cx-icon-button--subtle.cx-icon-button--#{$mood}:not(.cx-icon-button--selected) {
+    color: var(--#{$mood});
+
+    &::before {
+      background: var(--#{$mood}-opacity);
+    }
+
+    &:hover:not(.cx-icon-button--disabled)::before {
+      background: color-mix(in srgb, var(--#{$mood}-opacity) 88%, currentColor);
+    }
+  }
+}
+
 // Opaque neutral controls stay legible over media and overlay backdrops.
 .cx-icon-button--emphasis.cx-icon-button--default {
   color: var(--on-emphasis);

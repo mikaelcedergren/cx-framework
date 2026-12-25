@@ -1,7 +1,9 @@
 import { EventEmitter, OnDestroy } from '@angular/core';
 import { type CxButtonMood } from '../../actions/cx-button';
+import { type CxFloatingSide } from '../floating-surface';
 import * as i0 from "@angular/core";
-export type CxContextDialogMood = Extract<CxButtonMood, 'default' | 'warning' | 'danger'>;
+export type CxContextDialogMood = Extract<CxButtonMood, 'primary' | 'default' | 'warning' | 'danger'>;
+export type CxContextDialogPlacement = 'inline' | 'auto' | CxFloatingSide;
 export type CxContextDialogAlign = 'bottomLeft' | 'topLeft';
 export declare class CxContextDialogComponent implements OnDestroy {
     private readonly host;
@@ -9,6 +11,12 @@ export declare class CxContextDialogComponent implements OnDestroy {
     private readonly instanceId;
     private overlayHandle?;
     private destroying;
+    private readonly surface;
+    private readonly arrow;
+    private reposition?;
+    private readonly side;
+    protected get anchored(): boolean;
+    protected get resolvedSide(): CxFloatingSide | undefined;
     constructor();
     ngOnDestroy(): void;
     heading: string;
@@ -18,6 +26,8 @@ export declare class CxContextDialogComponent implements OnDestroy {
     mood: CxContextDialogMood;
     align: CxContextDialogAlign;
     dismissible: boolean;
+    placement: CxContextDialogPlacement;
+    confirmDisabled: boolean;
     readonly confirm: EventEmitter<void>;
     readonly cancel: EventEmitter<void>;
     protected readonly headingId: string;
@@ -33,9 +43,13 @@ export declare class CxContextDialogComponent implements OnDestroy {
     private get meaningfulConfirmText();
     private get meaningfulCancelText();
     private surfaceElement;
+    private attachToInvoker;
     private prepareFocusRestoration;
+    protected get shortcutAria(): string | null;
+    private readonly onShortcut;
+    private readonly onOutsidePress;
     protected onDocumentClick(event: MouseEvent): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxContextDialogComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxContextDialogComponent, "cx-context-dialog", never, { "heading": { "alias": "heading"; "required": false; }; "description": { "alias": "description"; "required": false; }; "confirmText": { "alias": "confirmText"; "required": false; }; "cancelText": { "alias": "cancelText"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "align": { "alias": "align"; "required": false; }; "dismissible": { "alias": "dismissible"; "required": false; }; }, { "confirm": "confirm"; "cancel": "cancel"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxContextDialogComponent, "cx-context-dialog", never, { "heading": { "alias": "heading"; "required": false; }; "description": { "alias": "description"; "required": false; }; "confirmText": { "alias": "confirmText"; "required": false; }; "cancelText": { "alias": "cancelText"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "align": { "alias": "align"; "required": false; }; "dismissible": { "alias": "dismissible"; "required": false; }; "placement": { "alias": "placement"; "required": false; }; "confirmDisabled": { "alias": "confirmDisabled"; "required": false; }; }, { "confirm": "confirm"; "cancel": "cancel"; }, never, ["[body]"], true, never>;
 }
 //# sourceMappingURL=cx-context-dialog.component.d.ts.map

@@ -29,6 +29,8 @@ Use this skill as the design-quality guardian. Evaluate existing work; do not cr
 
 ## AI design package
 
+Apply [Learning from design corrections](../../design/02-design-system.md#learning-from-design-corrections) using the product’s authorised adapter at this stage.
+
 Before judging user-facing work, read `00-start-here.md` for precedence and task-local retrieval, then search the smallest relevant rule file.
 
 From this skill, the package lives at `../../design/`:
@@ -48,8 +50,6 @@ Follow the authority order in `00-start-here.md`. If binding sources at the same
 Apply `RULE-ID: system.component-terms` and `RULE-ID: system.component-resolution` whenever the work names or implies a component family. A term such as button, dialog, tabs, tooltip, or icon button identifies a semantic role and expected behavior, not an exact component name or implementation API.
 
 Retrieve `RULE-ID: system.no-empty-chrome` whenever the work includes a user-facing control, optional wrapper, overlay, container, surface, or empty, loading, or error state.
-
-When calibrating severity or separating defects from taste, load `../../profile/design-lead-profile.md` whole and weigh consequence the way that designer would. The profile is non-normative and carries the lowest authority: it cannot create a finding, downgrade a rule violation, or override any binding source; it only shapes judgment where the rules leave room.
 
 ## Automatic completion gate
 
@@ -181,7 +181,3 @@ Keep recommendations directional unless the user asks for a redesign.
 - Hand substantial wording work to `copywriter`.
 - Hand approved implementation work to `developer`.
 - Remain the reviewer. A combined review-and-change request moves solution work to the owning skill after the verdict; Custodian does not continue as the maker.
-
-## Design-system feedback
-
-Apply [Learning from design corrections](../../design/02-design-system.md#learning-from-design-corrections) when a correction surfaces during review. Identify what allowed the issue through. Where the authoring repository grants documentation scope, hand the finding to the implementation role for a same-task update. In a review-only task, keep the finding in the verdict.

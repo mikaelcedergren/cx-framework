@@ -109,7 +109,7 @@
   --info-opacity: var(--blue-opacity); // Quiet translucent fill carrying info meaning.
   --info-alt: var(--blue-alt); // Alternate info shade, normally the matching palette alternate.
 
-  --link: var(--blue); // Standalone navigation or brand link colour; ordinary text links may inherit.
+  --link: var(--ink); // Text and navigation links use the theme ink.
   --placeholder: #1a1a1a66; // Example or empty-state text inside fields; never replaces a label.
 }
 

@@ -5,7 +5,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ContentChildren,
   ElementRef,
   EventEmitter,
   HostBinding,
@@ -13,7 +12,6 @@ import {
   Input,
   OnDestroy,
   Output,
-  QueryList,
   ViewChild,
   inject,
   signal,
@@ -40,7 +38,6 @@ import {
   type CxTabItem,
 } from "../../primitives/navigation/cx-tabs";
 import { isHostVisible } from "../../primitives/shared/host-visibility";
-import { CxDetailPanelSectionComponent } from "./cx-detail-panel-section.component";
 
 const DETAIL_PANEL_DISMISS_FALLBACK_BUFFER_MS = 50;
 const DETAIL_PANEL_RESIZE_STEP = 8;
@@ -80,9 +77,6 @@ export class CxDetailPanelComponent implements AfterViewChecked, OnDestroy {
   private menuItemsValue: readonly CxMenuItem[] | undefined;
   private tabsValue: readonly CxTabItem[] = [];
   private readonly instanceId = CxDetailPanelComponent.nextId++;
-
-  @ContentChildren(CxDetailPanelSectionComponent, { read: ElementRef })
-  private readonly contentSections?: QueryList<ElementRef<HTMLElement>>;
 
   @ViewChild("contentViewport", { read: ElementRef })
   private readonly contentViewport?: ElementRef<HTMLElement>;

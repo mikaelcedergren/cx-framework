@@ -4,7 +4,6 @@ import {
   ElementRef,
   Input,
   ViewChild,
-  signal,
   type OnChanges,
   type SimpleChanges,
 } from '@angular/core';
@@ -63,15 +62,6 @@ export class CxOptionComponent implements OnChanges {
 
   @ViewChild('control', { read: ElementRef })
   private controlRef?: ElementRef<HTMLElement>;
-
-  @ViewChild('labelContent', { read: ElementRef })
-  private labelContentRef?: ElementRef<HTMLElement>;
-
-  @ViewChild('appendSlot', { read: ElementRef })
-  private appendSlotRef?: ElementRef<HTMLElement>;
-
-  @ViewChild('controlSlot', { read: ElementRef })
-  private controlSlotRef?: ElementRef<HTMLElement>;
 
   ngOnChanges(_changes: SimpleChanges): void {
     if (this.showCheckbox && this.prependIcon) {

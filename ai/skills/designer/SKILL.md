@@ -25,9 +25,11 @@ Discussion is not permission to edit. An explicit request for design action auth
 
 ## AI design package
 
+Apply [Learning from design corrections](../../design/02-design-system.md#learning-from-design-corrections) using the product’s authorised adapter at this stage.
+
 Follow [00-start-here.md](../../design/00-start-here.md) for authority, initial bootstrap, and task-local retrieval. Distinguish `TYPE: MUST`, `TYPE: SHOULD`, and `TYPE: MAY`; first establish whether a rule applies. Do not elevate a preference or a common convention into a constraint, or invent exceptions to binding rules.
 
-Use [01-design-philosophy.md](../../design/01-design-philosophy.md), especially **Understanding and action**, when priorities compete. For judgment beyond a rule lookup, load [the designer profile](../../profile/design-lead-profile.md) whole; it is non-normative and never overrides the user or a contract.
+Use [01-design-philosophy.md](../../design/01-design-philosophy.md), especially **Understanding and action**, when priorities compete.
 
 Retrieve the smallest relevant material after bootstrap:
 

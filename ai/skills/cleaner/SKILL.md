@@ -21,7 +21,8 @@ Treat invocation as permission to make local, reversible repository changes and 
 
 Do not treat it as permission to:
 
-- change Git history, stage, commit, push, merge, switch branches, or discard user work
+- stage, commit, or push, unless the user asks for it in this task or a local contract grants it
+- rewrite Git history, merge, switch branches, create worktrees, or discard user work
 - install a new dependency
 - deploy, restart services, alter live systems, send messages, or make external changes beyond authority already granted by the user or applicable local contract
 - use secrets, administrator access, or destructive data operations
@@ -42,7 +43,14 @@ When the cleanup scope includes user-facing UI, also read `../../design/00-start
 
 ## 1. Discover the scope
 
-Run `scripts/discover_workspace.py` from the invocation location and inspect its JSON output.
+Run `scripts/discover_workspace.py` and inspect its JSON output. Pass the repositories the user
+named, or no path to use the invocation location:
+
+```sh
+python3 <skill-folder>/scripts/discover_workspace.py path/to/first path/to/second
+```
+
+- When the user names repositories, clean exactly those. Read their neighbours only as evidence.
 
 - When invoked inside one repository, clean that repository.
 - When invoked at a workspace containing multiple repositories, inspect every active web repository and its relevant supporting source tooling.
@@ -51,9 +59,19 @@ Run `scripts/discover_workspace.py` from the invocation location and inspect its
 - Respect explicit exclusions and protected ownership declared by local instructions or workspace documentation.
 - Never scan dependency stores, generated build directories, vendored code, archives, or retired repositories as active source unless the local contract explicitly includes them.
 
-Read the applicable instruction chain before touching each area: workspace `AGENTS.md`, repository `AGENTS.md`, then the nearest scoped `AGENTS.md`. Read project memory when its canonical location is explicit. Treat ambiguous memory-looking files as evidence, not authority.
+Read the applicable instruction chain before touching each area: workspace, repository, then the nearest scoped instructions. Different agents read different files, such as `AGENTS.md` and `CLAUDE.md`. Read both when both exist and treat a disagreement between them as a finding.
+
+Read project memory when its canonical location is explicit. The discovery output also lists memory that an agent keeps outside the repository. Treat that memory and any ambiguous memory-looking file as evidence, not authority.
 
 Inspect every repository's working tree before editing. Preserve all unrelated existing changes and do not assume a dirty file belongs to Cleaner.
+
+When the user asks for a clean, committed, or pushed starting point, settle earlier work before
+the cleanup begins:
+
+1. Establish that nobody is still writing to it. If someone is, stop and report it.
+2. Read the diff for secrets, private data, and unfinished work, then run the repository's checks.
+3. Commit it as its own change, described by what it does. Never mix it with cleanup.
+4. Push only when the user asked for that, and only if the remote has not moved ahead.
 
 ## 2. Resume or establish working memory
 
@@ -72,7 +90,7 @@ If it does not exist, create it from the template in `references/ledger-and-repo
 Before changing source:
 
 1. Map repository roles, dependency direction, public boundaries, generated sources, deliberate exceptions, and verification commands. When UI is in scope, discover each product's local system from its instructions, design-system documentation, dependencies, public APIs, imports, and established nearby usage.
-2. Capture relevant build, test, typecheck, lint, package-manager, and runtime state.
+2. Capture relevant build, test, typecheck, lint, package-manager, and runtime state. Let a check finish before editing files it reads.
 3. Distinguish existing failures from failures introduced later.
 4. Audit the complete scope using `references/audit-catalogue.md`. Similar implementations in other repositories are references only after their authority and intent have been established.
 5. Record every supported finding, classify it, prioritize it, and build the complete cleanup plan.
@@ -85,12 +103,12 @@ An atomic cleanup item is one evidence-backed finding, one decision, one coheren
 
 For every item:
 
-1. Read `temp/CLEANUP.md`.
-2. Reconfirm the evidence and owning layer.
-3. Execute exactly one cleanup item.
-4. Verify the affected behavior and an adjacent risk.
-5. Update findings, decisions, preserved contracts, progress, and verification in the ledger.
-6. Read the ledger again before continuing.
+1. Reconfirm the evidence and owning layer.
+2. Execute exactly one cleanup item.
+3. Verify the affected behavior and an adjacent risk.
+4. Update findings, decisions, preserved contracts, progress, and verification in the ledger.
+
+Read the complete ledger again after an interruption, a context summary, or a change of agent.
 
 Never execute multiple cleanup items simultaneously. Read-only discovery may be parallelized when it cannot obscure ownership or evidence.
 

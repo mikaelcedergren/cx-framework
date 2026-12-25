@@ -23,7 +23,6 @@ export declare class CxDetailPanelComponent implements AfterViewChecked, OnDestr
     private menuItemsValue;
     private tabsValue;
     private readonly instanceId;
-    private readonly contentSections?;
     private readonly contentViewport?;
     private readonly panelSurface?;
     icon: CxIconName | undefined;
@@ -106,7 +105,7 @@ export declare class CxDetailPanelComponent implements AfterViewChecked, OnDestr
     private completeDismiss;
     private clearDismissSchedule;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxDetailPanelComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxDetailPanelComponent, "cx-detail-panel", never, { "icon": { "alias": "icon"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "heading": { "alias": "heading"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "menuItems": { "alias": "menuItems"; "required": false; }; "menuAriaLabel": { "alias": "menuAriaLabel"; "required": false; }; "tabs": { "alias": "tabs"; "required": false; }; "tabsAriaLabel": { "alias": "tabsAriaLabel"; "required": false; }; "width": { "alias": "width"; "required": false; }; "minWidth": { "alias": "minWidth"; "required": false; }; "resizable": { "alias": "resizable"; "required": false; }; "footer": { "alias": "footer"; "required": false; }; "footerMode": { "alias": "footerMode"; "required": false; }; "dismissOnClickOutside": { "alias": "dismissOnClickOutside"; "required": false; }; "selectedTabId": { "alias": "selectedTabId"; "required": false; }; }, { "dismissed": "dismissed"; "dismissRequest": "dismissRequest"; "menuItemSelect": "menuItemSelect"; "selectedTabIdChange": "selectedTabIdChange"; "widthChange": "widthChange"; }, ["contentSections"], ["cx-status-tag[detail-panel-status]", "*", "[detail-panel-footer]", "[detail-panel-footer-end]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxDetailPanelComponent, "cx-detail-panel", never, { "icon": { "alias": "icon"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "heading": { "alias": "heading"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "menuItems": { "alias": "menuItems"; "required": false; }; "menuAriaLabel": { "alias": "menuAriaLabel"; "required": false; }; "tabs": { "alias": "tabs"; "required": false; }; "tabsAriaLabel": { "alias": "tabsAriaLabel"; "required": false; }; "width": { "alias": "width"; "required": false; }; "minWidth": { "alias": "minWidth"; "required": false; }; "resizable": { "alias": "resizable"; "required": false; }; "footer": { "alias": "footer"; "required": false; }; "footerMode": { "alias": "footerMode"; "required": false; }; "dismissOnClickOutside": { "alias": "dismissOnClickOutside"; "required": false; }; "selectedTabId": { "alias": "selectedTabId"; "required": false; }; }, { "dismissed": "dismissed"; "dismissRequest": "dismissRequest"; "menuItemSelect": "menuItemSelect"; "selectedTabIdChange": "selectedTabIdChange"; "widthChange": "widthChange"; }, never, ["cx-status-tag[detail-panel-status]", "*", "[detail-panel-footer]", "[detail-panel-footer-end]"], true, never>;
     static ngAcceptInputType_resizable: unknown;
     static ngAcceptInputType_footer: unknown;
 }

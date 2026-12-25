@@ -27,4 +27,15 @@ export interface CxFloatingSurfaceMetrics {
     placement: CxFloatingSurfacePlacement;
 }
 export declare function measureCxFloatingSurface(input: CxFloatingSurfaceInput): CxFloatingSurfaceMetrics;
+export type CxFloatingSide = 'top' | 'right' | 'bottom' | 'left';
+/** A pointed surface prefers a centered edge. Shift along that edge only
+ * when no centered placement fits, keeping the pointer on its invoker. */
+export declare function measureCxPointedSurface(input: Omit<CxFloatingSurfaceInput, 'lockedPlacement' | 'align' | 'minWidth'> & {
+    preferred?: CxFloatingSide;
+}): {
+    side: CxFloatingSide;
+    left: number;
+    top: number;
+    arrow: number;
+};
 //# sourceMappingURL=floating-surface.d.ts.map

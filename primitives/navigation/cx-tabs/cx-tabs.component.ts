@@ -353,7 +353,7 @@ export class CxTabsComponent implements AfterViewInit, OnDestroy {
 
     const trackRect = track.getBoundingClientRect();
     const overflowIds = items
-      .filter((item, index) => {
+      .filter((_item, index) => {
         const rect = tabButtons[index]?.nativeElement.getBoundingClientRect();
         if (!rect) {
           return false;

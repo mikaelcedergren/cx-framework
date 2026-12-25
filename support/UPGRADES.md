@@ -1,5 +1,99 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.14
+
+For an immersive cover, set `fullHeight` on a cover hero. Enable `parallax` and choose
+`parallaxStrength` from subtle, default, strong or dramatic. Existing covers retain their
+current crop. On a decorative layer inside a clipped frame, use `cxParallaxStrength`
+with `cxParallax` and reserve 114% height centred on its frame. Apply `cx-reveal` or
+`cx-reveal-rise` from the editorial stylesheet to stationary content as it enters view.
+Reduced motion keeps it visible and still.
+
+Enable `chapterNavigation` on a masthead with ordered page links. Match each item's
+id to the target section and end its href in that fragment. Leave 56px clear at the
+reading edge on desktop. Compact layouts retain the menu.
+
+`cx-framework-skills` now links the shared AI skills into `.claude/skills` for Claude Code as well
+as `.agents/skills` for Codex. Run it once after upgrading. If the project ignores `.claude/skills`,
+allow the five linked skill folders so they can be committed.
+
+Compact Steps now shorten their connecting lines before the row scrolls, so long wizards keep every
+step in view when there is room. Rows that already fit look the same.
+
+Query Field fills in the only enabled operator and goes straight to its values.
+Backspace skips that operator too. Set `quickFilter.anyOfOperatorId` to let a
+shortcut replace an equivalent list selection shared across all OR branches.
+
+Status Tag now supports `variant="plain"` for a colored icon and regular text
+without a background. Existing tags keep their default appearance.
+
+Hover the Table’s `+N` tag to see the hidden labels in order, separated by commas.
+The list updates as the column width changes.
+
+Context Dialog can follow its invoking control or row with `placement="auto"`.
+Use top, right, bottom or left to prefer a side when it fits. The existing inline placement remains the default.
+Use the optional `[body]` slot for a compact choice and `confirmDisabled` until it can be saved.
+The content and actions use the menu frame and group spacing. The right action now defaults to primary. Set `mood="danger"` for destructive actions.
+Cancel stays neutral on the left. Alt+Enter activates the enabled confirmation in the topmost Context Dialog.
+
+Query Field accepts optional `quickFilter` on a local options field. Set
+`{ operatorId: "is", order: 1 }` using a single-value operator from that field.
+Choose a value from the shortcut submenu to filter each OR branch. It updates a matching
+choice shared across the query and preserves unrelated conditions.
+
+Button supports an inline or stacked layout and a link variant.
+Action Bar displays up to four stacked buttons, then moves the remaining
+actions into More in their original groups. Give every item a `name`.
+Remove `priority` and `transparent` from action items. Put frequent commands
+first and set `disabled` for unavailable actions.
+
+Button and Icon Button accept `variant="subtle"` for a colored icon or
+label over its matching translucent fill. The default mood stays neutral.
+Table shortcuts use this variant. Existing buttons retain their appearance.
+
+Table and Table View rows accept `quickActions`, a map of menu IDs to button moods.
+Choose frequent commands from `menuItems` that have a `prependIcon`.
+Their shortcuts appear beside
+the menu on hover or keyboard focus and stay visible on touchscreens.
+Both paths emit `rowMenuItemSelect`. The full menu stays available.
+
+The full heading cell now opens its column menu, with separate targets for
+reordering and resizing. Comfortable headers use eight fewer pixels of height.
+Row spacing and compact headers keep their previous sizes.
+
+Table View can now keep filters and column headings in view as the page
+scrolls. Enable `stickyFilterBar` and `stickyHeader`. If a page header
+already sticks to the top, pass its element as `stickyAbove`.
+Pass `summaryItems` for clickable filter cards that fold into a compact row
+on scroll. Pagination follows the last result. Handle `summarySelect`
+with the same filters as the toolbar.
+For a standalone Table inside a scrolling parent, enable `scrollInParent`
+to keep pinned cells anchored to that parent. Set `stickyHeaderOffset` to the
+height in pixels of any pinned controls above the table. Table View measures
+that space automatically. Existing layouts need no changes.
+
+The `--link` token now follows `--ink` across themes. Ordinary links stay
+underlined, including links inside muted text, articles and Markdown.
+In a clearly identified navigation list, use
+`class="cx-link-quiet"` on anchors to underline only on hover and keyboard
+focus. Existing `cx-text-link` text also takes the theme's ink colour.
+
+For pages that scroll inside a fixed shell, add `cx-scroll-smooth` to the
+scrolling container. Anchor links then glide to their sections and jump
+instantly when Reduce Motion is on. The base styles include this behavior.
+
+Sidebar layout keeps its 280px column and divider by default. Set
+`fitContent` to fit short sidebars to their contents on wide screens.
+Set `[divider]="false"` to remove the line in both arrangements.
+Existing layouts need no changes.
+
+Design guidance can match a saved reason, transfer example or exception.
+When adding a reason, keep the original event ID for retries and use a new
+event for new feedback. Changing an established exception requires the
+current revision. Hosts that persist design guidance must preserve the optional
+`retired` list of event hashes so delayed retries cannot restore removed guidance.
+No changes to application code or styles are needed.
+
 ## 0.18.13
 
 With Reduce Motion enabled, the masthead now measures the full brand before

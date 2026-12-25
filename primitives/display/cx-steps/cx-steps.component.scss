@@ -187,12 +187,9 @@
 }
 
 :host(.cx-steps--compact) .cx-step:not(:last-child) {
-  flex: 0 1 auto;
+  // Start from the shortest line and share the remaining room, so all lines stay equal.
+  flex: 1 0 min-content;
   min-width: min-content;
-}
-
-:host(.cx-steps--compact.cx-steps--fill) .cx-step:not(:last-child) {
-  flex-grow: 1;
 }
 
 :host(.cx-steps--compact) .cx-step:last-child,
@@ -202,6 +199,11 @@
 }
 
 :host(.cx-steps--compact) .cx-step__divider {
-  flex: 1 1 32px;
+  // The track tells the row how short and how long this line may be. A fixed width would
+  // reserve the full length and push the last steps out of view.
+  display: grid;
+  width: auto;
   min-width: var(--space-xs);
+  flex: 1 1 auto;
+  grid-template-columns: minmax(var(--space-xs), 32px);
 }

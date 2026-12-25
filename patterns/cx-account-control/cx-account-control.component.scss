@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  padding: 0 var(--space-xs);
+  padding: var(--space-sm);
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
@@ -29,6 +29,7 @@
 /* The compact control owns its size, including outside a navigation rail. */
 .cx-account-control--collapsed {
   justify-content: center;
+  padding: var(--space-xs);
 }
 
 @media (prefers-reduced-motion: reduce) {

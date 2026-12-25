@@ -78,9 +78,6 @@ export class CxCardComponent implements OnChanges, AfterViewInit, OnDestroy {
   @ViewChild("cardContent", { read: ElementRef })
   private cardContentRef?: ElementRef<HTMLElement>;
 
-  @ViewChild("cardMeta", { read: ElementRef })
-  private cardMetaRef?: ElementRef<HTMLElement>;
-
   @Input() heading: string | undefined;
   @Input() icon: CxIconName | undefined;
   /** Optional header icon treatment, delegated to cx-icon. */

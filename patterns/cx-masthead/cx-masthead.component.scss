@@ -58,9 +58,7 @@ cx-masthead.cx-masthead-host--sticky {
   width: 100%;
   min-width: 0;
   // Include the masthead's bottom border in the total height limit.
-  max-height: calc(
-    48px + var(--space-md) * 2 - var(--border-width)
-  );
+  max-height: calc(48px + var(--space-md) * 2 - var(--border-width));
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
@@ -266,9 +264,7 @@ cx-masthead.cx-masthead-host--sticky {
   height: 48px;
   flex: 0 0 auto;
   /* Align the visible icon to the page gutter while retaining its full touch target. */
-  margin-inline-end: calc(
-    (24px - 48px) / 2
-  );
+  margin-inline-end: calc((24px - 48px) / 2);
 }
 
 .cx-masthead__menu {
@@ -510,6 +506,54 @@ cx-masthead.cx-masthead-host--sticky {
  * a viewport gets the desktop UI or the phone UI. This is the phone UI.
  */
 
+// A sibling of the header so the frosted surface cannot trap the section links.
+.cx-masthead__chapters {
+  position: absolute;
+  inset-inline-end: 0;
+  translate: 0 -50%;
+  overflow-y: auto;
+  padding-inline-end: var(--space-sm);
+  padding-block: var(--space-xs);
+}
+.cx-masthead__chapter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  inline-size: calc(var(--space-lg) * 2);
+  block-size: var(--space-xl);
+  padding-inline: var(--space-sm);
+  color: var(--ink);
+  &::after {
+    content: "";
+    block-size: var(--space-2xs);
+    inline-size: var(--space-md);
+    background: currentColor;
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 var(--space-xs) var(--surface);
+    opacity: 0.7;
+    transition: inline-size var(--motion-base) var(--ease-out);
+  }
+  &[aria-current],
+  &:hover,
+  &:focus-visible {
+    &::after {
+      inline-size: var(--space-xl);
+      opacity: 1;
+    }
+  }
+  &[aria-current]::after {
+    background: var(--accent);
+    block-size: var(--space-xs);
+  }
+  &[aria-disabled] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  &:focus-visible {
+    outline: var(--outline-tab);
+    outline-offset: calc(-1 * var(--outline-tab-offset));
+  }
+}
 @container (max-width: #{breakpoints.$mobile - 1px}) {
   .cx-masthead:has(.cx-masthead__toggle-slot) {
     display: block;
@@ -520,12 +564,11 @@ cx-masthead.cx-masthead-host--sticky {
   }
 
   .cx-masthead__inner {
-    max-height: calc(
-      48px + var(--space-sm) * 2 - var(--border-width)
-    );
+    max-height: calc(48px + var(--space-sm) * 2 - var(--border-width));
     padding-block: var(--space-sm);
   }
 
+  .cx-masthead__chapters,
   .cx-masthead__nav {
     display: none;
   }
@@ -536,6 +579,9 @@ cx-masthead.cx-masthead-host--sticky {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cx-masthead__chapter::after {
+    transition: none;
+  }
   .cx-masthead,
   .cx-masthead__overlay,
   .cx-masthead__drawer,

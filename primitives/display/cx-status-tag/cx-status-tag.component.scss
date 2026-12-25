@@ -19,8 +19,6 @@
 
 .cx-status-tag__icon {
   display: inline-flex;
-  width: 12px;
-  height: 12px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
@@ -72,6 +70,16 @@
   color: var(--danger);
 }
 
-.cx-status-tag--default.cx-status-tag--icon-override .cx-status-tag__icon {
+.cx-status-tag--default.cx-status-tag--icon-override:not(.cx-status-tag--plain) .cx-status-tag__icon {
   color: var(--ink);
+}
+
+.cx-status-tag--plain {
+  padding: 0;
+  background: transparent;
+}
+
+.cx-status-tag--plain .cx-status-tag__label {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
 }

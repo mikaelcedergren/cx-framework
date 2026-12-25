@@ -10,6 +10,11 @@ import {
   inject,
 } from "@angular/core";
 
+import {
+  CX_PARALLAX_STRENGTHS,
+  type CxParallaxStrength,
+} from "./cx-parallax.directive";
+
 export type CxHeroLayout = "cover" | "split" | "stacked";
 export type CxHeroVariant = "default" | "flush";
 export type CxHeroMediaSide = "start" | "end";
@@ -142,6 +147,23 @@ export class CxHeroComponent implements AfterContentInit {
   /** Gently moves cover media while foreground content stays still. */
   @Input({ transform: booleanAttribute }) parallax = false;
 
+  private strength: CxParallaxStrength = "default";
+  /** Named amount of motion for enabled cover parallax. */
+  @Input()
+  set parallaxStrength(value: CxParallaxStrength) {
+    this.strength = validateOption(
+      "parallaxStrength",
+      value,
+      CX_PARALLAX_STRENGTHS,
+    );
+  }
+  get parallaxStrength(): CxParallaxStrength {
+    return this.strength;
+  }
+
+  /** Let the cover fill at least the small viewport, growing with long copy. */
+  @Input({ transform: booleanAttribute }) fullHeight = false;
+
   /** Reserves space for an overlapping masthead while media extends behind it. */
   @Input({ transform: booleanAttribute }) underMasthead = false;
 
@@ -172,6 +194,10 @@ export class CxHeroComponent implements AfterContentInit {
     }
     if (this.overlayOpacity > 0 && this.layoutValue !== "cover") {
       throw new Error('[cx-hero] overlayOpacity requires layout="cover".');
+    }
+
+    if (this.fullHeight && this.layoutValue !== "cover") {
+      throw new Error('[cx-hero] fullHeight requires layout="cover".');
     }
 
     if (this.parallax && this.layoutValue !== "cover") {

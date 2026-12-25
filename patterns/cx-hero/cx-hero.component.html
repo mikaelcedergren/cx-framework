@@ -8,6 +8,8 @@
     [class.cx-hero--media-start]="mediaSide === 'start'"
     [class.cx-hero--center]="align === 'center'"
     [class.cx-hero--parallax]="parallax"
+    [class.cx-hero--full-height]="fullHeight"
+    [attr.data-parallax]="parallax ? parallaxStrength : null"
     [class.cx-hero--fade-bottom]="fadeBottom"
     [class.cx-hero--under-masthead]="underMasthead"
   >

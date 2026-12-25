@@ -78,6 +78,11 @@ export class CxOverlayStateService {
         this.stackVersion.update(version => version + 1);
         return handle;
     }
+    /** Resolve the surviving invoker after a command closes its transient menu. */
+    activationAnchor(handle) {
+        return [handle.focusedElement, ...(this.focusOwners.get(handle) ?? [])].find(element => element && element !== this.document.body && element !== this.document.documentElement
+            && isHostVisible(element) && !element.closest('[hidden], [inert], [aria-hidden="true"]'));
+    }
     /** Attach or correct a capture's owner after the fact; input order between `open` and `owner` bindings is not guaranteed. */
     assignOwner(handle, owner) {
         if (!handle || handle.released || handle.owner === owner) {

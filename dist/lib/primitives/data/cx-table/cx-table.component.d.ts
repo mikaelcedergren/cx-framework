@@ -1,6 +1,8 @@
 import { EventEmitter, OnDestroy } from '@angular/core';
 import { type CxIconName } from '../../../icons/manifest';
 import { type CxMenuItem } from '../../overlay/cx-menu';
+import { CxOverlayStateService } from '../../overlay/overlay-state';
+import type { CxButtonMood } from '../../actions/cx-button';
 import { type CxSeverityLevel, type CxSeverityTagFavor } from '../../display/cx-severity-tag';
 import { type CxStatusTagMood } from '../../display/cx-status-tag';
 import { type CxTagColor } from '../../display/cx-tag';
@@ -102,6 +104,8 @@ export interface CxTableRow {
     kind?: CxTableRowKind;
     cells: Record<string, CxTableCell | undefined>;
     menuItems?: CxMenuItem[];
+    /** Show matching, icon-bearing menu commands beside the row menu, in menu order. */
+    quickActions?: Readonly<Record<string, CxButtonMood>>;
 }
 export interface CxTableStateMessage {
     heading: string;
@@ -149,6 +153,7 @@ type CxTableContextMenuState = {
 };
 export declare class CxTableComponent implements OnDestroy {
     private static instanceCounter;
+    protected readonly overlays: CxOverlayStateService;
     private readonly injector;
     private readonly instanceId;
     protected readonly columnHeaderDialogId: string;
@@ -197,6 +202,9 @@ export declare class CxTableComponent implements OnDestroy {
     columnsResizable: boolean;
     columnsReorderable: boolean;
     stickyHeader: boolean;
+    /** Delegate both axes to a containing scroll region so pinned cells share its viewport. */
+    scrollInParent: boolean;
+    stickyHeaderOffset: number;
     zebra: boolean;
     loading: boolean;
     showRowActions: boolean;
@@ -249,6 +257,11 @@ export declare class CxTableComponent implements OnDestroy {
     } | undefined>;
     protected readonly loadingSkeleton$: import("@angular/core").Signal<CxSkeletonLoader>;
     protected readonly hasRowMenus$: import("@angular/core").Signal<boolean>;
+    protected readonly quickActions$: import("@angular/core").Signal<Map<string, (CxMenuItem & {
+        prependIcon: CxIconName;
+        mood: CxButtonMood;
+    })[]>>;
+    protected readonly menuColumnWidth$: import("@angular/core").Signal<string>;
     protected readonly hasRowSelection$: import("@angular/core").Signal<boolean>;
     protected readonly tableColumnSpan$: import("@angular/core").Signal<number>;
     protected readonly selectableRowIds$: import("@angular/core").Signal<string[]>;
@@ -264,6 +277,7 @@ export declare class CxTableComponent implements OnDestroy {
     protected onRowContextMenu(event: MouseEvent, row: CxTableRow, rowElement?: HTMLElement): void;
     protected onRowMenuOpenChange(rowId: string, open: boolean): void;
     protected onRowMenuItemSelect(rowId: string, itemId: string): void;
+    protected onQuickAction(rowId: string, itemId: string): void;
     protected onContextMenuItemSelect(itemId: string): void;
     protected onContextMenuOpenChange(open: boolean): void;
     protected closeContextMenu(restoreFocus?: boolean): void;
@@ -397,7 +411,7 @@ export declare class CxTableComponent implements OnDestroy {
     private keyTextCell;
     private updateDragPreview;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxTableComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxTableComponent, "cx-table", never, { "density": { "alias": "density"; "required": false; }; "rowActivation": { "alias": "rowActivation"; "required": false; }; "showHeaders": { "alias": "showHeaders"; "required": false; }; "columnsResizable": { "alias": "columnsResizable"; "required": false; }; "columnsReorderable": { "alias": "columnsReorderable"; "required": false; }; "stickyHeader": { "alias": "stickyHeader"; "required": false; }; "zebra": { "alias": "zebra"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "showRowActions": { "alias": "showRowActions"; "required": false; }; "rightClickMenu": { "alias": "rightClickMenu"; "required": false; }; "emptyState": { "alias": "emptyState"; "required": false; }; "emptyStateAction": { "alias": "emptyStateAction"; "required": false; }; "noMatchesState": { "alias": "noMatchesState"; "required": false; }; "selectionMode": { "alias": "selectionMode"; "required": false; }; "columns": { "alias": "columns"; "required": false; }; "rows": { "alias": "rows"; "required": false; }; "activeRowId": { "alias": "activeRowId"; "required": false; }; "selectedRowIds": { "alias": "selectedRowIds"; "required": false; }; "filterValues": { "alias": "filterValues"; "required": false; }; "sort": { "alias": "sort"; "required": false; }; }, { "activeRowIdChange": "activeRowIdChange"; "emptyStateActionSelect": "emptyStateActionSelect"; "selectedRowIdsChange": "selectedRowIdsChange"; "rowMenuItemSelect": "rowMenuItemSelect"; "rowActivate": "rowActivate"; "columnOrderChange": "columnOrderChange"; "sortChange": "sortChange"; "filterValuesChange": "filterValuesChange"; "resetTable": "resetTable"; "filterQueryChange": "filterQueryChange"; "filterLoadMore": "filterLoadMore"; "columnHeaderMenuOpenChange": "columnHeaderMenuOpenChange"; "columnPinChange": "columnPinChange"; "columnVisibilityChange": "columnVisibilityChange"; }, ["cellTemplates"], never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxTableComponent, "cx-table", never, { "density": { "alias": "density"; "required": false; }; "rowActivation": { "alias": "rowActivation"; "required": false; }; "showHeaders": { "alias": "showHeaders"; "required": false; }; "columnsResizable": { "alias": "columnsResizable"; "required": false; }; "columnsReorderable": { "alias": "columnsReorderable"; "required": false; }; "stickyHeader": { "alias": "stickyHeader"; "required": false; }; "scrollInParent": { "alias": "scrollInParent"; "required": false; }; "stickyHeaderOffset": { "alias": "stickyHeaderOffset"; "required": false; }; "zebra": { "alias": "zebra"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "showRowActions": { "alias": "showRowActions"; "required": false; }; "rightClickMenu": { "alias": "rightClickMenu"; "required": false; }; "emptyState": { "alias": "emptyState"; "required": false; }; "emptyStateAction": { "alias": "emptyStateAction"; "required": false; }; "noMatchesState": { "alias": "noMatchesState"; "required": false; }; "selectionMode": { "alias": "selectionMode"; "required": false; }; "columns": { "alias": "columns"; "required": false; }; "rows": { "alias": "rows"; "required": false; }; "activeRowId": { "alias": "activeRowId"; "required": false; }; "selectedRowIds": { "alias": "selectedRowIds"; "required": false; }; "filterValues": { "alias": "filterValues"; "required": false; }; "sort": { "alias": "sort"; "required": false; }; }, { "activeRowIdChange": "activeRowIdChange"; "emptyStateActionSelect": "emptyStateActionSelect"; "selectedRowIdsChange": "selectedRowIdsChange"; "rowMenuItemSelect": "rowMenuItemSelect"; "rowActivate": "rowActivate"; "columnOrderChange": "columnOrderChange"; "sortChange": "sortChange"; "filterValuesChange": "filterValuesChange"; "resetTable": "resetTable"; "filterQueryChange": "filterQueryChange"; "filterLoadMore": "filterLoadMore"; "columnHeaderMenuOpenChange": "columnHeaderMenuOpenChange"; "columnPinChange": "columnPinChange"; "columnVisibilityChange": "columnVisibilityChange"; }, ["cellTemplates"], never, true, never>;
 }
 export {};
 //# sourceMappingURL=cx-table.component.d.ts.map

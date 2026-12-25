@@ -11,8 +11,14 @@ import {
 
 const packageName = '@mikaelcedergren/cx-framework';
 
+// Codex reads the first folder and Claude Code reads the second.
+const discoveryFolders = [
+  path.join('.agents', 'skills'),
+  path.join('.claude', 'skills'),
+];
+
 function printHelp() {
-  console.log(`Expose the packaged cx-framework skills to Codex in a consuming repository.
+  console.log(`Expose the packaged cx-framework skills to Codex and Claude Code in a consuming repository.
 
 Usage:
   cx-framework-skills
@@ -22,8 +28,8 @@ Options:
   --root <path>  Consumer repository root. Defaults to the current directory.
   --help         Show this help.
 
-The command creates symlinked skill folders under .agents/skills. It never copies skill bodies or
-overwrites an existing local skill.
+The command creates symlinked skill folders under .agents/skills and .claude/skills. It never
+copies skill bodies or overwrites an existing local skill.
 `);
 }
 
@@ -173,26 +179,30 @@ export async function installSkillBridges({
     ? path.resolve(packageRoot)
     : await findInstalledPackage(packageSearchRoot);
   const names = await packagedSkillNames(installedPackageRoot);
-  const discoveryRoot = path.join(consumerRoot, '.agents', 'skills');
   const bridges = [];
 
-  for (const name of names) {
-    const sourcePath = path.join(installedPackageRoot, 'ai', 'skills', name);
-    const destinationPath = path.join(discoveryRoot, name);
-    const state = await bridgeState(sourcePath, destinationPath);
-    bridges.push({ destinationPath, name, sourcePath, state });
+  for (const folder of discoveryFolders) {
+    for (const name of names) {
+      const sourcePath = path.join(installedPackageRoot, 'ai', 'skills', name);
+      const relativePath = path.join(folder, name);
+      const destinationPath = path.join(consumerRoot, relativePath);
+      const state = await bridgeState(sourcePath, destinationPath);
+      bridges.push({ destinationPath, relativePath, sourcePath, state });
+    }
   }
 
   const conflicts = bridges.filter(bridge => bridge.state === 'conflict');
   if (conflicts.length > 0) {
     throw new Error(
       `Refusing to overwrite existing local skills:\n${conflicts
-        .map(bridge => `- ${path.relative(consumerRoot, bridge.destinationPath)}`)
+        .map(bridge => `- ${bridge.relativePath}`)
         .join('\n')}`,
     );
   }
 
-  await mkdir(discoveryRoot, { recursive: true });
+  for (const folder of discoveryFolders) {
+    await mkdir(path.join(consumerRoot, folder), { recursive: true });
+  }
   const created = [];
   for (const bridge of bridges) {
     if (bridge.state === 'current') {
@@ -203,13 +213,14 @@ export async function installSkillBridges({
       ? bridge.sourcePath
       : path.relative(path.dirname(bridge.destinationPath), bridge.sourcePath);
     await symlink(target, bridge.destinationPath, process.platform === 'win32' ? 'junction' : 'dir');
-    created.push(bridge.name);
+    created.push(bridge.relativePath);
   }
 
   return {
     created,
-    current: bridges.filter(bridge => bridge.state === 'current').map(bridge => bridge.name),
-    discoveryRoot,
+    current: bridges
+      .filter(bridge => bridge.state === 'current')
+      .map(bridge => bridge.relativePath),
     names,
     packageRoot: installedPackageRoot,
     projectRoot: consumerRoot,
@@ -223,12 +234,11 @@ async function main() {
   }
 
   const result = await installSkillBridges(options);
-  const relativeRoot = path.relative(result.projectRoot, result.discoveryRoot) || '.';
   console.log(
-    `Exposed ${result.names.length} cx-framework skills in ${relativeRoot} ` +
-      `(${result.created.length} created, ${result.current.length} already current).`,
+    `Exposed ${result.names.length} cx-framework skills in ${discoveryFolders.join(' and ')} ` +
+      `(${result.created.length} links created, ${result.current.length} already current).`,
   );
-  console.log('Restart Codex if the skills do not appear automatically.');
+  console.log('Restart your agent if the skills do not appear automatically.');
 }
 
 if (import.meta.main) {

@@ -5,6 +5,7 @@
   [class.cx-table--row-press]="rowActivation === 'press'"
   [class.cx-table--row-active]="rowActivation === 'active'"
   [class.cx-table--sticky-header]="stickyHeader && showHeaders"
+  [class.cx-table--scroll-in-parent]="scrollInParent"
   [class.cx-table--zebra]="zebra"
   [class.cx-table--loading]="loading"
 >
@@ -26,14 +27,14 @@
           />
         }
         @if (hasRowMenus$() && showRowActions) {
-          <col class="cx-table__menu-column" />
+          <col class="cx-table__menu-column" [style.width]="menuColumnWidth$()" />
         }
       </colgroup>
       @if (showHeaders) {
         <thead>
           <tr class="cx-table__head-row">
             @if (hasRowSelection$()) {
-              <th class="cx-table__head-cell cx-table__head-cell--selection" scope="col">
+              <th [style.top.px]="stickyHeader ? stickyHeaderOffset : null" class="cx-table__head-cell cx-table__head-cell--selection" scope="col">
                 <cx-checkbox
                   [value]="
                     partiallySelectedRows$()
@@ -50,6 +51,7 @@
             }
             @for (column of columns$(); track trackColumn($index, column)) {
               <th
+                [style.top.px]="stickyHeader ? stickyHeaderOffset : null"
                 class="cx-table__head-cell"
                 [class.cx-table__head-cell--interactive]="
                   hasColumnHeaderMenu(column) || columnsReorderable || columnsResizable
@@ -149,7 +151,7 @@
               </th>
             }
             @if (hasRowMenus$() && showRowActions) {
-              <th class="cx-table__head-cell cx-table__head-cell--menu" scope="col"></th>
+              <th [style.top.px]="stickyHeader ? stickyHeaderOffset : null" class="cx-table__head-cell cx-table__head-cell--menu" scope="col"></th>
             }
           </tr>
         </thead>
@@ -334,33 +336,48 @@
                   (click)="$event.stopPropagation()"
                   (keydown)="$event.stopPropagation()"
                 >
-                  @if (row.menuItems?.length && row.disabled) {
-                    <cx-icon-button
-                      data-row-menu-trigger
-                      class="cx-table__row-menu-trigger"
-                      icon="menu-vertical"
-                      ariaLabel="Row actions"
-                      variant="transparent"
-                      [disabled]="true"
-                    />
-                  } @else if (row.menuItems?.length) {
-                    <cx-menu
-                      [presentation]="{ kind: 'trigger' }"
-                      [items]="row.menuItems"
-                      [open]="openRowMenuId$() === row.id"
-                      (openChange)="onRowMenuOpenChange(row.id, $event)"
-                      (itemSelect)="onRowMenuItemSelect(row.id, $event)"
-                    >
+                  <div #actions class="cx-table__row-actions"
+                    [class.cx-table__row-actions--open]="overlays.ownsOpenOverlay(actions)">
+                    @for (action of quickActions$().get(row.id); track action.id) {
+                      <cx-icon-button
+                        class="cx-table__quick-action"
+                        variant="subtle"
+                        [icon]="action.prependIcon"
+                        [ariaLabel]="action.label"
+                        [cxTooltip]="action.label"
+                        [mood]="action.mood"
+                        [disabled]="!!row.disabled || !!action.disabled"
+                        (pressed)="onQuickAction(row.id, action.id)"
+                      />
+                    }
+                    @if (row.menuItems?.length && row.disabled) {
                       <cx-icon-button
                         data-row-menu-trigger
-                        cxMenuTrigger
                         class="cx-table__row-menu-trigger"
                         icon="menu-vertical"
                         ariaLabel="Row actions"
                         variant="transparent"
+                        [disabled]="true"
                       />
-                    </cx-menu>
-                  }
+                    } @else if (row.menuItems?.length) {
+                      <cx-menu
+                        [presentation]="{ kind: 'trigger' }"
+                        [items]="row.menuItems"
+                        [open]="openRowMenuId$() === row.id"
+                        (openChange)="onRowMenuOpenChange(row.id, $event)"
+                        (itemSelect)="onRowMenuItemSelect(row.id, $event)"
+                      >
+                        <cx-icon-button
+                          data-row-menu-trigger
+                          cxMenuTrigger
+                          class="cx-table__row-menu-trigger"
+                          icon="menu-vertical"
+                          ariaLabel="Row actions"
+                          variant="transparent"
+                        />
+                      </cx-menu>
+                    }
+                  </div>
                 </td>
               }
             </tr>
@@ -495,6 +512,7 @@
       <cx-menu
         [presentation]="{
           kind: 'context',
+          owner: contextMenu.originRow,
           left: contextMenu.point.left,
           top: contextMenu.point.top,
         }"

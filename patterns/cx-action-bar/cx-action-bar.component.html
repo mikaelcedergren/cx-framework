@@ -1,34 +1,48 @@
-@if (data$()) {
-  <div class="cx-action-bar__overlay">
-    <div class="cx-action-bar__container">
-      <div class="cx-action-bar" role="toolbar" aria-label="Selection actions">
-        <div class="cx-action-bar__info">
-          <span class="cx-action-bar__count">{{ countLabel }}</span>
-          <cx-button
-            text="Deselect all"
-            [transparent]="true"
-            (pressed)="deselectAll.emit()"
-          />
-        </div>
-
-        <div class="cx-action-bar__actions">
-          @for (group of visibleGroups$(); track trackGroup($index, group)) {
-            <div class="cx-action-bar__group">
-              @for (item of group.items; track item.id) {
-                <cx-button
-                  [text]="actionText(item)"
-                  [icon]="item.icon"
-                  [transparent]="actionTransparent(item)"
-                  [mood]="actionMood(item)"
-                  [ariaLabel]="actionAriaLabel(item)"
-                  [disabled]="item.disabled === true"
-                  (pressed)="onAction(item)"
-                />
-              }
-            </div>
-          } @empty {
-            <span class="cx-action-bar__empty">No actions</span>
-          }
+@if (data$(); as data) {
+  <div #frame class="cx-action-bar__frame">
+    <div #bar class="cx-action-bar" role="toolbar" aria-label="Selection actions">
+      <div class="cx-action-bar__info">
+        <span class="cx-action-bar__count" aria-live="polite">{{ data.count }} selected</span>
+        <cx-button text="Deselect all" variant="link" size="small" (pressed)="deselectAll.emit()" />
+      </div>
+      <div #rail class="cx-action-bar__actions">
+        @for (entry of candidates(); track entry.item.id) {
+          @let item = entry.item;
+          <div
+            #slot
+            class="cx-action-bar__slot"
+            [class.cx-action-bar__slot--separated]="entry.startsGroup"
+            [class.cx-action-bar__slot--hidden]="$index >= visibleCount()"
+            [attr.inert]="$index >= visibleCount() ? '' : null"
+          >
+            <cx-button
+              layout="stacked"
+              [text]="item.name"
+              [icon]="item.icon"
+              [transparent]="true"
+              [mood]="item.mood ?? 'default'"
+              [disabled]="!!item.disabled"
+              (pressed)="onAction(item.id)"
+            />
+          </div>
+        } @empty {
+          <span class="cx-action-bar__empty">No actions</span>
+        }
+        <div #more class="cx-action-bar__slot"
+          [class.cx-action-bar__slot--hidden]="!overflow().length"
+          [attr.inert]="!overflow().length ? '' : null">
+          <cx-menu
+            [presentation]="{ kind: 'trigger' }"
+            [groups]="overflow()"
+            [disabled]="!overflow().length"
+            ariaLabel="More actions"
+            placement="top"
+            align="end"
+            (itemSelect)="onAction($event)"
+          >
+            <cx-button cxMenuTrigger layout="stacked" icon="menu-vertical" text="More"
+              ariaLabel="More actions" [transparent]="true" />
+          </cx-menu>
         </div>
       </div>
     </div>

@@ -15,7 +15,6 @@ export declare class CxFullscreenDialogComponent implements OnDestroy {
     private closeButtonRevealTimer?;
     private exitFallbackTimer?;
     private dialogRootRef?;
-    private dialogContentRef?;
     ariaLabel: string;
     set closeButton(value: boolean);
     get closeButton(): boolean;

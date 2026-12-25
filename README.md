@@ -724,13 +724,13 @@ Portable skills live in `ai/skills/`:
 
 Use these as reusable role contracts. Keep product-specific instructions in the consuming app. A discovery bridge may point to the packaged source skill, but the complete `ai/` tree must remain available so each skill's relative `../../design/` references resolve.
 
-Codex does not scan skills inside `node_modules`. From the consuming repository root, expose the complete packaged skill set through Codex's repository discovery folder:
+Neither Codex nor Claude Code scans skills inside `node_modules`. From the consuming repository root, expose the complete packaged skill set to both:
 
 ```sh
 pnpm exec cx-framework-skills
 ```
 
-The command creates `.agents/skills/<name>` symlinks into the installed package. It does not copy skill bodies or overwrite an existing local skill. Existing bridges follow package updates automatically; rerun the command after an upgrade that adds a new role. Restart Codex only if the new skills do not appear automatically.
+The command creates `.agents/skills/<name>` symlinks for Codex and `.claude/skills/<name>` symlinks for Claude Code, both into the installed package. It does not copy skill bodies or overwrite an existing local skill. Existing bridges follow package updates automatically; rerun the command after an upgrade that adds a new role. Restart the agent only if the new skills do not appear automatically.
 
 If the framework dependency belongs to a nested workspace package, run its local command and point it at the repository root:
 

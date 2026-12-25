@@ -12,7 +12,7 @@ Create exactly one `<scope-root>/temp/CLEANUP.md` with this structure:
 ## Scope
 
 - Root:
-- Mode: single repository | multi-repository workspace
+- Mode: single repository | named repositories | multi-repository workspace
 - Included:
 - Excluded or protected:
 

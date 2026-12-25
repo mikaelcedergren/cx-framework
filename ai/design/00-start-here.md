@@ -21,7 +21,7 @@ Structured `RULE-ID` entries express the normative levels as `TYPE: MUST`, `TYPE
 
 [MUST] Resolve authority and applicability before normative force. Discard rules outside their stated scope, then let a higher-authority source outrank a lower one regardless of level. At the same authority, `[MUST]` outranks `[SHOULD]`, which outranks `[MAY]`; `[NOTE]` has no normative force. Use specificity to refine compatible rules of equal force, but never let an implied exception or a more specific passage silently override a `[MUST]`. Surface conflicting `[MUST]` rules at the same authority.
 
-[MUST] On first encounter, read this file, `01-design-philosophy.md`, and `02-design-system.md`. This establishes the judgment layer and the contract for applying the consuming product's design system.
+[MUST] On first encounter, read this file and the matching sections of `02-design-system.md`. For design judgment read `01-design-philosophy.md`.
 
 [MUST] After that bootstrap, identify the decision in front of you and retrieve only the smallest relevant rules or component guidance; do not load the whole corpus for every task.
 
@@ -41,11 +41,11 @@ Structured `RULE-ID` entries express the normative levels as `TYPE: MUST`, `TYPE
 
 ## Task-local retrieval
 
-[MUST] When the owner corrects a design or makes a relevant fix during the work, apply [Learning from design corrections](02-design-system.md#learning-from-design-corrections) while the reason and surrounding context are available.
+[MUST] Before drafting, on a correction or acceptance, and at final review, apply [Learning from design corrections](02-design-system.md#learning-from-design-corrections) while the reason and surrounding context are available.
 
 [MUST] Start with the task, not the documents:
 
-- Any user-facing decision: read `RULE-ID: system.semantic-coherence`, `RULE-ID: system.no-empty-chrome`, `RULE-ID: system.default-first`, `RULE-ID: surfaces.light-first`, `RULE-ID: content.scannable`, `RULE-ID: layout.start-alignment`, and `RULE-ID: layout.breathing-room` in `03-ux-rules.md` before making or judging the result.
+- Any user-facing decision: read `RULE-ID: system.semantic-coherence`, `RULE-ID: system.no-empty-chrome`, `RULE-ID: system.default-first`, `RULE-ID: surfaces.light-first`, `RULE-ID: content.scannable`, and `RULE-ID: layout.breathing-room` in `03-ux-rules.md` before making or judging the result.
 - Before placing information or actions: apply `RULE-ID: system.surface-purpose` and `RULE-ID: system.workflow-home` in `03-ux-rules.md`; establish the task boundary before applying reuse guidance.
 - Before adding explanatory wording or choosing an icon-only action: apply `RULE-ID: communication.context-first` in `03-ux-rules.md`.
 - Before choosing components or handing off a user-facing design: complete the **Required relationship and attention check** in `02-design-system.md`; repeat it against the finished output during implementation and review.
@@ -110,7 +110,6 @@ COMPONENT: <component-name>
 - user mental model: `system.mental-model`
 - coherent surface promise and behavior: `system.semantic-coherence`
 - scannability and earned explanation: `content.scannable`, `surfaces.light-first`
-- stable visual origin: `layout.start-alignment`
 - product truth and terminology: `copy.truth`, `copy.terminology`
 - existing-system and shared ownership: `system.use-existing`, `system.shared-owner`, `system.no-external-patches`
 - semantic component language and local resolution: `system.component-terms`, `system.component-resolution`

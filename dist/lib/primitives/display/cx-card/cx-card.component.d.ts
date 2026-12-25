@@ -21,7 +21,6 @@ export declare class CxCardComponent implements OnChanges, AfterViewInit, OnDest
     private readonly contentHeight;
     private cardViewportRef?;
     private cardContentRef?;
-    private cardMetaRef?;
     heading: string | undefined;
     icon: CxIconName | undefined;
     /** Optional header icon treatment, delegated to cx-icon. */

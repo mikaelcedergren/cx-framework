@@ -126,7 +126,7 @@ This file is the last-resort wording catalog in the framework spec.
 
 [MAY] Use `Enter a valid regex pattern.` when the pattern is invalid and no more specific correction is known.
 
-[NOTE] Apply `RULE-ID: copy.errors.field` and `RULE-ID: copy.errors.problem-fix` when the cause is known; for example, `Add the missing closing bracket.`
+[NOTE] Apply `RULE-ID: copy.errors.problem-fix` when the cause is known; for example, `Add the missing closing bracket.`
 
 ### Number or range
 

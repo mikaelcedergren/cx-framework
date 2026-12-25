@@ -81,7 +81,7 @@
     color: var(--opacity-high);
   }
   :where(a, a:visited, a:hover, a:active) {
-    color: inherit;
+    color: var(--link);
     text-decoration: underline;
   }
   hr {

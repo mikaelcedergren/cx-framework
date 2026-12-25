@@ -142,7 +142,6 @@ export declare class CxTagFieldComponent implements AfterViewInit, OnDestroy {
     private focusDraftName;
     private announceResults;
     private announce;
-    private isPrintableKey;
     private tagTarget;
     private defaultPlaceholderText;
     private objectLabel;

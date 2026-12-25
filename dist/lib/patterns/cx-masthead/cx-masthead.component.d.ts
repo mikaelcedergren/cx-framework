@@ -61,6 +61,9 @@ export declare class CxMastheadComponent implements OnDestroy {
     private brandMutationObserver?;
     private readonly fontListener;
     private scrollTarget?;
+    protected readonly chapterId: import("@angular/core").WritableSignal<string | undefined>;
+    protected readonly chapterHeight: import("@angular/core").WritableSignal<number>;
+    private chapterResize?;
     protected readonly headerHeight: import("@angular/core").WritableSignal<number>;
     protected readonly scrolled: import("@angular/core").WritableSignal<boolean>;
     private readonly scrollListener;
@@ -118,6 +121,9 @@ export declare class CxMastheadComponent implements OnDestroy {
     /** Pins the masthead, transparent at the scroll origin and frosted after scrolling. */
     frostOnScroll: boolean;
     /** Optional toggle label override; otherwise announces Open menu or Close menu. */
+    /** Place same-page links beside the reading area. The compact drawer stays available. */
+    chapterNavigation: boolean;
+    protected currentLink(item: CxMastheadItem): "location" | "page" | null;
     menuAriaLabel: string | undefined;
     /** Emits when a navigation item is activated. */
     readonly itemSelect: EventEmitter<CxMastheadItem>;
@@ -139,9 +145,10 @@ export declare class CxMastheadComponent implements OnDestroy {
     protected onBackdrop(event: MouseEvent): void;
     protected onItemClick(event: MouseEvent, item: CxMastheadItem): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxMastheadComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxMastheadComponent, "cx-masthead", never, { "heading": { "alias": "heading"; "required": false; }; "logo": { "alias": "logo"; "required": false; }; "logoSrc": { "alias": "logoSrc"; "required": false; }; "homeHref": { "alias": "homeHref"; "required": false; }; "items": { "alias": "items"; "required": false; }; "menuGroups": { "alias": "menuGroups"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "sticky": { "alias": "sticky"; "required": false; }; "overlay": { "alias": "overlay"; "required": false; }; "frostOnScroll": { "alias": "frostOnScroll"; "required": false; }; "menuAriaLabel": { "alias": "menuAriaLabel"; "required": false; }; }, { "itemSelect": "itemSelect"; }, never, ["[brand], [cxMastheadBrand]", "[actions], [cxMastheadActions]", "[menuFooter], [cxMastheadMenuFooter]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxMastheadComponent, "cx-masthead", never, { "heading": { "alias": "heading"; "required": false; }; "logo": { "alias": "logo"; "required": false; }; "logoSrc": { "alias": "logoSrc"; "required": false; }; "homeHref": { "alias": "homeHref"; "required": false; }; "items": { "alias": "items"; "required": false; }; "menuGroups": { "alias": "menuGroups"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "sticky": { "alias": "sticky"; "required": false; }; "overlay": { "alias": "overlay"; "required": false; }; "frostOnScroll": { "alias": "frostOnScroll"; "required": false; }; "chapterNavigation": { "alias": "chapterNavigation"; "required": false; }; "menuAriaLabel": { "alias": "menuAriaLabel"; "required": false; }; }, { "itemSelect": "itemSelect"; }, never, ["[brand], [cxMastheadBrand]", "[actions], [cxMastheadActions]", "[menuFooter], [cxMastheadMenuFooter]"], true, never>;
     static ngAcceptInputType_sticky: unknown;
     static ngAcceptInputType_overlay: unknown;
     static ngAcceptInputType_frostOnScroll: unknown;
+    static ngAcceptInputType_chapterNavigation: unknown;
 }
 //# sourceMappingURL=cx-masthead.component.d.ts.map

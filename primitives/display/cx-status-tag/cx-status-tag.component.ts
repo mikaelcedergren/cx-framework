@@ -3,6 +3,7 @@ import { type CxIconName } from '../../../icons/manifest';
 import { CxIconComponent } from '../../media/cx-icon';
 import { CxTooltipDirective } from '../../overlay/cx-tooltip';
 
+export type CxStatusTagVariant = 'default' | 'plain';
 export type CxStatusTagMood = 'default' | 'info' | 'success' | 'warning' | 'danger';
 
 @Component({
@@ -13,6 +14,7 @@ export type CxStatusTagMood = 'default' | 'info' | 'success' | 'warning' | 'dang
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CxStatusTagComponent {
+  @Input() variant: CxStatusTagVariant = 'default';
   @Input() mood: CxStatusTagMood = 'default';
   @Input() text = 'Status';
   @Input() icon: CxIconName | undefined;

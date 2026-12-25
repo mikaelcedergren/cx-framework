@@ -25,7 +25,7 @@ Use this skill as the finished-product engineering lens. Execute the approved sc
 - Do not stop for implementation trivia the user should not need to decide.
 - Ask only when blocked by user intent, an off-limits or unclear root cause, a missing product decision, a risky tradeoff, a new dependency, secrets, destructive action, or live-system safety.
 - If visual or product ambiguity appears, pause because the design brief is incomplete. Do not silently choose taste directions.
-- Follow the consuming product's local delivery contract. A registered, reversible browser release may be part of authorised UI work; service restarts, live-data writes, new destinations, and other external effects still require local authority or explicit approval.
+- Follow the consuming product's local delivery contract. Serving the change in a registered development environment is part of authorised UI work. A production release, service restarts, live-data writes, new destinations, and other external effects still require local authority or explicit approval.
 
 ## Quality-gate contract
 
@@ -37,6 +37,8 @@ Use this skill as the finished-product engineering lens. Execute the approved sc
 - Give Custodian the accepted outcome, current delivered output, and verification evidence. Fix in-scope findings without another permission request, then return the affected output for review. Missing evidence remains `Unverified`; unresolved findings remain open unless the user explicitly accepts the named limitation.
 
 ## AI design package
+
+Apply [Learning from design corrections](../../design/02-design-system.md#learning-from-design-corrections) using the product’s authorised adapter at this stage.
 
 For user-facing implementation, read `00-start-here.md` for precedence and task-local retrieval. Read the relevant philosophy section only when judgment is needed, then search the smallest relevant rule file.
 

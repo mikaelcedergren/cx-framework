@@ -20,10 +20,6 @@
   // room reads as airiness one level in.
   // Separation between rows. The guide has to bridge it, or a 1px line reads as
   // a dashed one.
-  // The guide is structure, not decoration: quieter than the labels it belongs
-  // to, but it has to survive being 1px wide, which the `--line` tokens do not
-  // at this length. Mixed from `--ink` so every theme scales it against its own
-  // surface.
   // Collapsed rail. Derived from the same pieces that place the icon column —
   // aside padding, row padding, icon slot — so the icons keep their exact x in
   // both states: collapsing reads as the right edge sweeping in past pinned
@@ -148,7 +144,7 @@
 
 .cx-side-nav__skeleton-row {
   display: block;
-  height: calc(var(--controller-size-small) + var(--space-sm) * 2);
+  height: var(--controller-size);
   border-radius: var(--radius-sm);
   background: linear-gradient(
     90deg,
@@ -242,48 +238,41 @@
    geometry follows automatically because the elbow anchors to the row's own
    centre. */
 .cx-side-nav__node--branch > .cx-side-nav__item {
-  min-height: calc(var(--controller-size-small) + var(--space-xs) * 2);
-  padding-block: var(--space-xs);
+  min-height: calc(var(--controller-size-small) + var(--space-2xs) * 2);
+  padding-block: var(--space-2xs);
+}
+
+.cx-side-nav__node--branch > .cx-side-nav__item::before,
+.cx-side-nav__node--branch > .cx-side-nav__item::after,
+.cx-side-nav__node--branch > .cx-side-nav__children::before {
+  content: "";
+  position: absolute;
+  left: calc(
+    calc(
+        var(--space-xs) + var(--controller-size-small) / 2 - var(--border-width)
+      ) - calc(var(--controller-size-small) + var(--space-sm))
+  );
+  border-left: var(--border-width) solid var(--opacity-high);
+  pointer-events: none;
 }
 
 /* Elbow: brings the guide down to the row's centre, then hooks right toward the
    label. Anchored to the row (not the node) so `50%` is the row's own centre
    however tall the node's sub-tree grows. */
 .cx-side-nav__node--branch > .cx-side-nav__item::before {
-  content: "";
-  position: absolute;
   top: 0;
-  left: calc(
-    calc(
-        var(--space-xs) + var(--controller-size-small) / 2 - var(--border-width)
-      ) - calc(var(--controller-size-small) + var(--space-sm))
-  );
   width: calc(var(--space-sm) + var(--space-xs));
   height: 50%;
-  border-left: var(--border-width) solid
-    color-mix(in srgb, var(--ink) 18%, transparent);
-  border-bottom: var(--border-width) solid
-    color-mix(in srgb, var(--ink) 18%, transparent);
+  border-bottom: var(--border-width) solid var(--opacity-high);
   border-bottom-left-radius: var(--radius-sm);
-  pointer-events: none;
 }
 
 /* Guide carried on from the row's centre to the next sibling. Overruns by the
    row gap so the line arrives unbroken — each segment is drawn once, so the
    translucent colour stays even where they meet. */
 .cx-side-nav__node--branch > .cx-side-nav__item::after {
-  content: "";
-  position: absolute;
   top: 50%;
   bottom: calc(-1 * 1px);
-  left: calc(
-    calc(
-        var(--space-xs) + var(--controller-size-small) / 2 - var(--border-width)
-      ) - calc(var(--controller-size-small) + var(--space-sm))
-  );
-  border-left: var(--border-width) solid
-    color-mix(in srgb, var(--ink) 18%, transparent);
-  pointer-events: none;
 }
 
 /* Guide passing an expanded sub-tree, so later siblings stay connected. Height
@@ -294,18 +283,8 @@
 }
 
 .cx-side-nav__node--branch > .cx-side-nav__children::before {
-  content: "";
-  position: absolute;
   top: 0;
   bottom: calc(-1 * 1px);
-  left: calc(
-    calc(
-        var(--space-xs) + var(--controller-size-small) / 2 - var(--border-width)
-      ) - calc(var(--controller-size-small) + var(--space-sm))
-  );
-  border-left: var(--border-width) solid
-    color-mix(in srgb, var(--ink) 18%, transparent);
-  pointer-events: none;
 }
 
 /* The last row on a level ends the line: its elbow is the terminus, so there is
@@ -349,11 +328,16 @@
 }
 
 .cx-side-nav__group-label {
-  padding: 0 var(--space-xs);
+  padding: 0 var(--space-xs) var(--space-xs);
   color: var(--opacity-high);
   font-size: var(--font-size-body-sm);
   font-weight: var(--font-weight-medium);
   line-height: 1.2;
+}
+
+/* Include the extra space in the heading so its rail divider stays centred. */
+.cx-side-nav__group + .cx-side-nav__group > .cx-side-nav__group-label {
+  padding-block-start: var(--space-md);
 }
 
 .cx-side-nav__item {
@@ -363,14 +347,14 @@
   // Pinned so the row's height comes from the design, not from whether it
   // happens to carry an icon — an iconless row would otherwise shrink to its
   // text height.
-  min-height: calc(var(--controller-size-small) + var(--space-sm) * 2);
+  min-height: var(--controller-size);
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-xs);
+  padding: var(--space-xs);
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--opacity-high);
+  color: var(--ink);
   font: inherit;
   text-align: left;
   text-decoration: none;
@@ -381,9 +365,14 @@
   justify-content: flex-start;
 }
 
+/* A closed branch represents the current destination until it is visible. */
+.cx-side-nav__item[aria-current="page"],
+.cx-side-nav__item--active[aria-expanded="false"] {
+  background: var(--primary-opacity);
+}
+
 .cx-side-nav__item:hover {
   background: var(--opacity-mid);
-  color: var(--ink);
 }
 
 .cx-side-nav__item:focus-visible {
@@ -397,12 +386,10 @@
 }
 
 .cx-side-nav__item--active {
-  color: var(--ink);
   font-weight: var(--font-weight-medium);
 }
 
 .cx-side-nav__item--disabled {
-  color: var(--ink);
   cursor: default;
   pointer-events: none;
   opacity: 0.55;
@@ -649,7 +636,6 @@
   justify-content: center;
   border-radius: var(--radius-sm);
   background: var(--opacity-low);
-  color: var(--opacity-high);
   font-size: var(--font-size-body-sm);
   font-weight: var(--font-weight-medium);
   line-height: 1;

@@ -221,7 +221,7 @@ provide downstream enforcement; see [the check contract](platform/README.md#styl
 Package verification must prove both accepted global aliases and rejected intermediate variables
 through the exported checker, not merely confirm that the files were copied.
 
-Codex discovers repository skills only under `.agents/skills`, not inside installed dependencies. The package therefore exposes the dependency-free `cx-framework-skills` command. From a consuming repository root, `pnpm exec cx-framework-skills` creates symlinked discovery folders that point to the installed package's `ai/skills/*`. If the dependency belongs to a nested workspace, invoke that package's command with `--root` pointing to the repository root. The command exposes the complete portable set, preserves unrelated skills, and refuses to overwrite any existing local skill.
+Codex discovers repository skills under `.agents/skills` and Claude Code under `.claude/skills`. Neither looks inside installed dependencies. The package therefore exposes the dependency-free `cx-framework-skills` command. From a consuming repository root, `pnpm exec cx-framework-skills` creates symlinks in both discovery folders that point to the installed package's `ai/skills/*`. If the dependency belongs to a nested workspace, invoke that package's command with `--root` pointing to the repository root. The command exposes the complete portable set, preserves unrelated skills, and refuses to overwrite any existing local skill.
 
 It should not include generated or local junk such as `node_modules/`, `out-tsc/`, `.DS_Store`,
 `.framework-build.status.json`, interrupted `.framework-build-publish-*` directories, or empty junk

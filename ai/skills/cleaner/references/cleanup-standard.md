@@ -74,10 +74,16 @@ Relevant evidence includes:
 
 - static references, imports, exports, selectors, routes, templates, and registrations
 - dynamic lookup, reflection, convention-based loading, globbing, content discovery, and generated entry points
+- members a framework calls for its side effects, such as setters, lifecycle hooks, effects, and decorated or templated fields
+- names that tests replace at runtime, and re-exports that other modules import
 - package scripts, build configuration, deployment configuration, scheduled jobs, and runtime start commands
 - public APIs, URLs, integrations, analytics, SEO, migrations, persisted data, and documentation promises
 - version control context when it clarifies intent without overriding current authority
 - passing focused verification after removal
+
+A test that imports a module does not prove the product uses it. When only its own tests reach a
+module, find the replacement, move any test that still protects a current promise to it, then delete
+both. A compiler's or scanner's list of unused names is a starting point. Inspect each entry.
 
 If evidence remains insufficient, keep the item and report it as unverified.
 
@@ -99,7 +105,8 @@ separate decision; report them rather than silently expanding a conservative ref
 ## Working-tree safety
 
 - Preserve unrelated changes, including untracked files.
-- Never reset, checkout, clean, stash, stage, commit, or rewrite history unless explicitly requested.
+- Never reset, checkout, clean, stash, or rewrite history unless explicitly requested.
+- Stage, commit, and push only within the authority described in `SKILL.md`.
 - Avoid broad formatting or generated rewrites that obscure the cleanup diff.
 - Inspect overlapping dirty files before editing and work around user-owned changes only when the ownership boundary is clear.
 - Do not claim existing failures were caused by Cleaner or that unrun checks passed.

@@ -39,9 +39,6 @@ export declare class CxOptionComponent implements OnChanges {
     /** Total size of a partially rendered set; virtualized listboxes pass this. */
     ariaSetSize?: number;
     private controlRef?;
-    private labelContentRef?;
-    private appendSlotRef?;
-    private controlSlotRef?;
     ngOnChanges(_changes: SimpleChanges): void;
     /** Move keyboard focus to the option's control. */
     focus(options?: FocusOptions): void;

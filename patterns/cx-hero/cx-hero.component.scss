@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "../../tokens/breakpoints-scale" as breakpoints;
 
 cx-hero {
@@ -19,7 +20,10 @@ cx-hero .cx-hero {
   padding-block: var(--space-2xl);
   // Match a cx-container in the same region, including narrower embedded heroes.
   // Cover media remains attached to the full header bounds.
-  padding-inline: max(var(--gutter-page), calc((100% - var(--content-width-xl)) / 2));
+  padding-inline: max(
+    var(--gutter-page),
+    calc((100% - var(--content-width-xl)) / 2)
+  );
   background: var(--surface);
   color: var(--ink);
 }
@@ -36,9 +40,7 @@ cx-hero .cx-hero__copy {
 }
 
 cx-hero .cx-hero--under-masthead {
-  padding-top: calc(
-    var(--space-2xl) + 48px + var(--space-md) * 2
-  );
+  padding-top: calc(var(--space-2xl) + 48px + var(--space-md) * 2);
 }
 
 cx-hero .cx-hero__message {
@@ -225,9 +227,7 @@ cx-hero .cx-hero--flush.cx-hero--under-masthead {
 }
 
 cx-hero .cx-hero--flush.cx-hero--under-masthead .cx-hero__copy {
-  padding-top: calc(
-    var(--space-2xl) + 48px + var(--space-md) * 2
-  );
+  padding-top: calc(var(--space-2xl) + 48px + var(--space-md) * 2);
 }
 
 cx-hero .cx-hero--flush .cx-hero__media {
@@ -309,37 +309,39 @@ cx-hero .cx-hero--cover .cx-hero__visual > [cxHeroMedia] {
   object-fit: cover;
 }
 
-// Reserve the parallax crop before browser motion starts, including prerendered
-// pages. Pausing motion or reducing it must not change the image's scale.
-cx-hero .cx-hero--cover.cx-hero--parallax .cx-hero__media {
-  transform: scale(1.18);
+cx-hero .cx-hero--cover.cx-hero--full-height {
+  min-height: 100svh;
 }
 
-// The clipping frame owns the timeline so moving the image cannot feed back
-// into its progress. The initial keyframe matches the unanimated crop exactly:
-// movement starts only as the frame crosses the top of its scroll viewport.
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    cx-hero .cx-hero--cover.cx-hero--parallax {
-      view-timeline: --cx-hero-parallax block;
-      view-timeline-inset: 0;
+// The stationary frame owns the timeline. Each preset reserves enough crop for
+// the full exit distance even before hydration and while motion is reduced.
+@each $strength,
+  $travel in (subtle: 4%, default: 8%, strong: 13%, dramatic: 18%)
+{
+  cx-hero .cx-hero--cover[data-parallax="#{$strength}"] .cx-hero__media {
+    transform: scale(1.02 + 2 * math.div($travel, 100%));
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: cx-hero-parallax-#{$strength} auto
+          cubic-bezier(0.25, 0.2, 0.75, 0.8) both;
+        animation-timeline: --cx-hero-parallax;
+        animation-range: exit-crossing 0% exit-crossing 100%;
+      }
     }
-
-    cx-hero .cx-hero--cover.cx-hero--parallax .cx-hero__media {
-      animation: cx-hero-parallax auto cubic-bezier(0.25, 0.2, 0.75, 0.8) both;
-      animation-timeline: --cx-hero-parallax;
-      animation-range: exit-crossing 0% exit-crossing 100%;
+  }
+  @keyframes cx-hero-parallax-#{$strength} {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 $travel;
     }
   }
 }
 
-@keyframes cx-hero-parallax {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 8%;
-  }
+cx-hero .cx-hero--cover.cx-hero--parallax {
+  view-timeline: --cx-hero-parallax block;
+  view-timeline-inset: 0;
 }
 
 cx-hero[data-media-position="top"] .cx-hero--cover .cx-hero__visual > [media],
@@ -374,9 +376,7 @@ cx-hero[data-media-position="bottom"]
 
 @container (max-width: #{breakpoints.$mobile - 1px}) {
   cx-hero .cx-hero--under-masthead {
-    padding-top: calc(
-      var(--space-2xl) + 48px + var(--space-sm) * 2
-    );
+    padding-top: calc(var(--space-2xl) + 48px + var(--space-sm) * 2);
   }
 
   cx-hero .cx-hero--split {
@@ -400,8 +400,6 @@ cx-hero[data-media-position="bottom"]
   }
 
   cx-hero .cx-hero--flush.cx-hero--under-masthead .cx-hero__copy {
-    padding-top: calc(
-      var(--space-2xl) + 48px + var(--space-sm) * 2
-    );
+    padding-top: calc(var(--space-2xl) + 48px + var(--space-sm) * 2);
   }
 }

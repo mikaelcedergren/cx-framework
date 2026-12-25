@@ -75,9 +75,10 @@ Surface and ink roles are:
 - `--opacity-darken`: subtle pressed or shaded effects
 - `--overlay-backdrop`: dimming colour applied once per modal or navigation overlay; additional layers compound the dimming
 
-Ordinary text links inherit their surrounding text colour in every theme. An underline identifies
-them as links, including their visited, hover, and active states. Component controls retain their
-own semantic styles.
+Ordinary text links use `--link`, which follows `--ink`, and an underline in every theme, including visited, hover and
+active states. Where the layout already identifies a list of links as navigation, use
+`cx-link-quiet` on each anchor to show the underline on hover and keyboard focus only.
+Keep links in prose underlined. Component controls retain their own semantic styles.
 
 Do not stack surfaces to fake depth. Floating surfaces use deliberate contrast and elevation; grounded regions use spacing, opacity, and restrained boundaries.
 
@@ -153,7 +154,7 @@ When defining a custom corner profile, set the intended named radii explicitly a
 
 Choose from this scale using `tokens.radius-perception` in [the shared token rules](../ai/design/03-ux-rules.md#tokens-and-color). For example, the 16px checkbox uses `--radius-xs` (4px by default), capped at one quarter of its size. An 8px conventional radius would turn that square into a circle. The square profile still resolves its corners to zero. Check the conventional rounded fallback as well as `squircle`; browser support must not change a control's recognisable shape.
 
-Use named shadows only for real elevation: low for raised controls, mid for menus and popovers, and high for dialogs and strong overlays. Motion uses named tokens, clarifies change, and never moves the page around someone who is reading.
+Use low shadows for raised controls, medium shadows for menus and popovers, and high shadows for dialogs and strong overlays. Dark keeps the five layers of the medium shadow with more contrast and a wider outer blur. Light and Night share the default shadow. Motion uses named tokens, clarifies change, and never moves the page around someone who is reading.
 
 Motion durations range from `--motion-fast` (120ms), through `--motion-base`
 (180ms) and `--motion-slow` (240ms), to `--motion-slower` (400ms). Use
@@ -267,7 +268,7 @@ Notable overrides: Legacy sets `--radius-xs` and surface separation to 1px; Estu
 | [`--surface-alt`](_core.scss) | `#f8f8f8`                | Alternate plane for recessed or framed groups; pair with a readable foreground. |
 | [`--ink`](_core.scss)         | `#1f1f1f`                | Prominent, selected or actionable content.                                      |
 | [`--on-ink`](_core.scss)      | `#ffffff`                | Foreground for ink and filled controls; themes choose a legible colour.         |
-| [`--link`](_core.scss)        | `var(--blue)`            | Standalone navigation or brand link colour; ordinary text links may inherit.    |
+| [`--link`](_core.scss)        | `var(--ink)`             | Text and navigation links use the theme ink.                                    |
 | [`--placeholder`](_core.scss) | `#1a1a1a66`              | Example or empty-state text inside fields; never replaces a label.              |
 
 ### Visual hierarchy

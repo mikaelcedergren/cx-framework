@@ -7,7 +7,123 @@
   display: flex;
   width: 100%;
   flex-direction: column;
+}
+
+@media screen {
+  :host(.cx-table-view-sticky) {
+    container-type: inline-size;
+  }
+
+  :host(.cx-table-view-sticky) .cx-table-view__controls {
+    position: sticky;
+    z-index: 5;
+    left: 0;
+    background-color: var(--surface);
+  }
+
+  // Pagination follows the last row but stays within reach on wide tables.
+  :host(.cx-table-view-sticky) .cx-table-view__footer {
+    position: sticky;
+    left: 0;
+  }
+}
+
+.cx-table-view__controls {
+  min-width: 0;
+  padding-bottom: var(--space-md);
+}
+
+.cx-table-view__summary {
+  position: relative;
+  padding-bottom: var(--space-md);
+}
+
+.cx-table-view__cards,
+.cx-table-view__strip {
+  transition: opacity var(--motion-fast) var(--ease-out) var(--motion-fast);
+
+  &[inert] {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+}
+
+.cx-table-view__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: var(--space-md);
+}
+
+.cx-table-view__metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  color: var(--opacity-high);
+  overflow-wrap: anywhere;
+
+  strong {
+    display: block;
+    margin-bottom: var(--space-xs);
+    color: var(--ink);
+    font-size: var(--font-size-title-1);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-tight);
+  }
+
+  cx-icon {
+    flex: none;
+  }
+}
+
+.cx-table-view__strip {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-block: var(--space-xs);
+}
+
+@container (27rem <= width < 44rem) {
+  .cx-table-view__cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    grid-auto-flow: row;
+    gap: var(--space-sm);
+  }
+}
+
+@mixin scrolling-cards {
+  .cx-table-view__cards {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(min(100%, 11rem), 1fr);
+    grid-auto-flow: column;
+    overflow-x: auto;
+  }
+}
+
+@container (width < 27rem) {
+  @include scrolling-cards;
+}
+
+@container (width < 10rem) {
+  .cx-table-view__metric cx-icon {
+    display: none;
+  }
+}
+
+.cx-table-view__surface--short {
+  @include scrolling-cards;
+  .cx-table-view__strip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-table-view__cards,
+  .cx-table-view__strip {
+    transition: none;
+  }
 }
 
 // Heading and the filter bar share one row while they fit.
@@ -57,11 +173,13 @@
   min-width: 0;
   align-items: center;
   justify-content: flex-end;
-  padding-top: var(--space-sm);
+  padding-top: var(--space-lg);
 }
 
 // Print the current result, without query controls or pagination chrome.
 @media print {
+  .cx-table-view__controls:not(:has(.cx-table-view__heading)),
+  .cx-table-view__summary,
   .cx-table-view__filters,
   .cx-table-view__footer,
   .cx-table-view__header:not(:has(.cx-table-view__heading)) {

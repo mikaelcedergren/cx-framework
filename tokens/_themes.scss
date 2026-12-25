@@ -99,8 +99,10 @@
   --info-opacity: var(--blue-opacity); // Quiet translucent fill carrying info meaning.
   --info-alt: var(--blue-alt); // Alternate info shade, normally the matching palette alternate.
 
-  --link: var(--blue); // Standalone navigation or brand link colour; ordinary text links may inherit.
+  --link: var(--ink); // Text and navigation links use the theme ink.
   --placeholder: #f4f7fc4d; // Example or empty-state text inside fields; never replaces a label.
+
+  --shadow-mid: 0 1px 1px #00000024, 0 2px 2px #0000001b, 0 5px 8px #00000016, 0 10px 16px #00000010, 0 20px 32px #0000000d; // Floating elevation for menus and popovers over dark surfaces.
 }
 
 /* Night */
@@ -198,7 +200,7 @@
   --info-opacity: var(--blue-opacity); // Quiet translucent fill carrying info meaning.
   --info-alt: var(--blue-alt); // Alternate info shade, normally the matching palette alternate.
 
-  --link: var(--blue); // Standalone navigation or brand link colour; ordinary text links may inherit.
+  --link: var(--ink); // Text and navigation links use the theme ink.
   --placeholder: #f4f7fc4d; // Example or empty-state text inside fields; never replaces a label.
 }
 
@@ -303,7 +305,7 @@
   --info-opacity: var(--blue-opacity); // Quiet translucent fill carrying info meaning.
   --info-alt: var(--blue-alt); // Alternate info shade, normally the matching palette alternate.
 
-  --link: var(--tangerine); // Standalone navigation or brand link colour; ordinary text links may inherit.
+  --link: var(--ink); // Text and navigation links use the theme ink.
   --placeholder: #ffffff8c; // Example or empty-state text inside fields; never replaces a label.
 
   /* Shape, boundaries and depth */
@@ -412,7 +414,7 @@
   --info-opacity: var(--blue-opacity); // Quiet translucent fill carrying info meaning.
   --info-alt: var(--blue-alt); // Alternate info shade, normally the matching palette alternate.
 
-  --link: var(--blue); // Standalone navigation or brand link colour; ordinary text links may inherit.
+  --link: var(--ink); // Text and navigation links use the theme ink.
   --placeholder: #000000a8; // Example or empty-state text inside fields; never replaces a label.
 }
 
@@ -511,7 +513,7 @@
   --info-opacity: var(--blue-opacity); // Quiet translucent fill carrying info meaning.
   --info-alt: var(--blue-alt); // Alternate info shade, normally the matching palette alternate.
 
-  --link: var(--ink); // Standalone navigation or brand link colour; ordinary text links may inherit.
+  --link: var(--ink); // Text and navigation links use the theme ink.
   --placeholder: #00000080; // Example or empty-state text inside fields; never replaces a label.
 }
 
@@ -590,7 +592,7 @@
   --opacity-darken: #0000000f; // Subtle shading layered over an existing surface.
   --placeholder: #506776; // Example or empty-state text inside fields; never replaces a label.
   --overlay-backdrop: #0c2939b3; // Dims the underlying screen while an overlay holds attention.
-  --link: var(--ink); // Standalone navigation or brand link colour; ordinary text links may inherit.
+  --link: var(--ink); // Text and navigation links use the theme ink.
 
   /* Shape, boundaries and depth */
 

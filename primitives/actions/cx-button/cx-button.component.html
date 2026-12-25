@@ -9,6 +9,9 @@
     [class.cx-button--success]="isSuccess"
     [class.cx-button--warning]="isWarning"
     [class.cx-button--danger]="isDanger"
+    [class.cx-button--stacked]="layout === 'stacked'"
+    [class.cx-button--link]="variant === 'link'"
+    [class.cx-button--subtle]="variant === 'subtle' && !isTransparent"
     [class.cx-button--transparent]="isTransparent"
     [class.cx-button--icon]="isIconOnly"
     [class.cx-button--small]="size === 'small'"
@@ -36,6 +39,9 @@
     [class.cx-button--success]="isSuccess"
     [class.cx-button--warning]="isWarning"
     [class.cx-button--danger]="isDanger"
+    [class.cx-button--stacked]="layout === 'stacked'"
+    [class.cx-button--link]="variant === 'link'"
+    [class.cx-button--subtle]="variant === 'subtle' && !isTransparent"
     [class.cx-button--transparent]="isTransparent"
     [class.cx-button--icon]="isIconOnly"
     [class.cx-button--small]="size === 'small'"
@@ -58,8 +64,8 @@
     [class.cx-button__content--hidden]="showSpinner$()"
     [attr.aria-hidden]="showSpinner$() ? 'true' : null"
   >
-    @if (icon; as iconName) {
-      <cx-icon class="cx-button__icon" [icon]="iconName" [size]="size === 'small' ? 12 : size === 'large' ? 18 : 16" />
+    @if (leadingIcon; as iconName) {
+      <cx-icon class="cx-button__icon" [icon]="iconName" [size]="leadingIconSize" />
     }
     @if (visibleText) {
       <span class="cx-button__label">{{ visibleText }}</span>
@@ -67,7 +73,7 @@
     @if (hasShortcut) {
       <cx-shortcut-key class="cx-button__shortcut" [parts]="normalizedShortcutParts" aria-hidden="true" />
     }
-    @if (appendIcon; as iconName) {
+    @if ((layout === 'inline' || icon) && appendIcon; as iconName) {
       <cx-icon class="cx-button__icon" [icon]="iconName" [size]="size === 'small' ? 12 : size === 'large' ? 18 : 16" />
     }
   </span>

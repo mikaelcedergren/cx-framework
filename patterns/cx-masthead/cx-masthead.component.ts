@@ -96,7 +96,8 @@ let nextPanelId = 0;
   // the built-in brand. Every selector belongs to the masthead, including its portal.
   encapsulation: ViewEncapsulation.None,
   host: {
-    "[class.cx-masthead-host--sticky]": "sticky || frostOnScroll",
+    "[class.cx-masthead-host--sticky]":
+      "sticky || frostOnScroll || chapterNavigation",
     "[class.cx-masthead-host--overlay]": "overlay",
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -124,6 +125,9 @@ export class CxMastheadComponent implements OnDestroy {
   private brandMutationObserver?: MutationObserver;
   private readonly fontListener = () => this.syncBrandFit();
   private scrollTarget?: HTMLElement | Document;
+  protected readonly chapterId = signal<string | undefined>(undefined);
+  protected readonly chapterHeight = signal(0);
+  private chapterResize?: ResizeObserver;
   protected readonly headerHeight = signal(0);
   protected readonly scrolled = signal(false);
   private readonly scrollListener = () => {
@@ -133,6 +137,27 @@ export class CxMastheadComponent implements OnDestroy {
         ? (this.document.scrollingElement?.scrollTop ?? 0)
         : ((target as HTMLElement | undefined)?.scrollTop ?? 0);
     this.scrolled.set(top > 0);
+    if (!target || !this.chapterNavigation) return;
+    const frame =
+      target === this.document
+        ? this.document.documentElement
+        : (target as HTMLElement);
+    const height = frame.clientHeight;
+    this.chapterHeight.set(height);
+    const origin =
+      target === this.document ? 0 : frame.getBoundingClientRect().top;
+    const atEnd = top > 0 && top + height >= frame.scrollHeight - 1;
+    let active: string | undefined;
+    for (const item of this.items) {
+      if (item.disabled) continue;
+      const section = this.document.getElementById(item.id);
+      if (!section?.getClientRects().length) continue;
+      active ??= item.id;
+      if (atEnd || section.getBoundingClientRect().top <= origin + height / 3) {
+        active = item.id;
+      }
+    }
+    this.chapterId.set(active);
   };
   private focusPending = false;
   private readonly focusListener = () => this.keepFocusInside();
@@ -211,6 +236,7 @@ export class CxMastheadComponent implements OnDestroy {
     this.finishClose();
     this.resizeObserver?.disconnect();
     this.brandResizeObserver?.disconnect();
+    this.chapterResize?.disconnect();
     this.brandMutationObserver?.disconnect();
     this.document.fonts?.removeEventListener("loadingdone", this.fontListener);
     this.scrollTarget?.removeEventListener("scroll", this.scrollListener);
@@ -218,7 +244,10 @@ export class CxMastheadComponent implements OnDestroy {
 
   private syncScrollTarget(): void {
     let target: HTMLElement | Document | undefined;
-    if (this.frostOnScroll && this.host.nativeElement.getClientRects().length) {
+    if (
+      (this.frostOnScroll || this.chapterNavigation) &&
+      this.host.nativeElement.getClientRects().length
+    ) {
       target = this.document;
       for (
         let parent = this.host.nativeElement.parentElement;
@@ -236,6 +265,34 @@ export class CxMastheadComponent implements OnDestroy {
           break;
         }
       }
+    }
+    if (
+      this.chapterNavigation &&
+      this.items.some((item) => !item.href?.endsWith("#" + item.id))
+    ) {
+      throw new Error(
+        "[cx-masthead] chapterNavigation needs same-page hrefs ending in each item's #id.",
+      );
+    }
+    if (
+      this.chapterResize &&
+      (target !== this.scrollTarget || !this.chapterNavigation)
+    ) {
+      this.chapterResize.disconnect();
+      this.chapterResize = undefined;
+    }
+    if (
+      target &&
+      this.chapterNavigation &&
+      !this.chapterResize &&
+      typeof ResizeObserver !== "undefined"
+    ) {
+      this.chapterResize = new ResizeObserver(this.scrollListener);
+      this.chapterResize.observe(
+        target === this.document
+          ? this.document.documentElement
+          : (target as HTMLElement),
+      );
     }
     if (target !== this.scrollTarget) {
       this.scrollTarget?.removeEventListener("scroll", this.scrollListener);
@@ -425,6 +482,17 @@ export class CxMastheadComponent implements OnDestroy {
   /** Pins the masthead, transparent at the scroll origin and frosted after scrolling. */
   @Input({ transform: booleanAttribute }) frostOnScroll = false;
   /** Optional toggle label override; otherwise announces Open menu or Close menu. */
+  /** Place same-page links beside the reading area. The compact drawer stays available. */
+  @Input({ transform: booleanAttribute }) chapterNavigation = false;
+
+  protected currentLink(item: CxMastheadItem): "location" | "page" | null {
+    if (item.disabled) return null;
+    if (this.chapterNavigation && !this.menuGroups.length) {
+      return item.id === this.chapterId() ? "location" : null;
+    }
+    return item.active ? "page" : null;
+  }
+
   @Input() menuAriaLabel: string | undefined;
 
   /** Emits when a navigation item is activated. */

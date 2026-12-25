@@ -121,6 +121,17 @@
   background: var(--success-alt);
 }
 
+@each $mood in primary, accent, info, success, warning, danger {
+  .cx-button--subtle.cx-button--#{$mood} {
+    color: var(--#{$mood});
+    background: var(--#{$mood}-opacity);
+
+    &:is(:hover, .cx-button--hover):not(.cx-button--disabled):not(.cx-button--loading) {
+      background: color-mix(in srgb, var(--#{$mood}-opacity) 88%, currentColor);
+    }
+  }
+}
+
 .cx-button--transparent {
   background: transparent;
   color: var(--ink);
@@ -262,6 +273,43 @@
 
 .cx-button--large .cx-button__content {
   gap: var(--space-md);
+}
+
+.cx-button--stacked {
+  min-width: calc(var(--controller-size) + var(--space-md));
+  padding: var(--space-sm);
+  font-size: var(--font-size-body-xs);
+
+  .cx-button__content {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .cx-button__shortcut {
+    margin-left: 0;
+  }
+
+  &.cx-button--small {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  &.cx-button--large {
+    padding: var(--space-md);
+    font-size: var(--font-size-body);
+  }
+}
+
+.cx-button.cx-button--link {
+  padding: 0;
+  min-height: var(--controller-size-small);
+  text-decoration: underline;
+  text-underline-offset: var(--space-2xs);
+  color: var(--link);
+
+  &:is(:hover, .cx-button--hover):not(.cx-button--disabled):not(.cx-button--loading) {
+    background: transparent;
+    text-decoration-thickness: 2px;
+  }
 }
 
 .cx-button__icon {

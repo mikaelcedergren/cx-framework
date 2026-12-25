@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from "@angular/core";
+import { booleanAttribute, ChangeDetectionStrategy, Component, Input } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 
 export type CxSidebarLayoutPlacement = "start" | "end";
@@ -10,12 +10,19 @@ export type CxSidebarLayoutMobilePlacement = "before" | "after";
   host: {
     "[attr.data-placement]": "placement",
     "[attr.data-mobile-placement]": "mobilePlacement",
+    "[attr.data-fit-content]": "fitContent",
+    "[attr.data-divider]": "divider",
   },
   templateUrl: "./cx-sidebar-layout.component.html",
   styleUrl: "./cx-sidebar-layout.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CxSidebarLayoutComponent {
+  /** Size the wide sidebar to its contents within the layout's bounds. */
+  @Input({ transform: booleanAttribute }) fitContent = false;
+  /** Show the separator between the two regions in either orientation. */
+  @Input({ transform: booleanAttribute }) divider = true;
+
   private placementValue: CxSidebarLayoutPlacement = "end";
   private mobilePlacementValue: CxSidebarLayoutMobilePlacement = "before";
 

@@ -214,7 +214,6 @@ export declare class CxExplorerComponent implements OnDestroy {
     private focusPickerSearch;
     protected onPickerIcon(item: CxExplorerItem, icon: CxIconName): void;
     protected onCreateItem(folder: CxExplorerFolder): void;
-    private findItem;
     private setExpandedFolder;
     private reconcileExpandedFolder;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxExplorerComponent, never>;

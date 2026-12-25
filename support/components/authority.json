@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "entrypoint": "@mikaelcedergren/cx-framework",
   "componentCount": 142,
-  "catalogSha256": "329c74849a9e60da3a7d3ec296e0705e9260ea8f976e953f9a018cbd73a94c15",
+  "catalogSha256": "570f606425c64fe7814c66cd17a66b76439cfaab9bb561e5d7ee33f39ecc27d1",
   "components": [
     {
       "name": "cx-account-control",
@@ -80,7 +80,7 @@
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "e240d2f0ee8965266e0844e9162347bb03ddd5bc12977b15b47f255af3fa06bf"
+            "sha256": "e01fa7a7aba49b3924ab401039380ee3e3cebfdffb8b9aa1673644255371d985"
           }
         ]
       }
@@ -240,17 +240,17 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "4fcf0d0d5dea1a5073ada6b17e7c9d7712d2ee735313287289b732309f9e649a"
+          "sha256": "0c60d5772af212d8d5946775098d01d5aee522be07698f20a3cf6024bde05e7f"
         },
         "template": {
           "kind": "external",
-          "sha256": "ee31d8776157df40705c12ad74a075ff9da2ead5ae013c6de242883bcf281e8f"
+          "sha256": "28edf0798c02ee40680c15d2623036facd29355adeb846ea776d6e05d231f57d"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "b4a0cf95e7ae65a016820b087a41e4f1b35b275984aca1e1b49070c25fef6bbb"
+            "sha256": "d534565686ba9ec23062d7a9237f4f7c34228a182e73a941e75f0a48e86d89c9"
           }
         ]
       }
@@ -935,11 +935,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "36f61c593363a69f572582ed701cf46c12591ecbc495cc2274fcd7601d639d2b"
+          "sha256": "5c9d76164d40f61f4bf5ab509641fb6fb9e6a5b8e3177de6da0ae407086ae888"
         },
         "template": {
           "kind": "external",
-          "sha256": "5d8846fd99cc58e7088154b8730381fad7027f46b2e1431a95cd8ac3c37b173a"
+          "sha256": "38bd6ea032fd72b92b3737cc1a9f9a8d329620df91dfec6ee4cf7fcf6a76a439"
         },
         "styles": [
           {
@@ -1039,11 +1039,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "f4aa5f59f166893b54a351b5c5e4b005375434a37d1e9abae09b9abfcc5adb4f"
+          "sha256": "2bf5a6cb22ba568a38fb37bc2ab406671368923670508837c69d04e9c35469ad"
         },
         "template": {
           "kind": "external",
-          "sha256": "7ba7b4fd94e609c445bccd4cca14badfe94cba5c61854108750fb77ca8189482"
+          "sha256": "b8bd936d1ffcdfc6539b24d68ad45cb8f7c02985930de8468696d8a8c3c3b440"
         },
         "styles": [
           {
@@ -1314,6 +1314,15 @@
             "source": "decorator"
           },
           {
+            "binding": "layout",
+            "member": "layout",
+            "type": "'inline' | 'stacked'",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'inline'",
+            "source": "decorator"
+          },
+          {
             "binding": "loading",
             "member": "loading",
             "type": "boolean",
@@ -1384,6 +1393,15 @@
             "transform": null,
             "defaultValue": "'button'",
             "source": "decorator"
+          },
+          {
+            "binding": "variant",
+            "member": "variant",
+            "type": "'default' | 'subtle' | 'link'",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'default'",
+            "source": "decorator"
           }
         ],
         "outputs": [
@@ -1398,17 +1416,17 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "5e5303a1933204b5618bff9d8d745d478a4a7039e00ed584ccebdc5285f83788"
+          "sha256": "ba0efeddcb61bb3bc3dcf6d7c55294e22bb6f49689d8d91010f507a076c0d66a"
         },
         "template": {
           "kind": "external",
-          "sha256": "7f277162df406051095d2f73e925503e699bc05f389f9f3117c2f2322a9f6b30"
+          "sha256": "d80bb09a8d84c909f3a8196ed2cf809299757eb7e1be20075398753ee58141d1"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "2bbb55b91d094cc3f903a10cc7942834c797b28a7357f8bd41487ccb548c133c"
+            "sha256": "eb7f409a18aa10eaa3e65d97ad12d94c308a862c77b1298270c511b6f16f2596"
           }
         ]
       }
@@ -1882,11 +1900,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "a52812b3cbe6fb60ad6d22ebc46145968c41485a83f2b4fe406e332e673f0c77"
+          "sha256": "542daa79b7c181e49c899d2bb1227ea92a2d175ecd3cab33f4de7cdf76787746"
         },
         "template": {
           "kind": "external",
-          "sha256": "c6ce16c4438e10d50a2db6dacb15c10f1f4ad2fbdc34d2c9e12655d5b514128c"
+          "sha256": "ae45f1df6a9f61b76723d61f6f9ebeacd6cd5b862166454a3b81244650d5f931"
         },
         "styles": [
           {
@@ -2665,6 +2683,15 @@
             "source": "decorator"
           },
           {
+            "binding": "confirmDisabled",
+            "member": "confirmDisabled",
+            "type": "boolean",
+            "required": false,
+            "transform": null,
+            "defaultValue": "false",
+            "source": "decorator"
+          },
+          {
             "binding": "confirmText",
             "member": "confirmText",
             "type": "string",
@@ -2706,7 +2733,16 @@
             "type": "CxContextDialogMood",
             "required": false,
             "transform": null,
-            "defaultValue": "'default'",
+            "defaultValue": "'primary'",
+            "source": "decorator"
+          },
+          {
+            "binding": "placement",
+            "member": "placement",
+            "type": "CxContextDialogPlacement",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'inline'",
             "source": "decorator"
           }
         ],
@@ -2725,20 +2761,25 @@
           }
         ]
       },
-      "contentProjection": [],
+      "contentProjection": [
+        {
+          "ordinal": 1,
+          "selector": "[body]"
+        }
+      ],
       "evidence": {
         "source": {
-          "sha256": "86dcf8c4904836b3304f62eefc651d0f3da913bb59431573d7872aa02b085599"
+          "sha256": "129ee8235646c29924dc9e96c3de0805fd6da655cb9f26bd7d65120fe8d5feb4"
         },
         "template": {
           "kind": "external",
-          "sha256": "ee4791a8867b3e293f5650f9e2a665caa2adcb766fb4f508f9b2071b7e53c45e"
+          "sha256": "2937e220d1a2651f56dec08d247edab09ce57177e714b45a7e111ed57705f1ba"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "7be924abd41eaeaf9dd9baf697222aa50abb699657f5aea41d7066cba7488eef"
+            "sha256": "b274643e965b3ddfaa4ab8f2e10a3ceedf5c3c06280e63b9afc2f4c05db58176"
           }
         ]
       }
@@ -3602,7 +3643,7 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "44c485ffee02d0425793ec0300eff4ac77060969e13ae2c5c3dba08ce71bbee1"
+          "sha256": "73da7ffe422edeefc8940ca18a4396be7b4a6cc2337397500542cf329b876af2"
         },
         "template": {
           "kind": "external",
@@ -4931,7 +4972,7 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "a040c2e3a9a9fa67e8673d5999ec1cfac76bbd95a5154799e41b706065bb8df4"
+          "sha256": "d57555b2838b76436980e7f90f6c0c92044e4b69d4331d083ec12126f40bfa9a"
         },
         "template": {
           "kind": "external",
@@ -5700,11 +5741,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "7ce05582eef787b2bb508a02ed7dc675caabdf702b172844390e7325bcbad63d"
+          "sha256": "8447ca27054ffa7d2d65b68202e34fcd7f40b4cb480df81ca598751776068eb6"
         },
         "template": {
           "kind": "external",
-          "sha256": "a9a8263126b4867f2f6e19fd7c516fa4b434f379b9e186cea40a9abe01bee586"
+          "sha256": "f7fb0dda2bde828a0f9170a13fb4cb837af281f8fc9753b03059a1bedb25d660"
         },
         "styles": [
           {
@@ -5845,6 +5886,15 @@
             "source": "decorator"
           },
           {
+            "binding": "fullHeight",
+            "member": "fullHeight",
+            "type": "boolean",
+            "required": false,
+            "transform": "booleanAttribute",
+            "defaultValue": "false",
+            "source": "decorator"
+          },
+          {
             "binding": "heading",
             "member": "heading",
             "type": "string",
@@ -5908,6 +5958,15 @@
             "source": "decorator"
           },
           {
+            "binding": "parallaxStrength",
+            "member": "parallaxStrength",
+            "type": "CxParallaxStrength",
+            "required": false,
+            "transform": null,
+            "defaultValue": null,
+            "source": "decorator"
+          },
+          {
             "binding": "underMasthead",
             "member": "underMasthead",
             "type": "boolean",
@@ -5956,17 +6015,17 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "cb6c212ffb508e76d9f94f2c7d24c0e81a26c839ec6f37e472ba0858d8645cd9"
+          "sha256": "29849bba730f66c9e7e636cc16904cfd9805e05c1cc3a2e409c1b4083d802654"
         },
         "template": {
           "kind": "external",
-          "sha256": "1e2a1b46c1b13eec65f3340777d4dbb955ca716099714af730b9e6ec1e12435a"
+          "sha256": "f6bcdbff10892f09303e9f6a77a2acec8c3bb0c4e685ce3b04bc6e89a38323d6"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "b11de0f08c2c51e4fe45ccb84b40f91a12d1215ec672291519268d557fa86250"
+            "sha256": "be2ae096d8f1e031f1de19bcec027b5199c7ac877ca17103d1e6eaf6326d16dd"
           }
         ]
       }
@@ -6222,17 +6281,17 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "e532009394f92866922106c225006818e45993404c2c8c0e863feeadbc26f997"
+          "sha256": "1e69b29a3f1f548ac1121b2ff4c932cd2c3be6d94badc457335d5dcf2fe96e26"
         },
         "template": {
           "kind": "external",
-          "sha256": "49eb680e06cbc2e9442b9ee3675c5d4b726341311192da29a5d69058e6eb2bfe"
+          "sha256": "7ba20f33b405235f81a5b4fbb0a3d5f7cb25db4a9de29c3652cdcc8d34422dc7"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "880722ec7b2a301eecfc83a67ea3bd50fd646a7996e386875209dbb1bd2d8a93"
+            "sha256": "694a3151bb2662241f2d0f403f4c9dcbbf1132628b52cd8df781c84db1b3a04e"
           }
         ]
       }
@@ -7605,11 +7664,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "0e7df5fc2aa20c7e8f8b6f1611fdfe32182dabff208cfb4ceb7aa77d5e4ab8ac"
+          "sha256": "6a9c7ec11f993b181f18b8a78e47c9882b4f1960aee6acc3c9973f94497a41f3"
         },
         "template": {
           "kind": "external",
-          "sha256": "918dff0835b7cb3fd785df3c9a22389b861b54f5c74e9d05e9b5b524e56d85dd"
+          "sha256": "c281453e5cfafdf1b4abdfe7ef6c4541886e1e2a3eb216a39d3d6b22ee6d9c4c"
         },
         "styles": [
           {
@@ -7858,6 +7917,15 @@
         "symbol": "CxMastheadComponent",
         "inputs": [
           {
+            "binding": "chapterNavigation",
+            "member": "chapterNavigation",
+            "type": "boolean",
+            "required": false,
+            "transform": "booleanAttribute",
+            "defaultValue": "false",
+            "source": "decorator"
+          },
+          {
             "binding": "frostOnScroll",
             "member": "frostOnScroll",
             "type": "boolean",
@@ -7982,17 +8050,17 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "a588bc25f0a6e30f297869c57e176cfb9e58aa033b04539006c04c25e60ab144"
+          "sha256": "338de90b79007896f6e6d9e8b2d840f1ca9c17555ea028c16903105b9d64becf"
         },
         "template": {
           "kind": "external",
-          "sha256": "780d69669d09f50133d94a40763af391ab3ddd591243f656d9fcea65eecef96e"
+          "sha256": "6e2ab645232006c0981d2ad50f944ce0cdaa5a94ada4d7d23b4827c2d14a3feb"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "0d75cc4e2c208a2e58c5b9cf4cfad4b1b7db598d2fe930211eee7a1bac07b036"
+            "sha256": "93a30f193a8bc8df4caf43491ceb3ddd541a3a1cdfb4249d22d58a01b98952f7"
           }
         ]
       }
@@ -8926,11 +8994,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "7217e7d8e26bc66abc41f2dd1ed0b19cb7514d546fb9f18a40eb0ec177e4efe5"
+          "sha256": "f77c0c91f658d14c473da8c3fa1cb52c96ab98ed56720af0dead30272f4d0f86"
         },
         "template": {
           "kind": "external",
-          "sha256": "388f4f35b578b274c22b2dc3afd441a7f3191ef15424bdf43f6e47d48586c0f5"
+          "sha256": "5041f36daeb43cfb8513887a7a836628ce7e101780df2872b6ea632260c338d3"
         },
         "styles": [
           {
@@ -9090,6 +9158,15 @@
             "transform": "booleanAttribute",
             "defaultValue": "false",
             "source": "signal"
+          },
+          {
+            "binding": "cxParallaxStrength",
+            "member": "cxParallaxStrength",
+            "type": "CxParallaxStrength",
+            "required": false,
+            "transform": null,
+            "defaultValue": "\"default\"",
+            "source": "signal"
           }
         ],
         "outputs": []
@@ -9097,7 +9174,7 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "8e7e4bc9bb1333f236508dfa73092905b43e454230457b8cf8f43150a9dfd262"
+          "sha256": "dad568d1032e8f869f15a1319883a5086f66b850d97e368b2365a0cb8f589f03"
         },
         "template": {
           "kind": "none",
@@ -9666,7 +9743,7 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "7271c4de6e628f3c75cdbd7b5a71a6d32707f9ed84ae8bce9644eccf2dadbcf6"
+          "sha256": "2d414195b775457f1e5d528d4e675588e1498446f26523e47d2f46a464190ace"
         },
         "template": {
           "kind": "external",
@@ -10412,17 +10489,17 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "d6f52567c15223050a8f3d32e1a3d3ee3a506013de5db3092312ecf4d4eb20b0"
+          "sha256": "0cb6719c218625e27b0dd145bea6320b3e85a7f34f5214c75f447a3ad7b72c44"
         },
         "template": {
           "kind": "external",
-          "sha256": "de1b4ccc372514d21ab8ae7507b43a67feb8ea7a8b986bd1031703f2a0419a44"
+          "sha256": "a50accc66f88d6881467d0396748df2dbe34eaf5f5a0a59eefb397a66450e56b"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "928486739314700528375db26c5d7c872e5984e30bfe18cb6da5a4788168e38e"
+            "sha256": "0b35276eb1c5c0831092ada7c7d5721b1914d41588e29c4b279c9e40fd300122"
           }
         ]
       }
@@ -11251,7 +11328,7 @@
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "c6f63aa1b948a74d407d7393312ee169a7ae93bc1dc9b53999e8e215bccaf717"
+            "sha256": "b6b7fbd038b63d4de377ab2ede124ec31e7937c2df8e9b74f51c7c529850022f"
           }
         ]
       }
@@ -11267,6 +11344,24 @@
       "publicApi": {
         "symbol": "CxSidebarLayoutComponent",
         "inputs": [
+          {
+            "binding": "divider",
+            "member": "divider",
+            "type": "boolean",
+            "required": false,
+            "transform": "booleanAttribute",
+            "defaultValue": "true",
+            "source": "decorator"
+          },
+          {
+            "binding": "fitContent",
+            "member": "fitContent",
+            "type": "boolean",
+            "required": false,
+            "transform": "booleanAttribute",
+            "defaultValue": "false",
+            "source": "decorator"
+          },
           {
             "binding": "mobilePlacement",
             "member": "mobilePlacement",
@@ -11300,7 +11395,7 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "981a1e9c979b6e40ef3a7c2b3d305f1d07c08f27809ec66c3b8219b54f9a3c2d"
+          "sha256": "be5ede7b3d01f767dd46bd79796a1b3452b8aea4453fd75585e77075276b408b"
         },
         "template": {
           "kind": "external",
@@ -11310,7 +11405,7 @@
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "b7e25b48f00dbb7bb502671b05cb2104978321f0cc2519c020662949e7e795bd"
+            "sha256": "b7b0df3851457d153d1943a09a9841e4aa90fad31d4cc1a38aeeebd1d3049f01"
           }
         ]
       }
@@ -12218,7 +12313,7 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "6166254c92b95e2325b525094dc9d5285d07ba01e970e46bc5b7822ebd39cb3b"
+          "sha256": "ab2c3bbd31bf3605949f08cb0ad67546a2cad02cea66dfda4e3e93e909e6b1eb"
         },
         "template": {
           "kind": "external",
@@ -12270,6 +12365,15 @@
             "transform": null,
             "defaultValue": "'Status'",
             "source": "decorator"
+          },
+          {
+            "binding": "variant",
+            "member": "variant",
+            "type": "CxStatusTagVariant",
+            "required": false,
+            "transform": null,
+            "defaultValue": "'default'",
+            "source": "decorator"
           }
         ],
         "outputs": []
@@ -12277,17 +12381,17 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "a192a329494cec5ff7aeb370672b8f9a9a846b076812b69a254dd4521d241afd"
+          "sha256": "0961448ef9507299b6adc34e366874c2dfe6b533221c0571ce6bb26879009924"
         },
         "template": {
           "kind": "external",
-          "sha256": "9a03b145014983a9ae695b664b8c7f96c1e2ea82080dd85637d466f896e05fd0"
+          "sha256": "41be2249627d3bdadaab15045224441d9ed8b6c932c92ecee2de4b4e9bc87c49"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "78964c6cdf368195530f7d21e09c2fd069879832d873920e16d35a2bfbd4a1ab"
+            "sha256": "7f2586ae8571e154855dd5ae585c5804c29e9e96e780979b21b9ad6898f3874a"
           }
         ]
       }
@@ -12355,7 +12459,7 @@
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "2d7eaf5869c1d193569d14f0e01edd2bc84e4e88d426f88c6568dc9f8e583e80"
+            "sha256": "0ca5c14130284726778ade706db088f6314d9ae9887d3eeca894d98f2bc5b318"
           }
         ]
       }
@@ -12692,6 +12796,15 @@
             "source": "decorator"
           },
           {
+            "binding": "scrollInParent",
+            "member": "scrollInParent",
+            "type": "boolean",
+            "required": false,
+            "transform": null,
+            "defaultValue": "false",
+            "source": "decorator"
+          },
+          {
             "binding": "selectedRowIds",
             "member": "selectedRowIds",
             "type": "string[] | undefined",
@@ -12743,6 +12856,15 @@
             "required": false,
             "transform": null,
             "defaultValue": "false",
+            "source": "decorator"
+          },
+          {
+            "binding": "stickyHeaderOffset",
+            "member": "stickyHeaderOffset",
+            "type": "number",
+            "required": false,
+            "transform": null,
+            "defaultValue": "0",
             "source": "decorator"
           },
           {
@@ -12845,17 +12967,17 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "01b8c989eec120d89f0bd3dfc5391236a1b925abb74dd7f84bba828f43d1914e"
+          "sha256": "94bbf70baadfc0f9375fa891268aea37c85f950c91539239fb10cc689b5da5e1"
         },
         "template": {
           "kind": "external",
-          "sha256": "fe5652c701cb6730694d78e1948f8ce0d8f60ea4f28e5261862d1942c4f3e37c"
+          "sha256": "cde5fe6f136a81defa0113c616875c596cb3f2802eb5d3c3b3a03b7d07087e9a"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "afdeb1ef06d5cd8735a8e2308d7cb0109fbe941535c1c93328c07b926467b619"
+            "sha256": "d7d78829ea020bae1632ec45ea87173df42fd5f2a366f655890f71e556408f33"
           }
         ]
       }
@@ -13303,12 +13425,39 @@
             "source": "decorator"
           },
           {
+            "binding": "stickyAbove",
+            "member": "stickyAbove",
+            "type": "HTMLElement",
+            "required": false,
+            "transform": null,
+            "defaultValue": null,
+            "source": "signal"
+          },
+          {
+            "binding": "stickyFilterBar",
+            "member": "stickyFilterBar",
+            "type": "boolean",
+            "required": false,
+            "transform": null,
+            "defaultValue": "false",
+            "source": "signal"
+          },
+          {
             "binding": "stickyHeader",
             "member": "stickyHeader",
             "type": "boolean",
             "required": false,
             "transform": null,
             "defaultValue": "false",
+            "source": "decorator"
+          },
+          {
+            "binding": "summaryItems",
+            "member": "summaryItems",
+            "type": "readonly CxTableViewSummaryItem[]",
+            "required": false,
+            "transform": null,
+            "defaultValue": "[]",
             "source": "decorator"
           },
           {
@@ -13533,6 +13682,12 @@
             "source": "decorator"
           },
           {
+            "binding": "summarySelect",
+            "member": "summarySelect",
+            "type": "string",
+            "source": "decorator"
+          },
+          {
             "binding": "thenByChange",
             "member": "thenByChange",
             "type": "string | undefined",
@@ -13564,17 +13719,17 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "7a18101ab032b7c6ab8ace056f98b15eb01ab673f653242f7134796ee1d57460"
+          "sha256": "a9262ae4f22e8125258c5a9d860036b005398bd5540df9e340cd8c017253fb6b"
         },
         "template": {
           "kind": "external",
-          "sha256": "559c1f160057561f0594b257d5d45205b8bed683894d52283b799828c1734944"
+          "sha256": "64d307990ed0bcbb3a140ba0afe948c4ea6d9a0e61392a27612ed2454ea4067d"
         },
         "styles": [
           {
             "ordinal": 1,
             "kind": "external",
-            "sha256": "9daefce6460adb49cd1e5768d65344173c2bb3aac2bd740c36439a9f43416893"
+            "sha256": "1fc91ac6d6a8530d96b1e428d57bfa410c420b924a713414dd3ba8aa66e4d6d5"
           }
         ]
       }
@@ -13666,7 +13821,7 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "1da2db19b332d88a2fdbf7fb2dffe415ad221ab8327ffc69aa6f33c00571a2c0"
+          "sha256": "57069509f3ec8690c1f1ebad13de5fe581034a2c0bb2000a96f5c6b2d4dd97b2"
         },
         "template": {
           "kind": "external",
@@ -13975,7 +14130,7 @@
       "contentProjection": [],
       "evidence": {
         "source": {
-          "sha256": "51a59a5d8af775cd81505d63fbddc3d7afdcc897d58e2a5b2310b88ac6377b8b"
+          "sha256": "a9e238694a0e40c085d8b14344e216435fdc3ff867e6eab40701d2e1ecbeba24"
         },
         "template": {
           "kind": "external",
@@ -15994,11 +16149,11 @@
       ],
       "evidence": {
         "source": {
-          "sha256": "69f974d2c9b46092b6000181a55f4489be110b1fad7962e50ed0382bf21efeaf"
+          "sha256": "a72e238de5111f0ec880ff5f8d59793c67a0735a360898dce8f427d6bd79f94f"
         },
         "template": {
           "kind": "external",
-          "sha256": "cacb1c8fb94091fc7d9ef5fc8e81f53f1bb06116ae342aac362483dc6c9dafa4"
+          "sha256": "80a376f1f111b89176a9688288ee3f320b793822fa7e58b0d65cd62f0825975f"
         },
         "styles": [
           {

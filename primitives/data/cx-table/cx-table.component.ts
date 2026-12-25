@@ -20,6 +20,7 @@ import {
 } from '@angular/core';
 import { type CxIconName } from '../../../icons/manifest';
 import { CxMenuComponent, CxMenuTriggerDirective, type CxMenuItem } from '../../overlay/cx-menu';
+import { CxOverlayStateService } from '../../overlay/overlay-state';
 import { CxPopoverComponent } from '../../overlay/cx-popover';
 import { CxOptionComponent } from '../../overlay/cx-option';
 import { CxTooltipDirective } from '../../overlay/cx-tooltip';
@@ -27,6 +28,7 @@ import {
   measureCxFloatingSurface,
   type CxFloatingSurfacePlacement,
 } from '../../overlay/floating-surface';
+import type { CxButtonMood } from '../../actions/cx-button';
 import { CxIconButtonComponent } from '../../actions/cx-icon-button';
 import {
   CxSeverityTagComponent,
@@ -171,6 +173,8 @@ export interface CxTableRow {
   kind?: CxTableRowKind;
   cells: Record<string, CxTableCell | undefined>;
   menuItems?: CxMenuItem[];
+  /** Show matching, icon-bearing menu commands beside the row menu, in menu order. */
+  quickActions?: Readonly<Record<string, CxButtonMood>>;
 }
 
 export interface CxTableStateMessage {
@@ -317,6 +321,7 @@ function hasSerializableFilterValue(value: CxColumnFilterValue): boolean {
 export class CxTableComponent implements OnDestroy {
   private static instanceCounter = 0;
 
+  protected readonly overlays = inject(CxOverlayStateService);
   private readonly injector = inject(Injector);
   private readonly instanceId = ++CxTableComponent.instanceCounter;
   protected readonly columnHeaderDialogId = `cx-table-${this.instanceId}-column-dialog`;
@@ -406,6 +411,9 @@ export class CxTableComponent implements OnDestroy {
   @Input() columnsResizable = true;
   @Input() columnsReorderable = true;
   @Input() stickyHeader = false;
+  /** Delegate both axes to a containing scroll region so pinned cells share its viewport. */
+  @Input() scrollInParent = false;
+  @Input() stickyHeaderOffset = 0;
   @Input() zebra = false;
   @Input() loading = false;
   @Input() showRowActions = true;
@@ -586,6 +594,28 @@ export class CxTableComponent implements OnDestroy {
   protected readonly hasRowMenus$ = computed(() =>
     this.rowsState().some((row) => (row.menuItems?.length ?? 0) > 0),
   );
+  protected readonly quickActions$ = computed(() => {
+    const actions = new Map<string, (CxMenuItem & { prependIcon: CxIconName; mood: CxButtonMood })[]>();
+    for (const { id, menuItems, quickActions } of this.rowsState()) {
+      if (!quickActions || !menuItems) continue;
+      actions.set(id, menuItems.flatMap((item) => {
+        if (!Object.hasOwn(quickActions, item.id)) return [];
+        if (!item.prependIcon || item.items?.length || item.type === 'choice') {
+          throw new Error(`[cx-table] Quick action "${item.id}" needs a command with a prependIcon.`);
+        }
+        return [{ ...item, prependIcon: item.prependIcon, mood: quickActions[item.id]! }];
+      }));
+    }
+    return actions;
+  });
+  protected readonly menuColumnWidth$ = computed(() => {
+    // Reserve slots even when a command is unavailable on the current page.
+    const slots = this.rowsState().reduce(
+      (max, row) => Math.max(max, row.quickActions ? Object.keys(row.quickActions).length : 0),
+      0,
+    );
+    return `calc(var(--space-sm) + ${slots + 1} * var(--controller-size) + ${slots} * var(--space-xs))`;
+  });
   protected readonly hasRowSelection$ = computed(() => this.selectionModeState() === 'multiple');
   protected readonly tableColumnSpan$ = computed(() =>
     Math.max(
@@ -800,6 +830,20 @@ export class CxTableComponent implements OnDestroy {
     this.rowMenuItemSelect.emit({ rowId, itemId });
   }
 
+  protected onQuickAction(rowId: string, itemId: string): void {
+    const focused = this.tableElement?.nativeElement.ownerDocument.activeElement;
+    const row = focused?.closest<HTMLElement>('tr[data-row-id]');
+    this.onRowMenuItemSelect(rowId, itemId);
+    if (!focused || row?.dataset['rowId'] !== rowId || !focused.matches(':focus-visible')) return;
+    // A command can disappear as a result of its own activation.
+    afterNextRender(() => {
+      const doc = row.ownerDocument;
+      if (!focused.isConnected && row.isConnected && doc.activeElement === doc.body) {
+        row.focus({ preventScroll: true });
+      }
+    }, { injector: this.injector });
+  }
+
   protected onContextMenuItemSelect(itemId: string): void {
     const contextMenu = this.contextMenuState();
     if (!contextMenu) {
@@ -893,12 +937,7 @@ export class CxTableComponent implements OnDestroy {
   }
 
   protected selectionLabel(row: CxTableRow): string {
-    const keyColumn = this.columns$().find((column) => column.key);
-    const keyCell = keyColumn ? row.cells[keyColumn.id] : undefined;
-    if (keyCell?.kind === 'text' && keyCell.value.trim()) {
-      return `Select row ${keyCell.value.trim()}`;
-    }
-    return `Select row ${row.id}`;
+    return `Select row ${this.keyTextCell(row)?.value.trim() ?? row.id}`;
   }
 
   protected trackColumn(index: number, column: CxTableColumn): string {
@@ -1251,7 +1290,7 @@ export class CxTableComponent implements OnDestroy {
     if (typeof window === 'undefined') {
       return;
     }
-    const rect = triggerElement.getBoundingClientRect();
+    const rect = (triggerElement.closest('th') ?? triggerElement).getBoundingClientRect();
     const propertyActionCount =
       Number(this.isColumnPinnable(column)) + Number(this.isColumnHideable(column));
     const islandCount =

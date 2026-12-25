@@ -1,7 +1,10 @@
 @use "../../inputs/shared/field-shell" as field;
 
 :host {
-  display: block;
+  // The field and its portaled menu are siblings. An inline formatting
+  // context would reserve a line under the field whenever the menu opens.
+  display: flex;
+  flex-direction: column;
   width: 100%;
 }
 
@@ -353,6 +356,23 @@
   min-height: 0;
   flex: 1 1 auto;
   overflow-y: auto;
+}
+
+.cx-query-field__surface--grouped {
+  gap: var(--surface-separation);
+
+  .cx-query-field__options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--surface-separation);
+  }
+
+  .cx-query-field__group,
+  .cx-query-field__footer-action {
+    flex: none;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
 }
 
 .cx-query-field__footer-action {

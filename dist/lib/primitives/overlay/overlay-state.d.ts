@@ -57,6 +57,8 @@ export declare class CxOverlayStateService {
     private readonly keydownListener;
     constructor();
     capture(options?: CxOverlayStateCaptureOptions): CxOverlayStateHandle;
+    /** Resolve the surviving invoker after a command closes its transient menu. */
+    activationAnchor(handle: CxOverlayStateHandle): HTMLElement | undefined;
     /** Attach or correct a capture's owner after the fact; input order between `open` and `owner` bindings is not guaranteed. */
     assignOwner(handle: CxOverlayStateHandle | undefined, owner: HTMLElement | undefined): void;
     /**

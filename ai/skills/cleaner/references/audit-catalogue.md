@@ -18,6 +18,7 @@ excluded unless explicitly requested.
 
 - dead, unreachable, obsolete, commented-out, deprecated, or duplicated code
 - parallel implementations of the same responsibility
+- superseded modules that only their own tests still import
 - abstractions that add indirection without removing complexity
 - redundant computation, unnecessary repeated I/O, or complexity with a demonstrably simpler equivalent
 - no-op branches, misleading fallbacks, impossible states, and swallowed errors
@@ -84,10 +85,14 @@ Treat uncertain data and external-contract cleanup as high risk. Stop when autho
 - copied shared facts that should link to their canonical owner
 - stale examples, setup steps, commands, paths, screenshots, and architectural diagrams
 - historical plans or reports retained in the active tree when Git history is the truthful owner
+- instructions or skills that only one of the agents in use can discover
+- agent memory that contradicts the repository, names moved files, or describes another computer
 - generated artifacts, caches, archives, logs, temporary files, and abandoned assets
 - inconsistent ignore rules and accidental tracked output
 
-Read instructions and project memory as authority when explicitly canonical.
+Read instructions and project memory as authority when explicitly canonical. Correct stale agent
+memory only when the user includes it in the cleanup and the agent's own rules allow manual edits.
+Keep the owner's stated preferences and decisions. Report the rest.
 
 ## Finding classification
 

@@ -14,6 +14,7 @@
     @if (hiddenTagCount$() > 0) {
       <cx-tag
         class="cx-table-tags__overflow"
+        [cxTooltip]="overflowLabel$()"
         [text]="'+' + hiddenTagCount$()"
       />
     }

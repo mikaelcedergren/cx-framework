@@ -10,6 +10,10 @@
   overflow-x: auto;
 }
 
+.cx-table--scroll-in-parent {
+  overflow: visible;
+}
+
 .cx-table__table {
   width: 100%;
   border-collapse: separate;
@@ -98,10 +102,6 @@
   right: -1px;
 }
 
-.cx-table__head-cell--menu {
-  width: 40px;
-}
-
 .cx-table__head-cell--selection {
   background-color: var(--surface);
 
@@ -116,10 +116,6 @@
   z-index: calc(3 + 1);
 }
 
-.cx-table__menu-column {
-  width: 40px;
-}
-
 .cx-table__selection-column {
   width: 32px;
 }
@@ -132,7 +128,7 @@
 }
 
 .cx-table--comfortable .cx-table__head-cell {
-  padding-block: var(--space-md);
+  padding-block: calc(var(--space-sm) + var(--space-xs));
 }
 
 .cx-table--comfortable .cx-table__cell {
@@ -181,14 +177,29 @@
   }
 }
 
-.cx-table__row-menu-trigger {
-  opacity: 0.15;
-  transition: opacity var(--motion-fast) ease;
+.cx-table__row-actions {
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+  align-items: center;
 }
 
-.cx-table__row:hover .cx-table__row-menu-trigger,
-.cx-table__row:focus-within .cx-table__row-menu-trigger {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .cx-table__quick-action,
+  .cx-table__row-menu-trigger {
+    transition: opacity var(--motion-fast) ease;
+  }
+
+  .cx-table__row:not(:hover, :focus-visible, :has(:focus-visible), :has(.cx-table__row-actions--open)) {
+    .cx-table__quick-action {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cx-table__row-menu-trigger {
+      opacity: 0.15;
+    }
+  }
 }
 
 .cx-table__row:focus-visible {
@@ -200,8 +211,8 @@
   text-align: right;
 }
 
-.cx-table__cell--menu {
-  text-align: right;
+.cx-table .cx-table__cell--menu {
+  padding-inline: var(--space-xs);
 }
 
 .cx-table__cell--selection {
@@ -379,9 +390,21 @@
   cursor: default;
 }
 
+// Stretch the native action across the heading's padding. The grip and
+// resize separator sit above it and handle their own pointer gestures.
+button.cx-table__head-trigger::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
 .cx-table__head-trigger:focus-visible {
+  outline: none;
+}
+
+.cx-table__head-trigger:focus-visible::before {
   outline: var(--outline-tab);
-  outline-offset: var(--outline-tab-offset);
+  outline-offset: calc(-1 * var(--outline-tab-offset));
 }
 
 .cx-table__head-label {
@@ -486,6 +509,7 @@
 }
 
 .cx-table__column-grip {
+  position: relative;
   display: inline-flex;
   flex: 0 0 16px;
   align-items: center;

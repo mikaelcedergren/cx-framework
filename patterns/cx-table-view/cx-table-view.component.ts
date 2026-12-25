@@ -2,12 +2,18 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   EventEmitter,
   Input,
+  OnChanges,
   Output,
+  SimpleChanges,
   ViewChild,
   computed,
   contentChildren,
+  effect,
+  input,
+  viewChild,
   signal,
 } from '@angular/core';
 import {
@@ -17,6 +23,10 @@ import {
   type CxFilterBarMode,
   type CxFilterBarQueryTranslation,
 } from '../cx-filter-bar';
+import { CxCardComponent } from '../../primitives/display/cx-card';
+import { CxToggleChipComponent } from '../../primitives/inputs/cx-toggle-chip';
+import { CxIconComponent, type CxIconMood } from '../../primitives/media/cx-icon';
+import type { CxIconName } from '../../icons/manifest';
 import { type CxToggleChipGroupOption } from '../../primitives/inputs/cx-toggle-chip-group';
 import {
   CxTableComponent,
@@ -55,14 +65,24 @@ import {
 
 export type CxTableViewPaginationMode = 'none' | 'pages';
 
+export interface CxTableViewSummaryItem {
+  id: string;
+  label: string;
+  count: number;
+  icon?: CxIconName;
+  mood?: CxIconMood;
+  selected: boolean;
+}
+
 @Component({
   selector: 'cx-table-view',
-  imports: [CommonModule, CxActionBarComponent, CxFilterBarComponent, CxPaginationComponent, CxTableComponent, CxTableCellDirective],
+  imports: [CommonModule, CxCardComponent, CxIconComponent, CxToggleChipComponent, CxActionBarComponent, CxFilterBarComponent, CxPaginationComponent, CxTableComponent, CxTableCellDirective],
   templateUrl: './cx-table-view.component.html',
   styleUrl: './cx-table-view.component.scss',
+  host: { '[class.cx-table-view-sticky]': 'stickyFilterBar()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CxTableViewComponent {
+export class CxTableViewComponent implements OnChanges {
   protected readonly customCells = contentChildren(CxTableCellDirective, { descendants: true });
   private readonly columnsState = signal<readonly CxTableColumn[]>([]);
   private readonly columnOptionsState = signal<CxFilterBarColumnOption[]>([]);
@@ -75,6 +95,89 @@ export class CxTableViewComponent {
 
   @ViewChild(CxTableComponent)
   private readonly table?: CxTableComponent;
+
+  private readonly surface = viewChild<ElementRef<HTMLElement>>('surface');
+  private readonly controls = viewChild<ElementRef<HTMLElement>>('controls');
+  private readonly summary = viewChild<ElementRef<HTMLElement>>('summary');
+  private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
+  readonly stickyFilterBar = input(false);
+  readonly stickyAbove = input<HTMLElement>();
+  @Input() summaryItems: readonly CxTableViewSummaryItem[] = [];
+  @Output() readonly summarySelect = new EventEmitter<string>();
+
+  protected readonly controlsOffset = signal(0);
+  protected readonly headerOffset = signal(0);
+  protected readonly compactSummary = signal(false);
+  protected readonly stripOffset = signal(0);
+  protected readonly shortViewport = signal(false);
+  private resetScroll?: () => void;
+
+  // Stick within the existing page (or a workbench's own scroll area).
+  // The page keeps its gutters and the table never creates a second viewport.
+  private readonly observeControls = effect((onCleanup) => {
+    const surface = this.surface()?.nativeElement;
+    const controls = this.controls()?.nativeElement;
+    if (!this.stickyFilterBar() || !surface || !controls || typeof ResizeObserver === 'undefined') {
+      this.headerOffset.set(0);
+      this.compactSummary.set(false);
+      this.shortViewport.set(false);
+      return;
+    }
+    const above = this.stickyAbove();
+    const summary = this.summary()?.nativeElement;
+    const strip = this.strip()?.nativeElement;
+    let parent = surface.parentElement;
+    while (parent && !/^(auto|scroll|hidden)$/.test(getComputedStyle(parent).overflowY)) {
+      parent = parent.parentElement;
+    }
+    const viewport = parent ?? document.documentElement;
+    const scrollTarget = parent ?? window;
+    let travel = 0;
+    let inset = 0;
+    const distance = () => inset + (parent ? parent.getBoundingClientRect().top + parent.clientTop : 0)
+      - surface.getBoundingClientRect().top;
+    const sync = () => {
+      if (!summary) return;
+      const moved = Math.min(travel, Math.max(0, distance()));
+      this.compactSummary.set(travel > 0 && moved >= travel / 2);
+      this.stripOffset.set((moved - travel) / 2);
+    };
+    const observer = new ResizeObserver(() => {
+      inset = above?.offsetHeight ?? 0;
+      this.shortViewport.set(viewport.clientHeight - inset < 544);
+      travel = (summary?.offsetHeight ?? 0) - (strip?.offsetHeight ?? 0);
+      this.controlsOffset.set(inset - travel);
+      this.headerOffset.set(inset + controls.offsetHeight - travel);
+      sync();
+    });
+    for (const element of [viewport, above, controls, summary, strip]) {
+      if (element) observer.observe(element);
+    }
+    this.resetScroll = () => {
+      const offset = distance();
+      if (offset <= 0) return;
+      if (above) scrollTarget.scrollTo({ top: 0, behavior: 'instant' });
+      else scrollTarget.scrollBy({ top: -offset, behavior: 'instant' });
+    };
+    if (summary) scrollTarget.addEventListener('scroll', sync, { passive: true });
+    onCleanup(() => {
+      observer.disconnect();
+      scrollTarget.removeEventListener('scroll', sync);
+      this.resetScroll = undefined;
+    });
+  });
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const page = changes['page'];
+    const newPage = page && (
+      page.previousValue?.number !== page.currentValue?.number ||
+      page.previousValue?.size !== page.currentValue?.size
+    );
+    if (newPage || changes['queryConditions'] || changes['filterValues'] ||
+        changes['selectedQuickFilterId'] || changes['selectedToggleFilterIds'] || changes['sort']) {
+      this.resetScroll?.();
+    }
+  }
 
   @Input() heading = '';
   @Input() showFilterBar = true;

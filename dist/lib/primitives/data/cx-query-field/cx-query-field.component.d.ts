@@ -1,6 +1,7 @@
 import { AfterViewChecked, AfterViewInit, EventEmitter, OnDestroy } from '@angular/core';
 import { type CxFieldValidation, type CxFieldSize, type CxRenderedValidationMessage } from '../../inputs/shared/field.types';
 import { CxFloatingSurfaceController } from '../../overlay/floating-surface-controller';
+import { type CxMenuItem, type CxMenuPresentation } from '../../overlay/cx-menu';
 import { type CxQueryElementData } from '../cx-query-element';
 import * as i0 from "@angular/core";
 export type CxQueryFieldSize = CxFieldSize;
@@ -39,6 +40,13 @@ export type CxQueryFieldValueDefinition = {
 export interface CxQueryFieldDefinition extends CxQueryFieldOption {
     operators: readonly CxQueryFieldOperator[];
     value: CxQueryFieldValueDefinition;
+    /** Show the field's values in a shortcut menu, bypassing the operator step. */
+    quickFilter?: {
+        operatorId: string;
+        order: number;
+        /** Equivalent list selection that this shortcut can replace, such as "is any of". */
+        anyOfOperatorId?: string;
+    };
 }
 export interface CxQueryFieldCondition {
     id: string;
@@ -57,7 +65,7 @@ export interface CxQueryFieldValueRetryEvent {
     query: string;
 }
 type CxQueryFieldEditorStage = 'field' | 'operator' | 'value' | 'join';
-type CxQueryFieldSuggestionKind = 'field' | 'operator' | 'value' | 'join' | 'custom';
+type CxQueryFieldSuggestionKind = 'quick' | 'field' | 'operator' | 'value' | 'join' | 'custom';
 interface CxQueryFieldDraft {
     targetId?: string;
     stage: CxQueryFieldEditorStage;
@@ -86,6 +94,7 @@ export declare class CxQueryFieldComponent implements AfterViewInit, AfterViewCh
     private readonly openState;
     private readonly draftState;
     private readonly editorTextState;
+    private readonly injector;
     private readonly activeSuggestionIndexState;
     private readonly navigationStatusState;
     private readonly structuredCaretState;
@@ -142,6 +151,15 @@ export declare class CxQueryFieldComponent implements AfterViewInit, AfterViewCh
     protected readonly validationMessages$: import("@angular/core").Signal<readonly CxRenderedValidationMessage[]>;
     protected readonly hasError$: import("@angular/core").Signal<boolean>;
     protected readonly showHint$: import("@angular/core").Signal<boolean>;
+    protected readonly quickMenu: import("@angular/core").WritableSignal<{
+        presentation: CxMenuPresentation;
+        label: string;
+        fieldId: string;
+        operatorId: string;
+        items: CxMenuItem[];
+    } | undefined>;
+    protected readonly quickSuggestions: import("@angular/core").Signal<CxQueryFieldSuggestion[]>;
+    protected readonly regularSuggestions: import("@angular/core").Signal<readonly CxQueryFieldSuggestion[]>;
     protected readonly suggestions$: import("@angular/core").Signal<readonly CxQueryFieldSuggestion[]>;
     ngAfterViewInit(): void;
     ngAfterViewChecked(): void;
@@ -175,7 +193,6 @@ export declare class CxQueryFieldComponent implements AfterViewInit, AfterViewCh
     protected isEditingPart(conditionId: string, stage: CxQueryFieldEditorStage): boolean;
     protected isStructuredCaretVisible(): boolean;
     protected showStructuredNavigationTarget(conditionId: string, stage: CxQueryFieldEditorStage): boolean;
-    protected isDraftNew(): boolean;
     protected fieldElementData(condition: CxQueryFieldCondition): CxQueryElementData;
     protected operatorElementData(condition: CxQueryFieldCondition): CxQueryElementData;
     protected valueElementData(condition: CxQueryFieldCondition): CxQueryElementData;
@@ -221,6 +238,10 @@ export declare class CxQueryFieldComponent implements AfterViewInit, AfterViewCh
     private selectOptionValue;
     private selectJoin;
     private commitCustomValue;
+    private openQuickMenu;
+    protected returnFromQuickMenu(event?: Event): void;
+    protected applyQuickFilter(value: string): void;
+    private newConditionId;
     private commitDraftCondition;
     private retryCurrentValues;
     private hasFooterAction;
@@ -243,6 +264,9 @@ export declare class CxQueryFieldComponent implements AfterViewInit, AfterViewCh
     private normalizedActiveSuggestionIndex;
     private presentationCondition;
     private fieldForCondition;
+    private onlyEnabledOperator;
+    private fixedOperator;
+    private lastEditablePart;
     private operatorForCondition;
     private fieldForDraft;
     private operatorForDraft;

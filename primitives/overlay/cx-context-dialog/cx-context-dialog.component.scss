@@ -9,67 +9,123 @@
   width: min(calc(var(--controller-size) * 10), calc(100vw - var(--space-xl)));
   flex-direction: column;
   box-sizing: border-box;
-  border: var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  gap: var(--surface-separation);
+  padding: var(--surface-separation);
+  border: var(--floating-surface-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
   color: var(--ink);
   box-shadow: var(--shadow-mid);
   outline: none;
 }
 
-.cx-context-dialog::before {
-  content: "";
+:host(.cx-context-dialog-host--anchored),
+.cx-context-dialog--anchored {
+  position: fixed;
+}
+
+.cx-context-dialog__content,
+.cx-context-dialog__actions {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-sm);
+  border-radius: calc(var(--radius-lg) - var(--surface-separation));
+  background: var(--surface);
+}
+
+.cx-context-dialog__content {
+  display: grid;
+  min-height: 0;
+  gap: var(--space-sm);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.cx-context-dialog__arrow {
   position: absolute;
-  z-index: var(--z-index-detail);
   left: 50%;
   width: calc(var(--space-md) - var(--space-xs));
   height: calc(var(--space-md) - var(--space-xs));
-  border: var(--line);
-  background: var(--surface);
-  transform: translateX(-50%) rotate(45deg);
+  border: var(--floating-surface-border);
+  background: var(--surface-alt);
 }
 
-.cx-context-dialog--bottom::before {
-  top: calc(calc(var(--space-md) - var(--space-xs)) / -2);
+// Point back to the invoker even when the surface shifts near an edge.
+.cx-context-dialog[data-placement="bottom"] .cx-context-dialog__arrow {
+  top: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
   border-right: 0;
   border-bottom: 0;
 }
 
-.cx-context-dialog--top::before {
-  bottom: calc(calc(var(--space-md) - var(--space-xs)) / -2);
+.cx-context-dialog[data-placement="top"] .cx-context-dialog__arrow {
+  bottom: 0;
+  transform: translate(-50%, 50%) rotate(45deg);
   border-top: 0;
   border-left: 0;
 }
 
-.cx-context-dialog__heading,
-.cx-context-dialog__message,
-.cx-context-dialog__actions {
-  position: relative;
-  z-index: var(--z-index-detail);
+.cx-context-dialog[data-placement="left"] .cx-context-dialog__arrow {
+  left: 100%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.cx-context-dialog[data-placement="right"] .cx-context-dialog__arrow {
+  left: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-top: 0;
+  border-right: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @each $side, $from in (
+    top: 0 calc(-1 * var(--space-xs)),
+    right: var(--space-xs) 0,
+    bottom: 0 var(--space-xs),
+    left: calc(-1 * var(--space-xs)) 0
+  ) {
+    .cx-context-dialog[data-entry="#{$side}"] {
+      animation: cx-context-enter-#{$side} var(--motion-fast) var(--ease-out);
+    }
+
+    @keyframes cx-context-enter-#{$side} {
+      from {
+        opacity: 0;
+        translate: $from;
+      }
+    }
+  }
 }
 
 .cx-context-dialog__heading {
-  padding: var(--space-md) var(--space-md) 0;
   color: var(--ink);
-  font-size: var(--font-size-title-2);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
 }
 
 .cx-context-dialog__message {
   margin: 0;
-  padding: var(--space-sm) var(--space-md) var(--space-md);
   color: var(--opacity-high);
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body);
 }
 
+.cx-context-dialog__cancel {
+  margin-inline-end: auto;
+}
+
 .cx-context-dialog__actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-sm);
-  padding: var(--space-sm);
-  border-top: var(--line-discreet);
-  background: var(--opacity-low);
+  flex-shrink: 0;
 }

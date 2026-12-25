@@ -31,6 +31,8 @@ export class CxButtonComponent implements OnDestroy {
   @Input() size: CxButtonSize = 'default';
   @Input() ariaLabel: string | undefined;
   @Input() disabled = false;
+  @Input() variant: 'default' | 'subtle' | 'link' = 'default';
+  @Input() layout: 'inline' | 'stacked' = 'inline';
   @Input() transparent = false;
   @Input() rounded = false;
 
@@ -43,6 +45,15 @@ export class CxButtonComponent implements OnDestroy {
 
   protected readonly loading$ = this.delayedLoading.loading$;
   protected readonly showSpinner$ = this.delayedLoading.showSpinner$;
+
+  protected get leadingIcon(): CxIconName | undefined {
+    return this.layout === 'stacked' ? this.icon ?? this.appendIcon : this.icon;
+  }
+
+  protected get leadingIconSize(): number {
+    if (this.layout === 'stacked') return this.size === 'small' ? 16 : this.size === 'large' ? 24 : 20;
+    return this.size === 'small' ? 12 : this.size === 'large' ? 18 : 16;
+  }
 
   protected get visibleText(): string {
     return this.text?.trim() ?? '';
@@ -107,7 +118,7 @@ export class CxButtonComponent implements OnDestroy {
   }
 
   protected get isTransparent(): boolean {
-    return this.transparent;
+    return this.transparent || this.variant === 'link';
   }
 
   protected get hasShortcut(): boolean {

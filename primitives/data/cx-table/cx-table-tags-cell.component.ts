@@ -10,6 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { CxTagComponent, type CxTagColor } from '../../display/cx-tag';
+import { CxTooltipDirective } from '../../overlay/cx-tooltip';
 
 interface CxTableTagsCellTag {
   label: string;
@@ -19,7 +20,7 @@ interface CxTableTagsCellTag {
 
 @Component({
   selector: 'cx-table-tags-cell',
-  imports: [CxTagComponent],
+  imports: [CxTagComponent, CxTooltipDirective],
   templateUrl: './cx-table-tags-cell.component.html',
   styleUrl: './cx-table-tags-cell.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,12 +47,14 @@ export class CxTableTagsCellComponent {
   protected readonly hiddenTagCounts$ = computed(() =>
     Array.from({ length: this.tagsState().length }, (_, index) => index + 1),
   );
-  protected readonly ariaLabel$ = computed(() =>
-    this.tagsState()
-      .map(tag => tag.label.trim())
-      .filter(Boolean)
-      .join(', '),
+  protected readonly ariaLabel$ = computed(() => this.tagLabels(this.tagsState()));
+  protected readonly overflowLabel$ = computed(() =>
+    this.tagLabels(this.tagsState().slice(this.visibleCountState())),
   );
+
+  private tagLabels(tags: readonly CxTableTagsCellTag[]): string {
+    return tags.map(tag => tag.label.trim()).filter(Boolean).join(', ');
+  }
 
   constructor() {
     const destroyRef = inject(DestroyRef);

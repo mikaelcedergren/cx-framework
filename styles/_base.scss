@@ -16,18 +16,15 @@ body {
   min-height: 100%;
 }
 
+// Scroll behaviour doesn't inherit. Opt in on the element that scrolls when
+// the page lives inside a fixed shell. Use .cx-scroll-target below sticky bars.
+html,
+.cx-scroll-smooth {
+  scroll-behavior: smooth;
+}
+
 html {
   background: var(--surface);
-
-  // Anchors animate to their target rather than jumping. One declaration covers
-  // every route to the same behaviour — a plain `<a href="#id">`, a component
-  // calling `scrollIntoView()`, and a router with anchor scrolling enabled — so
-  // nothing has to be wired up per page. Pair it with `.cx-scroll-target` on
-  // anchored sections wherever the page has sticky chrome: with an instant jump
-  // nobody notices a heading landing under a masthead, with an animation you
-  // watch it slide under. The reduced-motion block at the end of this file
-  // turns it back off.
-  scroll-behavior: smooth;
 
   // `.cx-full-bleed` is 100vw, and 100vw does not subtract a classic scrollbar
   // the way the content width does — so on any platform showing one (macOS with
@@ -79,8 +76,13 @@ select {
 }
 
 :where(a, a:visited, a:hover, a:active) {
-  color: inherit;
+  color: var(--link);
   text-decoration: underline;
+}
+
+// Use only where the layout itself identifies the links as navigation.
+a.cx-link-quiet:not(:hover, :focus-visible) {
+  text-decoration: none;
 }
 
 :focus-visible {
@@ -89,7 +91,8 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .cx-scroll-smooth {
     scroll-behavior: auto;
   }
 

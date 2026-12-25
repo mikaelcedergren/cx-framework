@@ -28,7 +28,7 @@ Do not restart settled design stages for a task that starts later in the lifecyc
 
 - Product-specific runtime rules belong in the consuming product's local agent instructions, not in these skills.
 - Durable UX, copy, or design-system principles belong in `../design/`.
-- A recurring lesson found during skill use should be promoted into the AI design documents instead of being hidden inside one skill.
+- Follow [Learning from design corrections](../design/02-design-system.md#learning-from-design-corrections). Keep personal evidence out of portable skills.
 
 ## Component language and resolution
 

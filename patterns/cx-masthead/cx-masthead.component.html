@@ -29,7 +29,7 @@
     </div>
 
     <div class="cx-masthead__cluster">
-      @if (items.length) {
+      @if (items.length && !chapterNavigation) {
         <nav class="cx-masthead__nav" aria-label="Primary">
           <ul class="cx-masthead__links">
             @for (item of items; track item.id) {
@@ -177,6 +177,30 @@
   </div>
 </header>
 
+@if (chapterNavigation && items.length) {
+  <nav
+    class="cx-masthead__chapters"
+    [attr.aria-label]="menuAriaLabel || 'Sections'"
+    [style.top.px]="(chapterHeight() + headerHeight()) / 2"
+    [style.max-height.px]="chapterHeight() - headerHeight()"
+  >
+    @for (item of items; track item.id) {
+      <a
+        class="cx-masthead__chapter"
+        [attr.href]="item.disabled ? null : item.href"
+        [attr.aria-label]="item.label"
+        [attr.aria-current]="
+          !item.disabled && chapterId() === item.id ? 'location' : null
+        "
+        [attr.aria-disabled]="item.disabled ? 'true' : null"
+        [cxTooltip]="item.label"
+        cxTooltipPosition="left"
+        (click)="onItemClick($event, item)"
+      ></a>
+    }
+  </nav>
+}
+
 <ng-template #menuLinks let-menuItems>
   <ul class="cx-masthead__drawer-links">
     @for (item of menuItems; track item.id) {
@@ -218,12 +242,12 @@
   @if (item.href !== undefined) {
     <a
       class="cx-masthead__link"
-      [class.cx-masthead__link--active]="item.active"
+      [class.cx-masthead__link--active]="currentLink(item) !== null"
       [class.cx-masthead__link--disabled]="item.disabled"
       [attr.href]="item.disabled ? null : item.href"
       [attr.target]="item.target ?? null"
       [attr.rel]="item.rel ?? (item.target === '_blank' ? 'noopener' : null)"
-      [attr.aria-current]="item.active && !item.disabled ? 'page' : null"
+      [attr.aria-current]="currentLink(item)"
       [attr.aria-disabled]="item.disabled ? 'true' : null"
       [attr.tabindex]="item.disabled ? '-1' : null"
       (click)="onItemClick($event, item)"

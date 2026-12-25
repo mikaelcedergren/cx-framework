@@ -16,12 +16,16 @@ export declare class CxButtonComponent implements OnDestroy {
     size: CxButtonSize;
     ariaLabel: string | undefined;
     disabled: boolean;
+    variant: 'default' | 'subtle' | 'link';
+    layout: 'inline' | 'stacked';
     transparent: boolean;
     rounded: boolean;
     set loading(value: boolean);
     readonly pressed: EventEmitter<void>;
     protected readonly loading$: import("@angular/core").Signal<boolean>;
     protected readonly showSpinner$: import("@angular/core").Signal<boolean>;
+    protected get leadingIcon(): CxIconName | undefined;
+    protected get leadingIconSize(): number;
     protected get visibleText(): string;
     protected get isIconOnly(): boolean;
     protected get resolvedAriaLabel(): string | null;
@@ -44,6 +48,6 @@ export declare class CxButtonComponent implements OnDestroy {
     ngOnDestroy(): void;
     protected onActivate(event?: MouseEvent): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<CxButtonComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CxButtonComponent, "cx-button", never, { "text": { "alias": "text"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "icon": { "alias": "icon"; "required": false; }; "appendIcon": { "alias": "appendIcon"; "required": false; }; "shortcutParts": { "alias": "shortcutParts"; "required": false; }; "href": { "alias": "href"; "required": false; }; "type": { "alias": "type"; "required": false; }; "size": { "alias": "size"; "required": false; }; "ariaLabel": { "alias": "ariaLabel"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "transparent": { "alias": "transparent"; "required": false; }; "rounded": { "alias": "rounded"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; }, { "pressed": "pressed"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CxButtonComponent, "cx-button", never, { "text": { "alias": "text"; "required": false; }; "mood": { "alias": "mood"; "required": false; }; "icon": { "alias": "icon"; "required": false; }; "appendIcon": { "alias": "appendIcon"; "required": false; }; "shortcutParts": { "alias": "shortcutParts"; "required": false; }; "href": { "alias": "href"; "required": false; }; "type": { "alias": "type"; "required": false; }; "size": { "alias": "size"; "required": false; }; "ariaLabel": { "alias": "ariaLabel"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "layout": { "alias": "layout"; "required": false; }; "transparent": { "alias": "transparent"; "required": false; }; "rounded": { "alias": "rounded"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; }, { "pressed": "pressed"; }, never, never, true, never>;
 }
 //# sourceMappingURL=cx-button.component.d.ts.map

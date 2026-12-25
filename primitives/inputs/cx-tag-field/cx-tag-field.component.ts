@@ -813,14 +813,6 @@ export class CxTagFieldComponent implements AfterViewInit, OnDestroy {
     queueMicrotask(() => this.statusState.set(message));
   }
 
-  private isPrintableKey(event: KeyboardEvent): boolean {
-    return event.key.length === 1
-      && event.key !== ' '
-      && !event.altKey
-      && !event.ctrlKey
-      && !event.metaKey;
-  }
-
   private tagTarget(tagId: string): string {
     return `tag:${tagId}`;
   }

@@ -29,7 +29,6 @@ export declare class CxLogStep {
 }
 export declare class CxLogStepComponent {
     private stepState;
-    private logContentRef?;
     set step(step: CxLogStep | undefined);
     get step(): CxLogStep;
     datestamp: string;

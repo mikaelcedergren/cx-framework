@@ -116,7 +116,7 @@
   }
 
   :where(a, a:visited, a:hover, a:active) {
-    color: inherit;
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
