@@ -1,5 +1,13 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.20
+
+Personal AI workers can use the Node-only `server/ai` entrypoint. Register
+each feature with the local coordinator and submit work from its durable
+worker. Select API billing only through explicit operator settings. See
+the Node runtime guide for the new contract. Existing consumers without
+this capability require no changes.
+
 ## 0.18.19
 
 Masthead chapter links show their labels immediately on hover or keyboard

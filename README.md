@@ -513,6 +513,45 @@ accepted path into a different origin. Presented pages allow same-origin styles,
 under a script-free CSP. Declare every exact stylesheet, image, favicon, or font request that must
 load while locked in `publicPaths`; the presentation never widens gate policy implicitly.
 
+### Subscription AI for private workers
+
+Use `@mikaelcedergren/cx-framework/server/ai` in the worker after authenticating
+the owner and validating a feature-specific job. Public requests cannot
+choose a provider, prompt policy, priority, model, tools, files or identity.
+Each product keeps its own queue, prompts, content, validation, usage rules
+and delivery records. Pass only the context for the current task. New tasks
+start independent ephemeral threads. Never forward a browser request directly.
+
+- Use `createLocalAiWorker(product, executionScope)` in the worker composition root.
+  The private service root defaults to `~/.cx-ai`. Its `access/<scope>/<role>.key`
+  files are owner-only. Test scopes cannot use the service. Missing grants defer
+  work. Use `createAiWorkerClient` for explicitly provisioned private sockets.
+  Submit a feature name, a stable SHA-256 effect identifier scoped to the job
+  and generation step, priority, output, instructions, input, and optional
+  JSON schema or PNG/JPEG data URLs. Reuse the identifier across retries.
+  Product jobs expire before the coordinator's thirty-day receipt window.
+- On `complete`, validate the text or base64 JPEG against the product contract
+  before saving. On `deferred`, preserve the job and reschedule without consuming
+  an attempt. On `uncertain`, require review before another generation. A
+  `rejected` request needs correction. Only `manual-api` permits the product's
+  own metered adapter with its existing spending guards. No error grants this.
+- Run a single `createAiCoordinator` with its own migrated SQLite store
+  (`AI_COORDINATOR_MIGRATIONS`), a deduplicating operations alert sink and
+  `createCodexSubscription`. Keep the account in a separate private service
+  home. The host owns the executable, secure socket, image processing,
+  capacity limits, retention and lifecycle. Call `refresh` periodically to
+  recognise recovery even without incoming jobs. Unknown included usage blocks
+  dispatch. The reserve reduces exposure to concurrent account usage. It
+  cannot enforce account billing rules during a running generation.
+  Choose a higher reserve for scheduled work via `backgroundReservePercent`.
+  A rolling ceiling of 60 starts per hour protects against a runaway producer.
+- Bind `createAiSocketServer` only inside a private directory. Use independent
+  32-byte random hexadecimal credentials per worker and a separate control
+  credential for `createAiControlClient` behind owner-only settings. Keep
+  production, development and synthetic verification separate. A pause stops
+  new admissions. Already dispatched work can finish. Counts cover coordinator
+  requests in the past day. Product queues own pending work and terminal results.
+
 ## Angular components
 
 Import standalone components directly from the package:
