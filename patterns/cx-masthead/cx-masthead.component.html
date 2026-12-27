@@ -195,6 +195,7 @@
         [attr.aria-disabled]="item.disabled ? 'true' : null"
         [cxTooltip]="item.label"
         cxTooltipPosition="left"
+        cxTooltipDelay="none"
         (click)="onItemClick($event, item)"
       ></a>
     }

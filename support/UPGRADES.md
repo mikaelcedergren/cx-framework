@@ -1,5 +1,10 @@
 # Upgrade notes for cx-framework consumers
 
+## 0.18.19
+
+Masthead chapter links show their labels immediately on hover or keyboard
+focus. Existing chapter navigation needs no changes.
+
 ## 0.18.18
 
 Natural gallery previews retain the original width and height ratio during
